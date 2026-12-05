@@ -1,0 +1,30 @@
+<div class="ed-screen">
+  <div data-when="closed">
+    <p>No task draft exists.</p>
+    <button type="button" class="sd-btn primary" data-send="openNew">New task</button>
+    <button type="button" class="sd-btn" data-send="openTask">Edit Map the first release</button>
+  </div>
+  <section data-when="editing">
+    <h3>Edit task</h3>
+    <label>Title <input value="Map the first release" /></label>
+    <label>Description <textarea>Confirm the browser-only scope.</textarea></label>
+    <label><input type="checkbox" checked /> Confirm the scope</label>
+    <p>The inputs above simulate user text. The controls below select validation and store outcomes.</p>
+    <label><input type="checkbox" data-input="valid" /> Draft passes validation</label>
+    <label><input type="checkbox" data-input="accepted" /> Store accepts the command</label>
+    <button type="button" class="sd-btn primary" data-send="save">Save</button>
+    <button type="button" class="sd-btn" data-send="cancel">Cancel</button>
+    <button type="button" class="sd-btn" data-send="requestDelete">Delete</button>
+  </section>
+  <section data-when="confirm-delete">
+    <h3>Delete Map the first release?</h3>
+    <p>The current draft stays unchanged until you decide.</p>
+    <button type="button" class="sd-btn" data-send="cancelDelete">Keep task</button>
+    <button type="button" class="sd-btn primary" data-send="confirmDelete">Delete task</button>
+  </section>
+</div>
+<style>
+.ed-screen { max-width: 540px; color: var(--ui-ink); }
+.ed-screen label { display: block; margin: 12px 0; }
+.ed-screen input, .ed-screen textarea { color: var(--ui-ink); background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-radius-sm); }
+</style>

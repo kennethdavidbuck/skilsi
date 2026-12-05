@@ -78,6 +78,7 @@
     "@playwright/test": "1.65.2",
     "@real-enums/core": "2.3.1",
     "@rollup/plugin-babel": "^7.1.0",
+    "@switchyard-ts/cli": "0.8.0",
     "@switchyard-ts/core": "0.8.0",
     "@switchyard-ts/ember": "0.8.0",
     "@switchyard-ts/graph": "0.8.0",
