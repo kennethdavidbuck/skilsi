@@ -1,0 +1,14 @@
+{
+  "livery": {
+    "name": "skilsi",
+    "accent": "#ea580c"
+  },
+  "design": {
+    "system": "skilsi colourful Joinery theme (proposed)",
+    "components": "https://joegaudet.com/ember-joinery/guide/",
+    "chrome": "docs/one-pagers/2026-12-05-kanban-tracker/ui/chrome.html",
+    "tokens": [
+      "docs/one-pagers/2026-12-05-kanban-tracker/ui/design-tokens.css"
+    ]
+  }
+}

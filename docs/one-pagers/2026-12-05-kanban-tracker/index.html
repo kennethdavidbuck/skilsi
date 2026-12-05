@@ -1,0 +1,346 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>skilsi Kanban Tracker</title><!-- skillsaw:style --><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0iI2VhNTgwYyIvPjwvc3ZnPg=="><style>
+:root{--accent:#ea580c;--font-sans:-apple-system, "Segoe UI", system-ui, sans-serif;--font-serif:"Iowan Old Style", Georgia, serif;--font-mono:ui-monospace, "SF Mono", Menlo, monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:color-mix(in oklab, #ea580c 62%, #fff)}}
+:root[data-theme="dark"]{--accent:color-mix(in oklab, #ea580c 62%, #fff)}
+/* skillsaw base styles. `skillsaw <kind> build` inlines this file into each artifact, after the
+   livery variables (--accent and the three font stacks). Each tint comes from --accent, so one
+   colour themes the page. Layout: a paper canvas, one document sheet, a sticky contents rail. */
+:root{
+  --paper:#f4f3f0;--surface:#ffffff;--surface-2:#faf9f7;--line:#eceae6;--line-strong:#dcdad5;
+  --muted:#5b5b5b;--text:#2e2e2e;--ink:#181818;
+  --accent-soft:color-mix(in oklab,var(--accent) 12%,var(--surface));
+  --accent-line:color-mix(in oklab,var(--accent) 38%,var(--surface));
+  --accent-strong:color-mix(in oklab,var(--accent) 86%,var(--ink));
+  --accent-ink:color-mix(in oklab,var(--accent) 62%,var(--ink));
+  --ok-bg:#e6f4ec;--ok:#157347;--warn-bg:#fbf1dd;--warn:#a05a12;--bad-bg:#fbeae8;--bad:#b42318;--info-bg:#e6eefb;--info:#1f5bb8;
+  --shadow-subtle:0 1px 0 rgba(24,24,24,.04),0 1px 2px rgba(24,24,24,.06);
+  --shadow-pop:0 1px 0 rgba(24,24,24,.06),0 12px 32px rgba(24,24,24,.12);
+  --focus-ring:0 0 0 2px var(--surface),0 0 0 4px var(--accent);
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;
+  --radius-sm:4px;--radius-md:8px;--radius-pill:9999px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#141416;--surface:#1f1f23;--surface-2:#18181b;--line:#2a2a2f;--line-strong:#3a3a42;
+  --muted:#a0a0a6;--text:#d4d4d8;--ink:#ededee;
+  --ok-bg:#16301f;--ok:#6fcf97;--warn-bg:#33240f;--warn:#e8a65e;--bad-bg:#3a1a18;--bad:#f28b82;--info-bg:#1c2a42;--info:#8db4f5;
+  --shadow-subtle:0 1px 2px rgba(0,0,0,.4);--shadow-pop:0 1px 0 rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.5);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141416;--surface:#1f1f23;--surface-2:#18181b;--line:#2a2a2f;--line-strong:#3a3a42;
+  --muted:#a0a0a6;--text:#d4d4d8;--ink:#ededee;
+  --ok-bg:#16301f;--ok:#6fcf97;--warn-bg:#33240f;--warn:#e8a65e;--bad-bg:#3a1a18;--bad:#f28b82;--info-bg:#1c2a42;--info:#8db4f5;
+  --shadow-subtle:0 1px 2px rgba(0,0,0,.4);--shadow-pop:0 1px 0 rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.5);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
+
+.shell{max-width:1180px;margin:0 auto;padding-block:var(--space-10);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--space-8);align-items:start}
+.shell.single{grid-template-columns:minmax(0,1fr)}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--space-6));display:flex;flex-direction:column;gap:var(--space-1);max-height:calc(100vh - var(--space-12));overflow-y:auto}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);padding-block:var(--space-4)}.toc{display:none}}
+.toc .overline{margin-bottom:var(--space-2)}
+.toc a{font-size:14px;color:var(--text);text-decoration:none;padding:6px var(--space-3);border-radius:var(--radius-sm)}
+.toc a:hover{background:var(--accent-soft);color:var(--accent-strong)}
+.toc a.sub{padding-left:var(--space-6);font-size:13px}
+.toc a.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.toc a:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-subtle);padding:var(--space-12) var(--space-12) var(--space-10);min-width:0}
+@media (max-width:640px){.sheet{padding:var(--space-6) var(--space-4)}}
+.sheet section>*{max-width:740px}
+.sheet section>.wide,.sheet section>figure,.sheet section>.table-wrap,.sheet section>.grid,.sheet section>.tabs,.sheet section>.tab-panel{max-width:none}
+
+/* brand bar: the livery logo and the light / dark toggle */
+.brand{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-8);padding-bottom:var(--space-4);border-bottom:1px solid var(--line)}
+.brand-logo{display:inline-flex;align-items:center;gap:var(--space-3);color:var(--ink);min-width:0}
+.brand-mark{display:inline-flex}
+.brand-mark svg,.brand-mark img{height:28px;width:auto;display:block}
+.brand-name{font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme-toggle{font:500 13px/1 var(--font-sans);color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-pill);padding:7px 12px;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--accent-line);color:var(--accent-strong)}
+
+.overline{font:500 12px/1.5 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:32px;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin:var(--space-2) 0 var(--space-3);text-wrap:balance}
+h2{font-size:24px;line-height:1.3;font-weight:600;color:var(--ink);margin:var(--space-12) 0 var(--space-3);padding-top:var(--space-8);border-top:1px solid var(--line);text-wrap:balance;scroll-margin-top:var(--space-6)}
+h3{font-size:19px;line-height:1.4;font-weight:600;color:var(--ink);margin:var(--space-8) 0 var(--space-2);text-wrap:balance;scroll-margin-top:var(--space-6)}
+h4{font-size:15px;line-height:1.4;font-weight:600;color:var(--ink);margin:var(--space-6) 0 var(--space-2)}
+p,li{margin:0 0 var(--space-4)}
+li{margin-bottom:var(--space-2)}
+strong{color:var(--ink);font-weight:600}
+a{color:var(--accent-strong)}
+a:hover{color:var(--accent-ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
+code{font:400 .86em/1.4 var(--font-mono);background:var(--line);color:var(--ink);padding:1px 5px;border-radius:var(--radius-sm);overflow-wrap:anywhere}
+pre{font:400 13px/1.5 var(--font-mono);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);overflow-x:auto}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.lead{font-size:18px;color:var(--text)}
+.foot{margin-top:var(--space-12);padding-top:var(--space-4);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+/* header metadata */
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-3) var(--space-6);margin:var(--space-6) 0 0;padding:var(--space-4) 0 0;border-top:1px solid var(--line)}
+.meta div{min-width:0}
+.meta dt{font:500 11px/1.5 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meta dd{margin:2px 0 0;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.meta dd a{display:inline-block;margin-right:var(--space-2)}
+
+/* status tags: put data-status on the tag's parent */
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:1px 10px;border-radius:24px;white-space:nowrap;font-weight:600;background:var(--line);color:var(--text)}
+[data-status="in-review"] .tag,[data-status="proposed"] .tag,[data-status="open"] .tag{background:var(--info-bg);color:var(--info)}
+[data-status="approved"] .tag{background:var(--accent-soft);color:var(--accent-ink)}
+[data-status="building"] .tag,[data-status="warn"] .tag,[data-status="closed"] .tag{background:var(--warn-bg);color:var(--warn)}
+[data-status="shipped"] .tag,[data-status="accepted"] .tag,[data-status="applied"] .tag,[data-status="pass"] .tag,[data-status="up"] .tag{background:var(--ok-bg);color:var(--ok)}
+[data-status="superseded"] .tag,[data-status="fail"] .tag,[data-status="down"] .tag{background:var(--bad-bg);color:var(--bad)}
+
+/* callouts and state markers */
+.state{display:inline-block;font:500 11px/1.5 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;padding:1px 8px;border-radius:var(--radius-sm);vertical-align:2px;margin-right:var(--space-2)}
+.state.current{background:var(--line);color:var(--muted)}
+.state.proposed{background:var(--accent-soft);color:var(--accent-strong)}
+.callout{border:1px solid var(--line-strong);border-left:4px solid var(--accent);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin:var(--space-4) 0;background:var(--surface-2)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.bad{border-left-color:var(--bad)}
+.callout.ok{border-left-color:var(--ok)}
+.callout>:last-child{margin-bottom:0}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line-strong);border-radius:var(--radius-md);margin:var(--space-4) 0 var(--space-6)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--surface-2);color:var(--muted);font-weight:600;text-align:left;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* The interview record on a phone: each row is a small card, with the question, then the answer,
+   then the source. Three columns do not fit in 390 px. */
+@media (max-width:640px){
+  table.interview,table.interview tbody,table.interview tr,table.interview td{display:block}
+  table.interview thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.interview tr{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line)}
+  table.interview tr:last-child{border-bottom:0}
+  table.interview td{padding:0;border:0;overflow-wrap:anywhere}
+  table.interview td:first-child{font-weight:600;color:var(--ink);margin-bottom:var(--space-1)}
+  table.interview td:nth-child(3){margin-top:var(--space-2);font-size:13px;color:var(--muted)}
+  table.interview td:nth-child(3)::before{content:"Source: ";font-weight:600}
+}
+
+/* cards and grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-3);margin:var(--space-4) 0 var(--space-6)}
+.card{border:1px solid var(--line-strong);border-radius:var(--radius-md);padding:var(--space-4);background:var(--surface);min-width:0;scroll-margin-top:var(--space-6)}
+.card>:last-child{margin-bottom:0}
+.card h3,.card h4{margin-top:0}
+.card:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.id{font:600 12px/1.5 var(--font-mono);background:var(--accent-soft);color:var(--accent-ink);padding:2px 8px;border-radius:var(--radius-sm);margin-right:var(--space-2);vertical-align:1px;white-space:nowrap}
+
+/* tabs: .tabs > button[data-tab="x"], then .tab-panel[data-tab="x"] */
+.tabs{display:flex;flex-wrap:wrap;gap:var(--space-1);border-bottom:1px solid var(--line-strong);margin:var(--space-6) 0 var(--space-4)}
+.tabs button{font:500 14px/1 var(--font-sans);color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;margin-bottom:-1px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--accent-ink);border-bottom-color:var(--accent);font-weight:600}
+
+/* form controls for filters */
+.filter,select.filter{font:400 14px/1.4 var(--font-sans);color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-md);padding:8px 12px;max-width:100%}
+
+figure{margin:var(--space-6) 0}
+figcaption{font-size:13px;color:var(--muted);margin-top:var(--space-2)}
+img{max-width:100%;height:auto}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media print{.toc,.theme-toggle,.tabs{display:none}.shell{display:block;padding:0}.sheet{border:0;box-shadow:none;padding:0}body{background:#fff}}
+
+/* Feature one-pager. Colour comes from the base variables only, so the livery themes the page. */
+.todo{border:1px dashed var(--warn);background:var(--warn-bg);color:var(--warn);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);font-size:14px}
+
+/* concept tiles: .grid.concepts > .card, each with a span.id number */
+.concepts{counter-reset:concept}
+.concepts .card h3{font-size:16px;margin-bottom:var(--space-1)}
+.concepts .card p{font-size:14px;margin:0}
+.concepts .card .id{display:inline-block;margin-bottom:var(--space-2)}
+
+/* UI examples: one tab for each slice, an embedded mock-up page, then the under-the-hood part */
+.tabs .id{margin-right:var(--space-2)}
+.tabs .pr{font-size:12px;font-weight:600;color:var(--muted);margin-left:var(--space-2)}
+.viewer{border:1px solid var(--line-strong);border-radius:var(--radius-md);overflow:hidden;background:var(--surface-2)}
+.viewer-bar{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);justify-content:space-between;align-items:baseline;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line-strong);font-size:14px}
+.viewer-say{margin:0;flex:1 1 320px;color:var(--text)}
+.viewer-bar a{white-space:nowrap;font-weight:600}
+.viewer iframe{display:block;width:100%;height:640px;border:0;background:var(--paper)}
+.hood{margin-top:var(--space-8)}
+.hood>.overline{display:block;color:var(--accent-ink)}
+.hood h3{margin-top:var(--space-1)}
+.hood h4{margin-top:var(--space-6)}
+
+/* models: .models > .entity, with li.new and li.changed for the fields that the feature adds or changes */
+.models{display:flex;flex-wrap:wrap;gap:var(--space-3);margin:var(--space-4) 0 var(--space-6)}
+.entity{flex:1 1 200px;max-width:320px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--surface);min-width:0}
+.entity h4{margin:0;padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--line-strong);display:flex;justify-content:space-between;align-items:center;gap:var(--space-2)}
+.entity.new{border-color:var(--accent-line)}
+.entity.new h4{background:var(--accent-soft);color:var(--accent-ink);border-radius:var(--radius-md) var(--radius-md) 0 0}
+.entity ul{list-style:none;margin:0;padding:var(--space-2) var(--space-3);font:400 13px/1.7 var(--font-mono);color:var(--muted)}
+.entity li{margin:0;overflow-wrap:anywhere}
+.entity li.new,.entity li.changed{color:var(--ink)}
+.entity li.new::before{content:"+ ";color:var(--ok);font-weight:600}
+.entity li.changed::before{content:"~ ";color:var(--warn);font-weight:600}
+.entity small{font-family:var(--font-sans);color:var(--muted)}
+
+/* how it works: ol.flow > li, each with a span.where (the place in the system) and a div (b + text) */
+.flow{list-style:none;margin:var(--space-4) 0 var(--space-6);padding:0;counter-reset:flow}
+.flow>li{display:grid;grid-template-columns:28px 200px minmax(0,1fr);gap:var(--space-3);padding:var(--space-3) 0;margin:0;border-top:1px solid var(--line);counter-increment:flow;align-items:start}
+.flow>li::before{content:counter(flow);font:600 13px/1.9 var(--font-mono);color:var(--accent-ink)}
+.flow .where{font:400 12.5px/1.5 var(--font-mono);color:var(--accent-ink);background:var(--accent-soft);border-radius:var(--radius-sm);padding:3px 8px;overflow-wrap:anywhere}
+.flow b{display:block;color:var(--ink);font-weight:600}
+.flow div{font-size:15px}
+@media (max-width:640px){.flow>li{grid-template-columns:28px minmax(0,1fr)}.flow>li>div{grid-column:2}}
+
+/* release logistics: ol.steps > li, each with an h3 and a dl.parts */
+.steps{list-style:none;margin:var(--space-4) 0;padding:0;counter-reset:step}
+.steps>li{position:relative;border:1px solid var(--line-strong);border-radius:var(--radius-md);padding:var(--space-4) var(--space-4) var(--space-4) 60px;margin:0 0 var(--space-3);counter-increment:step;background:var(--surface)}
+.steps>li::before{content:counter(step);position:absolute;left:var(--space-4);top:var(--space-4);width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font:600 13px/28px var(--font-mono);text-align:center}
+.steps h3{margin:0 0 var(--space-2);font-size:17px}
+.steps h3 .tag{margin-left:var(--space-2);vertical-align:2px}
+.parts{display:grid;grid-template-columns:110px minmax(0,1fr);gap:var(--space-1) var(--space-4);margin:0;font-size:15px}
+.parts dt{font:500 11px/2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.parts dd{margin:0}
+@media (max-width:640px){.steps>li{padding-left:var(--space-4);padding-top:52px}.parts{grid-template-columns:minmax(0,1fr)}}
+.sheet section>.steps,.sheet section>.models,.sheet section>.flow{max-width:none}
+@media print{.viewer iframe{display:none}}
+</style><!-- /skillsaw:style --><style>.sheet{border-top:6px solid var(--accent)}.concepts .card:nth-child(5n+1){border-top:4px solid var(--info)}.concepts .card:nth-child(5n+2){border-top:4px solid var(--accent)}.concepts .card:nth-child(5n+3){border-top:4px solid var(--warn)}.concepts .card:nth-child(5n+4){border-top:4px solid var(--bad)}.concepts .card:nth-child(5n){border-top:4px solid var(--ok)}</style></head><body><!-- skillsaw:crumbs --><nav class="sk-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Knowledge base</a></li><li><a href="../../index.html#group-not-placed">Not placed</a></li><li><span aria-current="page">skilsi Kanban Tracker</span></li></ol></nav><style>.sk-crumbs{max-width:1180px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 0;font-size:13px;color:var(--muted)}.sk-crumbs ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}.sk-crumbs li+li::before{content:"\203A";margin-right:4px;color:var(--muted)}.sk-crumbs a{color:var(--accent);text-decoration:none}.sk-crumbs a:hover{text-decoration:underline}.sk-crumbs [aria-current]{color:var(--muted)}</style><!-- /skillsaw:crumbs --><div class="shell"><nav class="toc" aria-label="Contents"></nav><main class="sheet">
+<header><div class="overline">Feature one-pager</div><h1>skilsi Kanban Tracker</h1><p class="lead">A colourful software project tracker for people, with one board and a table over the same tasks. The first cut runs in browser memory and uses Ember Workbench packages where each has a clear role.</p><dl class="meta"><div><dt>Status</dt><dd data-meta="status" data-status="approved"><span class="tag">Approved</span></dd></div><div><dt>Owner</dt><dd data-meta="owner">kb</dd></div><div><dt>Date</dt><dd data-meta="date">2026-12-05</dd></div><div><dt>PRD</dt><dd data-meta="prd"><a href="../../prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></dd></div><div><dt>Draft PR</dt><dd data-meta="pr">None</dd></div></dl></header>
+<section id="change"><h2>The change and its purpose</h2><p>The user wants to plan the product here and give the implementation to a separate agent. The latest scope removes agent users, the backend and GitHub integration. This page records that scope and shows the main flows before the build.</p><div class="grid concepts"><div class="card"><span class="id">1</span><h3>One project, two views</h3><p>The board and table read one task collection. A change in either view appears in the other.</p></div><div class="card"><span class="id">2</span><h3>Colour carries the workflow</h3><p>Blue Backlog, violet Ready, orange In progress, pink Review and green Done. Names and icons repeat the meaning.</p></div><div class="card"><span class="id">3</span><h3>Detailed tasks, small scope</h3><p>A task has a description, priority, labels, a date and a subtask checklist. People operate every control.</p></div><div class="card"><span class="id">4</span><h3>Memory for the first cut</h3><p>Each page load starts with the same sample project. Edits last for that browser session only.</p></div><div class="card"><span class="id">5</span><h3>Use the Workbench where it helps</h3><p>Eight tool families have clear roles. AI, server adapters and release flags stay outside this version.</p></div></div><h3>Not in scope</h3><p>Accounts, collaboration, agent tools, APIs, MCP, GitHub integration, persistence, import/export, multiple projects, custom columns, dependencies, estimates, comments and AI features.</p><div class="callout warn"><p><strong>Data lifetime:</strong> Reload restores the sample project. The app must tell the user that changes reset on reload. Do not add localStorage, IndexedDB or a backend.</p></div></section>
+<section id="examples"><h2>Try the proposed interface</h2><p>These are three independent HTML scenes. They show the chosen visual direction and interactions. They do not implement Ember or share data between pages.</p><div class="tabs" data-group="ui"><button data-tab="board"><span class="id">1</span>Board<span class="pr">Steps 1–2</span></button><button data-tab="task"><span class="id">2</span>Task editor<span class="pr">Step 3</span></button><button data-tab="table"><span class="id">3</span>Table<span class="pr">Step 4</span></button></div><div class="tab-panel" data-group="ui" data-tab="board"><div class="viewer"><div class="viewer-bar"><p class="viewer-say">Move a sample card, search tasks, and filter by priority or label.</p><a href="ui/board.html" target="_blank" rel="noopener">Open full page</a></div><iframe src="ui/board.html" title="Organize the board" loading="lazy"></iframe></div><div class="hood"><h3>Under the hood</h3><p>LatticeBoard reads the shared TaskStore. Status and position changes go through one store operation. These examples simulate the behaviour in HTML.</p></div></div><div class="tab-panel" data-group="ui" data-tab="task"><div class="viewer"><div class="viewer-bar"><p class="viewer-say">Edit the sample task and its subtasks. Save valid data or cancel the changes.</p><a href="ui/task.html" target="_blank" rel="noopener">Open full page</a></div><iframe src="ui/task.html" title="Create and edit tasks" loading="lazy"></iframe></div><div class="hood"><h3>Under the hood</h3><p>Formwright and Joinery edit a Millwork draft. A Switchyard editor machine controls editing and commit. Cancel discards the draft.</p></div></div><div class="tab-panel" data-group="ui" data-tab="table"><div class="viewer"><div class="viewer-bar"><p class="viewer-say">Filter tasks, sort titles and change a status in the table.</p><a href="ui/table.html" target="_blank" rel="noopener">Open full page</a></div><iframe src="ui/table.html" title="Find tasks in the table" loading="lazy"></iframe></div><div class="hood"><h3>Under the hood</h3><p>LatticeGrid reads the same collection and filters as the board. Both views use stable task IDs. The sample pages are independent scenes, not the finished app.</p></div></div></section>
+<section id="codebase"><h2>Repository and package choices</h2><p>This is a new application. There is no package manifest or application code. Paths below exist now; the build agent will create the product files later.</p><div class="table-wrap"><table><thead><tr><th>Existing area</th><th>Path</th><th>Use</th></tr></thead><tbody><tr><td>Instructions</td><td><code>AGENTS.md</code></td><td>Skill workflow and repo rules.</td></tr><tr><td>Configuration</td><td><code>.skillsaw/config.json</code></td><td>Planning page brand and proposed UI theme.</td></tr><tr><td>Planning skill</td><td><code>.agents/skills/feature-one-pager/SKILL.md</code></td><td>Plan, mock-ups, build and approval gate.</td></tr><tr><td>UI theme</td><td><code>docs/one-pagers/2026-12-05-kanban-tracker/ui/design-tokens.css</code></td><td>Proposed Joinery token overrides and mock-up layout.</td></tr></tbody></table></div><h3>Workbench package map</h3><p>Registry metadata was checked on 2026-12-05. These are candidate versions, not a tested dependency lock. Use Node 22.12 or later and Ember 6.12 or later with Embroider/Vite. Select one mutually supported Ember version in step 0.</p><div class="table-wrap"><table><thead><tr><th>Tool</th><th>Packages</th><th>Job</th><th>Evidence and constraint</th></tr></thead><tbody><tr><td>Lattice</td><td>@ember-lattice/core, @ember-lattice/ember, @ember-lattice/theme</td><td>Board, table, column groups and accessible movement.</td><td>Ember adapter 1.1.0; registry verified.</td></tr><tr><td>Joinery</td><td>@ember-joinery/ember, @ember-joinery/formwright</td><td>Buttons, menus, dialogs, fields, status badges and shared tokens.</td><td>Ember package 1.1.0; registry verified. Bridge version needs verification.</td></tr><tr><td>Formwright</td><td>@ember-formwright/ember, @ember-formwright/real-enums</td><td>Task form, field errors, reset and priority/status options.</td><td>Ember package 4.0.1; registry verified. Check current API against the installed declarations.</td></tr><tr><td>real-enums</td><td>@real-enums/core</td><td>TaskStatus and Priority labels, order, colour keys and exhaustive branching.</td><td>Verify the exact core version and the Formwright adapter peer range in step 0.</td></tr><tr><td>Switchyard</td><td>@switchyard-ts/core, @switchyard-ts/ember</td><td>Task editor lifecycle and UI interaction states. Reuse Lattice drag states rather than create a second drag machine.</td><td>Ember adapter 0.8.0; peers include core and graph ^0.8.0 and ember-resources &gt;=7.</td></tr><tr><td>Millwork</td><td>@millwork-ts/core</td><td>TaskDraft and Subtask shapes for editable nested values, validation and rollback. Keep a due date as YYYY-MM-DD in this cut.</td><td>Core 1.1.1; registry verified. No WarpDrive or API codecs.</td></tr><tr><td>harnessed</td><td>@harnessed-ts/core, @harnessed-ts/ember, @harnessed-ts/qunit</td><td>Shared board, card and editor harnesses. Add the published Joinery, Formwright and Lattice test support.</td><td>Ember adapter 0.11.0; registry verified. Its peers include test-helpers, interceptors and testing-library/dom.</td></tr><tr><td>Jig</td><td>@jig-ts/cli and the packages its init command selects</td><td>Stories for task cards, coloured lanes, editor states, empty results and the table.</td><td>CLI 0.2.0; registry verified. Development only.</td></tr><tr><td>Deferred</td><td>Marquetry, Benchdog, server adapters, WarpDrive, Millwork codegen</td><td>No model-generated interface, rollout service, remote data layer or API contract exists in this cut.</td><td>User scope: defer AI and server features; add no package without a job.</td></tr></tbody></table></div><h3>Sources</h3><p><a href="https://joegaudet.com/ember-workbench/">Workbench overview</a> gives the tool families. <a href="https://joegaudet.com/ember-lattice/">Lattice</a> documents shared board/table data and keyboard movement. <a href="https://joegaudet.com/ember-joinery/guide/">Joinery</a> documents tokens and components. <a href="https://joegaudet.com/ember-formwright/guide/">Formwright</a> documents form behaviour. <a href="https://joegaudet.com/switchyard/guide/">Switchyard</a> documents explicit UI machines. <a href="https://joegaudet.com/millwork/guide/">Millwork</a> documents editable shapes. <a href="https://joegaudet.com/jig/">Jig</a> documents component stories.</p><p>The overview and some guides still say that Lattice or Joinery are unreleased. npm now lists both Ember packages at 1.1.0. The build agent must use registry metadata and the installed package declarations to resolve stale examples. Registry checks: <a href="https://www.npmjs.com/package/@ember-lattice/ember">Lattice</a>, <a href="https://www.npmjs.com/package/@ember-joinery/ember">Joinery</a>, <a href="https://www.npmjs.com/package/@ember-formwright/ember">Formwright</a>, <a href="https://www.npmjs.com/package/@switchyard-ts/ember">Switchyard</a>, <a href="https://www.npmjs.com/package/@millwork-ts/core">Millwork</a>, <a href="https://www.npmjs.com/package/@harnessed-ts/ember">harnessed</a>, <a href="https://www.npmjs.com/package/@jig-ts/cli">Jig</a>.</p></section>
+<section id="release"><h2>Build order and agent handoff</h2><div class="callout"><p><strong>Step 0 — package check:</strong> Before product work, inspect each package export, peer range and agent guide. Prove one Lattice board and grid, one Formwright/Joinery form and one Switchyard machine work in a minimal Ember app. Record versions and commit a lockfile. Do not use --force or legacy-peer-deps to hide a conflict. If a required package cannot work, report the exact blocker and a proposed alternative before changing the plan.</p></div><p>The next five slices form the build order. Keep each slice in a separate commit. This planning session writes no application code.</p><ol class="steps"><li><h3>Application shell and one task collection</h3><dl class="parts"><dt>Ships</dt><dd data-part="ships">Create a modern Ember TypeScript .gts app with Vite/Embroider. Add the colourful Joinery token overrides and one in-memory TaskStore. Show seeded tasks.</dd><dt>Rollback</dt><dd data-part="rollback">Revert the shell slice; preserve all planning pages.</dd><dt>Acceptance</dt><dd>A page load shows one fixed project, six or more sample tasks and all five columns. No task data uses storage or network calls.</dd></dl></li><li><h3>Board with accessible movement</h3><dl class="parts"><dt>Ships</dt><dd data-part="ships">Use LatticeBoard. Implement moves to any column and stable order within each column. Support pointer drag, keyboard movement and a Move menu.</dd><dt>Rollback</dt><dd data-part="rollback">Revert the movement slice; retain the read-only board.</dd><dt>Acceptance</dt><dd>Every task appears once. Cancelled movement restores status and position. Focus and the announcement follow a successful move.</dd></dl></li><li><h3>Task create, edit and delete</h3><dl class="parts"><dt>Ships</dt><dd data-part="ships">Use Formwright, Joinery and a Millwork draft. Include title, plain-text description, priority, labels, calendar date and checklist subtasks. Confirm deletion.</dd><dt>Rollback</dt><dd data-part="rollback">Revert the editor slice; retain the seeded interactive board.</dd><dt>Acceptance</dt><dd>Valid Save applies one update. Cancel leaves the task unchanged. A blank title cannot save. Delete removes the task and its subtasks.</dd></dl></li><li><h3>Search, filters and table</h3><dl class="parts"><dt>Ships</dt><dd data-part="ships">Use LatticeGrid with the same TaskStore and query state. Search title and description. Combine priority and label filters. Retain filters when the view changes.</dd><dt>Rollback</dt><dd data-part="rollback">Revert the table and query slice; keep the task editor and board.</dd><dt>Acceptance</dt><dd>The same task IDs match in both views. A table status edit changes the board. Empty results offer Clear filters. Sorting never changes board order.</dd></dl></li><li><h3>Verification and workshop</h3><dl class="parts"><dt>Ships</dt><dd data-part="ships">Add harnessed acceptance flows, keyboard checks, axe checks and Jig stories. Complete the dependency and script manifest. Provide a short run guide for the completed app.</dd><dt>Rollback</dt><dd data-part="rollback">Revert the verification slice if its tooling fails; repair it before release.</dd><dt>Acceptance</dt><dd>The production build, type checks, lint, tests and Jig build pass from a clean install. No undocumented UI control or silent feature fallback remains.</dd></dl></li></ol><div class="callout ok" data-part="no-return"><p>Each step has a rollback. There is no stored production data or irreversible migration. Revert only the relevant implementation commit.</p></div><h3>Proposed module boundaries</h3><p>The future app/services/task-store.ts owns tasks and all changes. The app/domain directory owns TaskStatus, Priority, TaskDraft and Subtask. Components receive task IDs or drafts. The app/machines directory owns the editor lifecycle. These are proposed paths, not files that exist now.</p><h3>Instructions for the separate build agent</h3><ol><li>Read this page, its examples, AGENTS.md and all repo rules.</li><li>Wait for the user to approve the one-pager. Do not treat In review as approval.</li><li>After approval, use the PRD skill to detail the acceptance criteria and the ADR skill to record the selected stack and memory boundary.</li><li>Read the code-quality skill before product code. Read switchyard before a machine change.</li><li>Run step 0, then the five slices in order. Use package documentation for the installed version.</li><li>Keep every Workbench dependency tied to a named job. Do not add deferred features.</li><li>Deliver reproducible install, dev, build, type-check, lint, test and Jig commands. Include verification output and unresolved issues.</li></ol></section>
+<section id="interface"><h2>Interface and behaviour</h2><p><strong>Board:</strong> Five fixed columns in the chosen order. Cards show title, priority, labels, due date and subtask progress. Users can move tasks to any column, reorder unfiltered lanes and reopen completed work. Use stable IDs. A cancelled drag leaves both status and order unchanged.</p><p><strong>Task editor:</strong> Create in Backlog or from a column. Edit a private draft, save, cancel, or delete after confirmation. A title must contain non-space text. Description is plain text. Labels are trimmed, unique values. Due date is an optional calendar date. Subtasks have a title and a complete flag, with one level only.</p><p><strong>Queries:</strong> Search title and description without case sensitivity. Priority and label filters combine with AND. Clear filters restores all tasks. Keep the shared query when the user changes views. Show total and matching task counts. Disable manual reorder while filters are active.</p><p><strong>Table:</strong> Show ID, title, status, priority, labels, due date and subtask progress. Open the same editor from a row. Status edits use the same store operation as board moves. Sort by title, priority, status or due date; missing dates sort last. A sort changes the table only.</p><p><strong>Memory:</strong> One page session owns one task collection. View changes retain it; reload restores the same seeded examples. No browser persistence, external API or product telemetry.</p><h3>Domain model</h3><div class="table-wrap"><table><thead><tr><th>Entity</th><th>Fields</th><th>Invariant</th></tr></thead><tbody><tr><td>Task</td><td>id, title, description, status, priority, labels[], dueDate?, position, subtasks[]</td><td>One stable ID; exactly one valid status; one position in its lane.</td></tr><tr><td>Subtask</td><td>id, title, complete</td><td>One parent task; no children of its own.</td></tr><tr><td>TaskStatus enum</td><td>Backlog, Ready, InProgress, Review, Done</td><td>One definition for value, label, order and colour token.</td></tr><tr><td>Priority enum</td><td>High, Medium, Low</td><td>One definition for label, sort order and visual mark.</td></tr><tr><td>Query state</td><td>search, priority?, label?, view, tableSort</td><td>Filters are shared; table sort never changes task positions.</td></tr></tbody></table></div><h3>Editor lifecycle</h3><p>Use one explicit Switchyard machine with strict unhandled-event checks. A valid commit uses the TaskStore once. The five board statuses allow every transition; they are an enum, without a second restrictive workflow machine.</p><div class="table-wrap"><table><thead><tr><th>From</th><th>Event</th><th>Guard</th><th>To</th><th>Effect</th></tr></thead><tbody><tr><td>Closed</td><td>openNew / openTask</td><td>Existing ID is valid when supplied</td><td>Editing</td><td>Create an independent draft and keep the focus origin.</td></tr><tr><td>Editing</td><td>save</td><td>Draft is valid</td><td>Closed</td><td>Commit one create/update, discard the draft and restore focus.</td></tr><tr><td>Editing</td><td>save</td><td>Draft is invalid</td><td>Editing</td><td>Show field errors and focus the first invalid field.</td></tr><tr><td>Editing</td><td>cancel</td><td>None</td><td>Closed</td><td>Discard the draft; do not mutate the task.</td></tr><tr><td>Editing</td><td>requestDelete</td><td>Task exists</td><td>ConfirmDelete</td><td>Show confirmation; keep the draft.</td></tr><tr><td>ConfirmDelete</td><td>cancelDelete</td><td>None</td><td>Editing</td><td>Return to the unchanged draft.</td></tr><tr><td>ConfirmDelete</td><td>confirmDelete</td><td>Task exists</td><td>Closed</td><td>Delete once and restore focus to a valid board/table target.</td></tr></tbody></table></div><pre aria-label="Editor state diagram in Mermaid syntax"><code>stateDiagram-v2
+    [*] --> Closed
+    Closed --> Editing: openNew / openTask
+    Editing --> Closed: save [valid] / commit
+    Editing --> Editing: save [invalid] / showErrors
+    Editing --> Closed: cancel / discard
+    Editing --> ConfirmDelete: requestDelete [taskExists]
+    ConfirmDelete --> Editing: cancelDelete
+    ConfirmDelete --> Closed: confirmDelete [taskExists] / remove
+</code></pre><p>The diagram above uses Mermaid syntax. Impossible states: a closed editor with an active draft; delete confirmation for an unsaved task; two independent copies of a task in the views.</p><h3>Quality targets for the PRD</h3><p>Proposed targets: WCAG 2.2 AA; all primary actions work by keyboard; no serious or critical axe findings in the tested states; layouts work at 360 px with intentional board/table scroll. Check combined filters and moves on 500 in-memory tasks. Exact timing budgets remain a PRD decision, not a measured claim.</p></section>
+<section id="risks"><h2>Risks and controls</h2><div class="table-wrap"><table><thead><tr><th>Risk</th><th>Effect</th><th>Control</th></tr></thead><tbody><tr><td>Stale guides and package peers</td><td>An example fails on current exports.</td><td>Step 0 verifies registry versions, declarations and a combined smoke build. Keep the lockfile.</td></tr><tr><td>Two view models</td><td>Board and table disagree.</td><td>Use one TaskStore, shared filters and stable IDs. Test edits across view switches.</td></tr><tr><td>Draft leaks</td><td>Cancel keeps unwanted edits.</td><td>Clone nested subtasks and labels. Commit only after valid Save.</td></tr><tr><td>Colour is the only signal</td><td>Some users cannot identify status.</td><td>Repeat status names/icons and test contrast, focus and keyboard access.</td></tr><tr><td>Unexpected data loss</td><td>A reload removes a user edit.</td><td>Show the data lifetime in the app header. Seed predictable examples after reload.</td></tr><tr><td>Package count expands scope</td><td>The prototype gains services or AI it does not need.</td><td>Use the named package map. Defer Marquetry, Benchdog and remote adapters.</td></tr></tbody></table></div></section>
+<section id="migrations"><h2>Migrations</h2><p>This feature has no migration. No stored data exists, and the first cut has no persistence.</p></section>
+<section id="infrastructure"><h2>Infrastructure</h2><p>The app needs a development toolchain and a static production build. It needs no runtime backend, database, queue, credentials or paid service. Choose deployment later. npm access is needed for development dependencies; product interactions use no network.</p></section>
+<section id="interview"><h2>Interview record</h2><div class="table-wrap"><table class="interview"><thead><tr><th>Question</th><th>Answer</th><th>Source</th></tr></thead><tbody><tr><td>What will this session deliver?</td><td>A plan for a separate agent to build. No application implementation.</td><td>User</td></tr><tr><td>Who uses the first version?</td><td>Humans only. The later instruction replaces the earlier agent audience.</td><td>User</td></tr><tr><td>Where does it run and store data?</td><td>Browser only, in memory. No backend.</td><td>User</td></tr><tr><td>How does it connect to GitHub?</td><td>No GitHub integration.</td><td>User</td></tr><tr><td>How many projects and boards?</td><td>One project with one board.</td><td>User</td></tr><tr><td>Which task workflow?</td><td>Backlog → Ready → In progress → Review → Done.</td><td>User</td></tr><tr><td>Which task details?</td><td>Title, description, priority, labels, due date and subtasks.</td><td>User</td></tr><tr><td>Which visual direction?</td><td>Colourful board with strong column colours and prominent labels.</td><td>User</td></tr><tr><td>Which board controls?</td><td>Drag cards, keyboard moves, search, priority and label filters, plus a table view.</td><td>User</td></tr><tr><td>Which packages belong in scope?</td><td>Every Workbench package with a clear role; defer AI and server features.</td><td>User</td></tr><tr><td>Which page name and brand?</td><td>Use skilsi from the folder name. Use the chosen colourful direction, an orange page accent, system fonts and no logo.</td><td>Assumption; user rejected a restricted grey/violet choice</td></tr><tr><td>Where do documents go?</td><td>Use docs/one-pagers and the other default docs folders.</td><td>Code: repo has no README, package manifest, docs site or publish workflow</td></tr><tr><td>Does a tracker need configuration?</td><td>No external issue tracker or remote is configured. Skip tracker configuration.</td><td>Code: git remote -v has no output; User: no GitHub integration</td></tr><tr><td>How detailed are the examples?</td><td>Clickable main flows, validation, empty filter results and a reset control.</td><td>Assumption: sufficient to review this first cut</td></tr><tr><td>Does a page reload preserve edits?</td><td>No. Reload restores fixed sample tasks. Do not use browser persistence.</td><td>Assumption derived from User: in memory</td></tr><tr><td>Which moves are permitted?</td><td>A task can move between any of the five columns. Reopening Done is permitted. No required review gate or WIP limit.</td><td>Assumption: the user selected column names, not transition restrictions</td></tr><tr><td>What are the default task values?</td><td>Backlog status, Medium priority, no due date, no labels, no subtasks.</td><td>Assumption</td></tr><tr><td>Which subtasks belong in scope?</td><td>One level of checklist items: add, rename, check and remove. No nested tasks.</td><td>Assumption</td></tr><tr><td>What do filters and table sort do?</td><td>One shared filter state. A table sort changes presentation only. Filtered views disable manual reorder.</td><td>Assumption</td></tr><tr><td>Which priority values?</td><td>High, Medium and Low. Display text and enum members come from one definition.</td><td>Assumption</td></tr><tr><td>Who owns and reviews the page?</td><td>kb, inferred from the workspace owner. The user approves the plan.</td><td>Assumption</td></tr><tr><td>How many release steps?</td><td>Five implementation slices after a package compatibility check. The separate agent runs them in order.</td><td>Assumption</td></tr><tr><td>Is there a flag, migration or infrastructure change?</td><td>No feature flag, migration, backend, queue, account system or remote service.</td><td>User scope; Code: empty application repo</td></tr><tr><td>Which release deadline applies?</td><td>No deadline was supplied.</td><td>Assumption</td></tr><tr><td>What is the main technical risk?</td><td>Package docs and registry versions differ. Verify exports and peers together before the feature build.</td><td>Registry checks on 2026-12-05; Workbench and package guides</td></tr></tbody></table></div></section>
+<section id="changelog"><h2>Changes</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Author</th><th>Change</th></tr></thead><tbody><tr><td>2026-12-05</td><td>kb (agent)</td><td>User approved the one-pager in chat. Preparation of the detailed PRD and ADRs starts. Product implementation stays with the separate build agent.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>Recorded the human-only, memory-only scope, package evidence, colourful mock-ups and build handoff. Submitted for review.</td></tr></tbody></table></div></section>
+<p class="foot">The feature-one-pager skill of skillsaw writes this page. Status: Approved. Product implementation has not started.</p></main></div><!-- skillsaw:script --><script>
+window.SKILLSAW={"brand":"\u003cspan class=\"brand-name\">skilsi\u003c/span>","name":"skilsi"}</script>
+<script>
+// skillsaw base runtime. `skillsaw <kind> build` inlines this file into each artifact.
+// It adds the brand bar, the light / dark toggle, the contents rail and the tabs.
+// Data comes from window.SKILLSAW = { brand: "<html of the logo>", name: "<project name>" }.
+(() => {
+  const root = document.documentElement;
+  const data = window.SKILLSAW || {};
+
+  // ---------- theme ----------
+  const KEY = 'skillsaw-theme';
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  try { const t = localStorage.getItem(KEY); if (t === 'light' || t === 'dark') root.dataset.theme = t; } catch (e) {}
+
+  function themeButton() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'theme-toggle';
+    const label = () => {
+      btn.textContent = isDark() ? '☀ Light' : '☾ Dark';
+      btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      label();
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      document.dispatchEvent(new CustomEvent('skillsaw:theme', { detail: next }));
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+    label();
+    return btn;
+  }
+
+  // ---------- brand bar ----------
+  function brandBar() {
+    const sheet = document.querySelector('main.sheet');
+    if (!sheet || sheet.querySelector(':scope > .brand')) return;
+    const bar = document.createElement('div');
+    bar.className = 'brand';
+    const logo = document.createElement('span');
+    logo.className = 'brand-logo';
+    logo.innerHTML = data.brand || ''; // built by the CLI from the livery; the logo SVG is sanitised there
+    bar.append(logo, themeButton());
+    sheet.prepend(bar);
+  }
+
+  // ---------- contents rail ----------
+  function contents() {
+    const nav = document.querySelector('nav.toc');
+    if (!nav || nav.children.length) return;
+    const heads = [...document.querySelectorAll('main.sheet section[id] > h2')];
+    if (!heads.length) return;
+    const over = document.createElement('div');
+    over.className = 'overline';
+    over.textContent = 'Contents';
+    nav.append(over);
+    const links = heads.map((h) => {
+      const a = document.createElement('a');
+      a.href = '#' + h.parentElement.id;
+      a.textContent = h.textContent;
+      nav.append(a);
+      return a;
+    });
+    if (!('IntersectionObserver' in window)) return;
+    const seen = new Set();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      const first = heads.findIndex((h) => seen.has(h.parentElement));
+      links.forEach((a, i) => a.classList.toggle('on', i === first));
+    }, { rootMargin: '-10% 0px -60% 0px' });
+    heads.forEach((h) => io.observe(h.parentElement));
+  }
+
+  // ---------- tabs ----------
+  // <div class="tabs" data-group="g"><button data-tab="a">A</button>…</div>
+  // <div class="tab-panel" data-group="g" data-tab="a">…</div>
+  function tabs() {
+    document.querySelectorAll('.tabs').forEach((bar) => {
+      const group = bar.dataset.group || '';
+      const buttons = [...bar.querySelectorAll('button[data-tab]')];
+      const panels = [...document.querySelectorAll('.tab-panel')].filter((p) => (p.dataset.group || '') === group);
+      bar.setAttribute('role', 'tablist');
+      const show = (name) => {
+        buttons.forEach((b) => { b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(b.dataset.tab === name)); });
+        panels.forEach((p) => { p.hidden = p.dataset.tab !== name; });
+      };
+      buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
+      const start = buttons.find((b) => b.getAttribute('aria-selected') === 'true') || buttons[0];
+      if (start) show(start.dataset.tab);
+    });
+  }
+
+  const start = () => { brandBar(); contents(); tabs(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+<script>
+// Feature one-pager runtime. It connects the page to the mock-up pages that it embeds:
+// each mock-up tells its height, and the page tells each mock-up the light or dark theme.
+(() => {
+  const frames = [...document.querySelectorAll('.viewer iframe')];
+  const tell = (frame) => {
+    const theme = document.documentElement.dataset.theme;
+    if (theme && frame.contentWindow) frame.contentWindow.postMessage({ skillsawTheme: theme }, '*');
+  };
+  window.addEventListener('message', (e) => {
+    const frame = frames.find((f) => f.contentWindow === e.source);
+    const height = frame && e.data && Number(e.data.skillsawHeight);
+    if (!frame || !height) return;
+    if (height > 100) frame.style.height = Math.min(height, 4000) + 'px';
+    tell(frame); // a mock-up sends its height when it loads, so this also gives it the theme
+  });
+  document.addEventListener('skillsaw:theme', () => frames.forEach(tell));
+})();
+</script><!-- /skillsaw:script --></body></html>

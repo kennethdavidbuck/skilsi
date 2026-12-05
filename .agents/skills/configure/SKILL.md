@@ -1,0 +1,80 @@
+---
+name: configure
+description: Configure skillsaw for a repo one time after the install - the livery (the project name, the accent colour, the logo and the fonts of the pages), the folders of the artifacts and the issue tracker. Use one time after `npx @skillsaw/cli install`, when the user asks to configure skillsaw, to change the branding or the livery of the pages, or to change where pages and tickets go.
+---
+
+# Configure
+
+This skill writes `.skillsaw/config.json` for the host repo. It does four procedures of
+`skillsaw-interviews.md`, in one interview, so that a later skill asks nothing about them.
+
+- The livery (section 6): the brand of the pages.
+- The folders (section 7): where each artifact type goes.
+- The tracker (section 8): where tickets go, and which URL opens a page from a ticket.
+- The design system (section 10): the tokens, components, rules and chrome of the app, for
+  the mock-ups. Ask about it only when the repo has a user interface.
+
+`npx @skillsaw/cli install` (or `install --local`, or `local` after a plugin install) tells the user to do this skill next. The install asks no
+question, because an agent can run it. Each skill that makes a page also does the livery
+procedure when the repo has no livery, so this skill is the first time, not the only time.
+
+**Language and rules.** Write in ASD-STE100 (`simplified-technical-english.md`). Find each named rule in `.claude/rules/`, `.agents/rules/` or `${CLAUDE_PLUGIN_ROOT}/rules/`, in that order.
+
+| File | Contents |
+|------|----------|
+| [reference/interview.md](reference/interview.md) | The question bank of the interview |
+
+## Procedure
+
+### 1. Read
+
+1. Read `.skillsaw/config.json`, if it is there.
+2. Run these commands. Each one tells you what is set and where it comes from.
+
+   ```sh
+   npx @skillsaw/cli livery show
+   npx @skillsaw/cli docs show
+   npx @skillsaw/cli tracker show
+   npx @skillsaw/cli design show
+   ```
+
+3. Read the sources that sections 6, 7 and 8 of `skillsaw-interviews.md` name: `README.md`,
+   the package manifest, the design tokens, the logo files, `docs/`, the publish workflows and
+   the issue links.
+
+### 2. Interview
+
+Do the interview as `skillsaw-interviews.md` says. The question bank is `reference/interview.md`.
+Read first, then ask only the gaps, in rounds. This is a small task: 0 to 5 questions.
+
+When the user asks to change the livery of a repo that has one, sections 6, 7 and 8 say "ask
+nothing". Ignore that skip for the part that the user wants to change: ask its question, with
+the current value as one option.
+
+### 3. Save
+
+Run the commands of the four sections with the answers:
+
+```sh
+npx @skillsaw/cli livery set --name "<name>" --accent '#rrggbb' [--logo <path>] [--accent-dark '#rrggbb'] [--font-sans "<fonts>"] [--fonts-url https://…]
+npx @skillsaw/cli docs set --adr <dir> --prd <dir> --one-pager <dir> --walkthrough <dir> --quality <dir> --design-review <dir>
+npx @skillsaw/cli tracker set --kind <linear|github|jira|other> --space "<space>" [--pages-url https://…]
+npx @skillsaw/cli design set --system "<name>" --tokens <a.css> --components <path|URL> --rules <a.md> --chrome <file> [--fonts-url https://…] [--claude https://claude.ai/…]
+```
+
+Run `docs set` only when the folders are not the `docs/<kind>` defaults (section 7, step 5).
+Run `tracker set` only when the team uses a tracker. Run `design set` only when the repo has
+a user interface.
+
+### 4. Report
+
+1. Run `livery show`, `docs show`, `tracker show` and `design show` again.
+2. Tell the user each value and its source, in one line each.
+3. If pages exist already, run `npx @skillsaw/cli <kind> build <file>` for each page, so that
+   the pages get the new livery.
+4. If `.skillsaw/config.json` has `"local": true`, tell the user that the config, the logo and
+   the pages stay on this machine: `docs set` and `livery set` keep `.git/info/exclude` current.
+   Else tell the user to commit `.skillsaw/config.json` and the logo file.
+
+This skill makes no artifact, so it has no interview record. Give the assumptions in the
+report.
