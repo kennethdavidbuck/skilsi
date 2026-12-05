@@ -184,20 +184,20 @@ img{max-width:100%;height:auto}
 <header>
   <div class="overline">Knowledge base</div>
   <h1>Knowledge base</h1>
-  <p class="lead">4 pages in 1 group.</p>
+  <p class="lead">5 pages in 1 group.</p>
   <dl class="meta">
   <div><dt>Status</dt><dd data-meta="status" data-status="current"><span class="tag">Current</span></dd></div>
   <div><dt>Owner</dt><dd data-meta="owner">skillsaw</dd></div>
   <div><dt>Last change</dt><dd data-meta="date">2026-12-05</dd></div>
   </dl>
 </header>
-<nav class="kb-kinds" aria-label="Indexes of each kind"><ul><li><a href="adr/index.html">Architecture decision records</a></li><li><a href="prd/index.html">Product requirements</a></li><li><a href="one-pagers/index.html">Feature one-pagers</a></li></ul></nav>
+<nav class="kb-kinds" aria-label="Indexes of each kind"><ul><li><a href="adr/index.html">Architecture decision records</a></li><li><a href="prd/index.html">Product requirements</a></li><li><a href="one-pagers/index.html">Feature one-pagers</a></li><li><a href="walkthroughs/index.html">Walkthroughs</a></li></ul></nav>
 <section id="tree" class="wide">
   <h2>The tree</h2>
   <div class="kb-controls" hidden>
     <label>Search <input type="search" name="q" autocomplete="off"></label>
-    <label>Status <select name="status"><option value="">All</option><option value="accepted">accepted</option><option value="approved">approved</option><option value="building">building</option></select></label>
-    <label>Kind <select name="kind"><option value="">All</option><option value="adr">ADR</option><option value="prd">PRD</option><option value="one-pager">One-pager</option></select></label>
+    <label>Status <select name="status"><option value="">All</option><option value="accepted">accepted</option><option value="approved">approved</option><option value="building">building</option><option value="draft">draft</option></select></label>
+    <label>Kind <select name="kind"><option value="">All</option><option value="adr">ADR</option><option value="prd">PRD</option><option value="one-pager">One-pager</option><option value="walkthrough">Walkthrough</option></select></label>
     <button type="button" data-open="1">Expand all</button>
     <button type="button" data-open="">Collapse all</button>
   </div>
@@ -225,6 +225,11 @@ img{max-width:100%;height:auto}
 </details>
 </div></div>
 </details>
+<details class="kb-node" open data-kind="walkthrough" data-status="draft" data-text="create and review a task create a task, review it in both views, and confirm its deletion.">
+<summary><span class="kb-kind">Walkthrough</span> <a href="walkthroughs/2026-12-05-task-flow/index.html">Create and review a task</a> <span class="tag">Draft</span> <span class="kb-sub">kb · changed 2026-12-05</span></summary>
+<div class="kb-body"><p class="kb-lead">Create a task, review it in both views, and confirm its deletion.</p>
+</div>
+</details>
 </section>
 </section>
 <section id="whats-new">
@@ -237,7 +242,8 @@ img{max-width:100%;height:auto}
 <tr><td>2026-12-05</td><td><a href="adr/0002-canonical-memory-store/index.html">Keep one canonical page-memory store with private drafts</a></td><td>kb (agent)</td><td>Recorded and accepted the technical direction from the user-approved one-pager. Product implementation and confirmation checks remain with the separate agent.</td></tr>
 <tr><td>2026-12-05</td><td><a href="one-pagers/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>User approved the one-pager in chat. Preparation of the detailed PRD and ADRs starts. Product implementation stays with the separate build agent.</td></tr>
 <tr><td>2026-12-05</td><td><a href="one-pagers/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>Recorded the human-only, memory-only scope, package evidence, colourful mock-ups and build handoff. Submitted for review.</td></tr>
-<tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>WI-6 started after WI-5 commit b001b61 and is blocked, not complete. The current user instruction authorizes the existing scope; no expert approval is claimed. Unit/harnessed, axe, production timing and memory/network evidence are retained. Built Jig fails browser use: its required Switchyard 0.5.x runtime differs from the app 0.8.0 set, and its stale welcome overlay blocks the canvas. The package compatibility gate is reopened. Per the user&#39;s explicit conflict-stop instruction, dependent work stops pending a version-alignment decision. Reproduction, remedy proposal and remaining gates; all 27 requirement statuses. No independent review or draft PR exists; documents remain unpublished. Publishing feat/skilsi-tracker also failed: GitHub returned HTTP 403, denying write access to openclaw72. Six local commits are preserved; repository write credentials are required.</td></tr>
+<tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>The user authorized compatibility trials and requested review after verification. WI-1 correction 56c2b4c aligns Switchyard 0.5.0 with Jig 0.2.0; built workshop pointer use passes. WI-6 implementation checks pass: 18 unit/harnessed tests, 13 browser checks, production privacy/performance, refreshed screenshots and a real walkthrough. Final evidence and limits; all 27 requirement results. Draft PR #1 contains the original six commits and correction. The prior 403 failure is historical; normal publication now succeeds. Independent review remains pending with the foreman. The PRD stays Building under explicit user authorization of its existing scope; no expert approval or shipped status is claimed. Documents remain unpublished.</td></tr>
+<tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>Historical checkpoint b655210: WI-6 started after WI-5 commit b001b61 and was blocked, not complete. The current user instruction authorizes the existing scope; no expert approval is claimed. Unit/harnessed, axe, production timing and memory/network evidence are retained. Built Jig fails browser use: its required Switchyard 0.5.x runtime differs from the app 0.8.0 set, and its stale welcome overlay blocks the canvas. The package compatibility gate is reopened. Per the user&#39;s explicit conflict-stop instruction, dependent work stops pending a version-alignment decision. Reproduction, remedy proposal and remaining gates; all 27 requirement statuses. No independent review or draft PR exists; documents remain unpublished. Publishing feat/skilsi-tracker also failed: GitHub returned HTTP 403, denying write access to openclaw72. Six local commits are preserved; repository write credentials are required.</td></tr>
 <tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>WI-5 started after WI-4 commit 4d51e47 and is complete: shared search/filters, counts, empty states, Lattice table and deterministic sorts. Cross-view flow and 360/768/1440 layout checks pass. WI-5 evidence. Exact commit follows in WI-6.</td></tr>
 <tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>WI-4 started after WI-3 commit 34e9dd5 and is complete: the interactive machine design preceded editor code; private Millwork drafts, strict Switchyard transitions, Joinery/Formwright controls and confirmed deletion pass unit and browser checks. WI-4 evidence. Exact implementation commit follows in WI-5. No expert approval is claimed.</td></tr>
 <tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>WI-3 complete: pointer/keyboard/menu moves, cancel, reopen, reorder, focus, announcements and hidden-order tests pass. WI-3 evidence. Commit reference follows in WI-4.</td></tr>
@@ -248,6 +254,7 @@ img{max-width:100%;height:auto}
 <tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>WI-1 started on feat/skilsi-tracker for work item 4de3d8fe-10bc-55fc-a6bd-37cbf6e51a15. The current user instruction explicitly authorizes implementation of this existing PRD scope. This records user authorization, not expert approval. Combined fixture passes production build, typecheck and Chromium interactions. Clean-install verification remains in work.</td></tr>
 <tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>Added both linked accepted ADRs. Checked PRD diagram rendering and embedded mock-up content in Chrome. Full product checks remain in WI-6.</td></tr>
 <tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>Detailed the approved plan as 27 requirements, six ordered work items, frontend contracts, diagrams and two technical decisions. New detailed specification is In review; the one-pager approval is retained.</td></tr>
+<tr><td>2026-12-05</td><td><a href="walkthroughs/2026-12-05-task-flow/index.html">Create and review a task</a></td><td>kb (agent)</td><td>Capture the real application flow for PR #1. Product acceptance and independent review are separate checks.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -256,7 +263,7 @@ img{max-width:100%;height:auto}
   <div class="table-wrap"><table>
     <thead><tr><th>Date</th><th>Author</th><th>Change</th></tr></thead>
     <tbody>
-<tr><td>2026-12-05</td><td>skillsaw</td><td>Built from 4 pages.</td></tr>
+<tr><td>2026-12-05</td><td>skillsaw</td><td>Built from 5 pages.</td></tr>
     </tbody>
   </table></div>
 </section>

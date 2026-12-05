@@ -15,6 +15,7 @@ for (const width of [360, 768, 1440]) {
       const overflow = () =>
         page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
       expect(await overflow()).toBe(false);
+      await expect(page.locator('.lt-board-lane-title svg')).toHaveCount(5);
       await page.screenshot({
         path: 'docs/evidence/screenshots/board-' + width + '.png',
         fullPage: true,
@@ -34,6 +35,13 @@ for (const width of [360, 768, 1440]) {
       const box = await page.getByRole('dialog').boundingBox();
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+      for (const name of ['Save task', 'Cancel']) {
+        const action = page.getByRole('button', { name, exact: true });
+        await action.scrollIntoViewIfNeeded();
+        const actionBox = await action.boundingBox();
+        expect(actionBox.y).toBeGreaterThanOrEqual(0);
+        expect(actionBox.y + actionBox.height).toBeLessThanOrEqual(961);
+      }
       await page.screenshot({
         path: 'docs/evidence/screenshots/editor-' + width + '.png',
         fullPage: true,

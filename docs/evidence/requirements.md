@@ -1,33 +1,35 @@
-# Requirement evidence map — blocked WI-6 checkpoint
+# Requirement evidence map — implementation verified, independent review pending
 
-This map records executed checks, not final release acceptance. The Jig runtime blocker reopens package compatibility. Final full-suite verification and independent review remain outstanding. See [WI-6](../implementation/wi-6.md) for commands, measurements and limitations.
+This map records executed checks for draft PR #1. It does not claim expert approval, merge readiness or shipped status. See [WI-6](../implementation/wi-6.md) for exact commands, measurements, diagnostic failures and limits.
 
-| Requirement | Executed evidence / outstanding check |
-| --- | --- |
-| FR-1 seed/project | store contract and stack browser reload test pass: six tasks, five statuses, deterministic reset |
-| FR-2 one collection | query browser and harnessed app flow pass: edit/move across views without copy |
-| FR-3 colourful metadata | WI-5 screenshots and layout checks; theme precedence fixed by visual inspection. Card shows seed 1/3; final metadata screenshots need refresh |
-| FR-4 create | editor browser + harnessed create pass; defaults/new-delete restriction tested. Final column-add preselection/focus matrix pending |
-| FR-5 validation | exact-limit and malformed-boundary unit tests pass; invalid-title browser focus passes |
-| FR-6 private draft | store/machine tests + browser nested Cancel/Escape/reopen pass |
-| FR-7 checklist | browser add/rename/check/save and nested cancel pass; final remove/save and table-progress assertion pending |
-| FR-8 confirmed delete | harnessed remove-all-seeds and editor browser confirmation/cancel/remove pass; focus fallback covered by implementation, final delete-focus assertion pending |
-| FR-9 status moves | board pointer/keyboard cancel and Done reopening pass; final all-pairs status matrix pending |
-| FR-10 board order | store lane positions and keyboard reorder pass; table-sort unit check preserves canonical collection |
-| FR-11 keyboard moves | board browser test passes focus and live announcement, menu alternative, keyboard and pointer |
-| FR-12 filters | query unit + cross-view browser combined text/priority/label AND pass |
-| FR-13 shared query/counts/empty | query browser retains selection/counts/clear; harnessed delete-all reaches distinct empty project |
-| FR-14 hidden order | shared-move-policy unit test passes hidden destination append and same-lane rejection; board explains clear-to-reorder |
-| FR-15 Lattice table | cross-view browser table edit/move pass. Progress column added and typechecked; final column assertion pending |
-| FR-16 table sorts | both directions/date-last/no-board-mutation unit checks and eight sort UI combinations pass. Default ID added in WI-6; final equality/default/priority-edit matrix pending |
-| FR-17 editor machine | graph coverage reports no missing states/transitions; unavailable-event/draft-retention unit tests pass |
-| FR-18 lifetime | deterministic reload browser + production privacy test pass, permanent header text checked |
-| FR-19 atomic commands | typed failure/invalid-ID/enum/anchor/validation snapshot unit tests pass |
-| FR-20 Jig stories | required examples authored; Jig build passes. **FAIL:** stale No-story shell overlay blocks pointer use. Harnessed main-story rendering test is typechecked, not yet executed |
-| NFR-1 accessibility | zero axe violations in seven states; focus trap/invalid field/Escape/restore and Lattice keyboard tests pass. Final full keyboard-only and manual contrast record pending |
-| NFR-2 responsive theme | board/table/editor overflow checks and nine screenshots pass at 360/768/1440. Final refresh/manual action reachability pending |
-| NFR-3 interaction time | production 500×10 fixture, five warmups, 30 raw samples/category pass ≤200 ms p95 (96.6/154.8/47.2). Final rendered-result assertions/rerun pending |
-| NFR-4 memory/network | production privacy test passes all storage, cookies, requests, independent tabs and reload checks |
-| NFR-5 reproducibility/packages | WI-1 clean install unchanged lockfile/build/lint passed initially. **FAIL:** full Jig runtime compatibility. Final clean install/full suite pending after remedy |
-| NFR-6 escaped text | production title/description/label/subtask payload flow passes, no executed elements/content logs/network; static source uses Ember escaping |
-| NFR-7 meaningful delivery | store/model/harnessed/browser evidence retained. **INCOMPLETE:** full final gates, independent review, PR confirmation and draft PR delivery |
+| Requirement | Result | Evidence |
+| --- | --- | --- |
+| FR-1 | PASS | store seed/reset; stack browser reload; six tasks across five lanes |
+| FR-2 | PASS | harnessed cross-view create/edit/move/delete; query browser |
+| FR-3 | PASS | final viewport screenshots; native status icons; card metadata and 1/3 story assertion |
+| FR-4 | PASS | editor browser: defaults, all column Add actions, created-card focus; harnessed create |
+| FR-5 | PASS | exact-limit/malformed-boundary units; browser invalid-title error/focus |
+| FR-6 | PASS | private nested store/machine tests; Cancel/Escape/reopen browser flow |
+| FR-7 | PASS | editor browser add/rename/check/cancel/remove/save; table progress 0/2 assertion |
+| FR-8 | PASS | harnessed delete-all; browser confirmation cancellation, remove and focus fallback |
+| FR-9 | PASS | browser all 25 status pairs; Done reopen; pointer and keyboard cancel |
+| FR-10 | PASS | store consecutive positions; board reorder; sort does not mutate canonical order |
+| FR-11 | PASS | board browser keyboard/pointer/menu parity, focus and live announcement; keyboard-only flow |
+| FR-12 | PASS | trimmed title/description and priority+label AND units; cross-view browser filters |
+| FR-13 | PASS | query count/clear/no-match browser; harnessed empty-project; view selections persist |
+| FR-14 | PASS | shared-move units: hidden destination append and same-lane rejection; board filter guard |
+| FR-15 | PASS | Lattice table browser edit/move; checklist progress; final table screenshots |
+| FR-16 | PASS | exact ascending/descending values, stable ID ties/default, date-last and priority edit units; eight UI sort combinations |
+| FR-17 | PASS | strict editor full graph coverage; unavailable events and rejected Save retain draft/store |
+| FR-18 | PASS | production privacy/reset and stack reload; permanent header text |
+| FR-19 | PASS | typed store failures: IDs/enums/anchors/validation preserve scalar and nested snapshots |
+| FR-20 | PASS | built Jig required story/pointer test; harnessed main-story create/cancel/table flow |
+| NFR-1 | PASS in tested states | seven-state axe zero violations; keyboard-only flow, focus checks and contrast record |
+| NFR-2 | PASS | nine final 360/768/1440 screenshots, page overflow and editor action reachability assertions |
+| NFR-3 | PASS on reference run | production 500×10 fixture; five warmups/30 samples; raw results and concurrent-workload limitation retained |
+| NFR-4 | PASS | production storage/cookie/request/log checks; independent tabs and reload reset |
+| NFR-5 | PASS with audit risk | unchanged-lock clean install; required family roles; aligned runtime; all scripts; development audit remains separate |
+| NFR-6 | PASS | production payload text in four field types; no executed markup, task-content logs or requests |
+| NFR-7 | IMPLEMENTATION CHECKS PASS; REVIEW PENDING | store/machine/harnessed/browser evidence, walkthrough and this map; foreman must dispatch independent review |
+
+The development dependency audit risk and concurrent-workload performance failure remain visible in WI-6. Pages are not externally published.

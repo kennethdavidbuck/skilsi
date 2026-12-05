@@ -1,0 +1,63 @@
+{
+  "base": "main",
+  "originalHead": "b655210dda527cadbb9aae5238274462759b07d7",
+  "compatibilityCommit": "56c2b4c",
+  "lockfileSha256": "f53d1cfe54c07bd52a7441e1e5989e9c2c618b7520ac7b0eaabbd89713552892",
+  "checks": {
+    "cleanLockedInstall": "pass; SHA-256 unchanged",
+    "dependencyTree": "npm ls --all exit 0",
+    "typecheck": "pass",
+    "lint": "types, JavaScript, templates, CSS, formatting pass",
+    "productionBuild": "pass",
+    "qunit": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "passed": 13,
+      "failed": 0
+    },
+    "builtJig": {
+      "passed": 1,
+      "failed": 0
+    },
+    "production": {
+      "passed": 2,
+      "failed": 0
+    },
+    "machineDesign": "isolated CLI 0.8.0: 12 checks in 3 tours",
+    "walkthrough": "6 captures; build/check pass",
+    "prd": "build/check pass"
+  },
+  "quality": {
+    "warnings": [],
+    "violations": [],
+    "unmeasured": [
+      {
+        "language": "typescript",
+        "tool": "lizard",
+        "metrics": [
+          "CQ-HEALTH",
+          "CQ-CC",
+          "CQ-FLOC",
+          "CQ-PARAM",
+          "CQ-NEST",
+          "CQ-LOC"
+        ],
+        "install": "python3 -m venv .venv && .venv/bin/pip install lizard"
+      },
+      {
+        "language": "typescript",
+        "tool": "depcruise",
+        "metrics": [
+          "CQ-COUP"
+        ],
+        "install": "npm install --save-dev dependency-cruiser"
+      }
+    ],
+    "gts": "self-inspected; not covered by metric tools"
+  },
+  "review": "not performed; foreman dispatch pending",
+  "delivery": "single draft PR #1; not ready/merged/shipped"
+}

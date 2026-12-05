@@ -19,11 +19,15 @@ export class TaskStatus extends Enum {
 
   get icon(): string {
     return TaskStatus.match(this)
-      .when([TaskStatus.Backlog], () => '◇')
-      .when([TaskStatus.Ready], () => '○')
-      .when([TaskStatus.InProgress], () => '◐')
-      .when([TaskStatus.Review], () => '◎')
-      .when([TaskStatus.Done], () => '✓')
+      .when([TaskStatus.Backlog], () => 'M4 4h16v16H4z M8 9h8 M8 13h5')
+      .when([TaskStatus.Ready], () => 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0')
+      .when([TaskStatus.InProgress], () => 'M12 4a8 8 0 1 0 8 8 M12 4v8h8')
+      .when(
+        [TaskStatus.Review],
+        () =>
+          'M2 12s4-7 10-7s10 7 10 7s-4 7-10 7s-10-7-10-7 M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
+      )
+      .when([TaskStatus.Done], () => 'M4 12l5 5L20 6')
       .exhaustive();
   }
 

@@ -1,3 +1,4 @@
+import StatusIcon from './status-icon';
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { fn } from '@ember/helper';
@@ -77,7 +78,7 @@ export default class TaskTable extends Component<{
         <g.Column @id="status" @label="Status" @size={{220}}>
           <:cell as |cell|><span
               class={{cell.data.status.className}}
-            >{{cell.data.status.icon}}
+            ><StatusIcon @status={{cell.data.status}} />
               {{cell.data.status.label}}</span><TaskMoveSelect
               @task={{cell.data}}
             /></:cell>

@@ -1,3 +1,4 @@
+import StatusIcon from './status-icon';
 import { fn } from '@ember/helper';
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
@@ -79,9 +80,7 @@ export default class TaskBoard extends Component<Signature> {
         {{#each this.statuses as |status|}}
           <b.Lane @key={{status}} @label={{status.label}}>
             <:header as |lane|>
-              <span class={{status.className}}><span
-                  aria-hidden="true"
-                >{{status.icon}}</span>
+              <span class={{status.className}}><StatusIcon @status={{status}} />
                 {{status.label}}
                 <span class="lane-count">{{lane.count}}</span></span>
               {{#if @onNew}}<button

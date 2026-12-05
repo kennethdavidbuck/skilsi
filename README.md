@@ -2,7 +2,7 @@
 
 A colourful browser-only tracker for one project, with a shared board and table. Tasks and filters live in page memory. **Changes reset on reload.**
 
-Implementation checkpoint: WI-1 through WI-5 are committed; WI-6 is incomplete. A required Jig/Switchyard runtime conflict blocks final verification and PR delivery. See [the exact reproduction and proposed remedy](docs/implementation/wi-6.md) and [the requirement evidence map](docs/evidence/requirements.md). No shipped status or expert approval is claimed.
+Implementation and compatibility corrections are in [draft PR #1](https://github.com/kennethdavidbuck/skilsi/pull/1). The required package set uses Switchyard 0.5.0 with Jig 0.2.0. The built workshop now passes real pointer interaction checks. Final evidence and independent review status are in [WI-6](docs/implementation/wi-6.md) and the [requirement map](docs/evidence/requirements.md). No shipped status or expert approval is claimed.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ npm run build:jig
 npx playwright test --config playwright.jig.config.mjs
 ```
 
-The final Jig browser command currently fails: the selected canvas renders behind a stale welcome overlay. This failure is retained, not skipped.
+The Jig browser command checks every required example and real pointer actions. It also asserts that the welcome overlay disappears after selection.
 
 For the separate 500-task production fixture and memory/network checks:
 
@@ -49,6 +49,7 @@ export PATH=/data/workspace/toolchain/bin:$PATH
 export LD_LIBRARY_PATH=/data/workspace/browser-tools/lib:${LD_LIBRARY_PATH:-}
 export FONTCONFIG_PATH=/tmp/fonts
 export CHROMIUM_PATH=/tmp/chromium
+export CHROME_BIN=/tmp/chromium
 export CI=1
 ```
 
@@ -61,10 +62,22 @@ The [PRD](docs/prd/2026-12-05-kanban-tracker/index.html), approved one-pager and
 The interactive [editor machine reader](docs/machines/task-editor/machine.html) was generated and browser-tested before the editor implementation. No HTML publishing tool is available; planning and machine reader pages have not been published.
 
 ```sh
-npx switchyard design check docs/machines/task-editor --legacy
-npx switchyard design build docs/machines/task-editor --legacy
+# The application CLI 0.5.0 predates design commands. Use an isolated tool directory.
+npm install --prefix /tmp/skilsi-design-cli @switchyard-ts/cli@0.8.0 @switchyard-ts/core@0.8.0 @switchyard-ts/graph@0.8.0 typescript@6.0.3
+node /tmp/skilsi-design-cli/node_modules/@switchyard-ts/cli/dist/cli.js design check docs/machines/task-editor --legacy
+node /tmp/skilsi-design-cli/node_modules/@switchyard-ts/cli/dist/cli.js design build docs/machines/task-editor --legacy
 npx @skillsaw/cli prd build docs/prd/2026-12-05-kanban-tracker/index.html
 npx @skillsaw/cli prd check docs/prd/2026-12-05-kanban-tracker/index.html
 ```
 
-Required package roles and versions are recorded in [WI-1](docs/implementation/wi-1.md). Its initial compatibility conclusion is reopened by the WI-6 runtime failure. npm audit currently reports 52 development-tooling findings, including one high-severity tmp path-traversal finding; details and limits are in WI-6.
+Required package roles and versions are recorded in [WI-1](docs/implementation/wi-1.md). Its correction records the passing version-alignment trial and isolated design tool. npm audit currently reports 52 development-tooling findings, including one high-severity tmp path-traversal finding; details and limits are in WI-6.
+
+The [real application walkthrough](docs/walkthroughs/2026-12-05-task-flow/index.html) shows create, search, table moves, confirmed deletion and reload reset. Refresh it with:
+
+```sh
+npx @skillsaw/cli walkthrough capture docs/walkthroughs/2026-12-05-task-flow --start
+npx @skillsaw/cli walkthrough build docs/walkthroughs/2026-12-05-task-flow/index.html
+npx @skillsaw/cli walkthrough check docs/walkthroughs/2026-12-05-task-flow/index.html
+```
+
+The capture uses Playwright's installed browser. The shared sandbox maps its verified Chromium executable into Playwright's external browser cache. No browser binaries or toolchain files are product dependencies.

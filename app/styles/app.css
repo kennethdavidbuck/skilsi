@@ -337,7 +337,15 @@ a:focus-visible,
 }
 
 .task-grid .move-control {
+  display: flex;
   margin-top: 4px;
+}
+
+.task-grid [data-column-id="status"] {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
 }
 
 .task-grid .badge {
@@ -369,4 +377,10 @@ a:focus-visible,
 .story-card-preview {
   width: 280px;
   padding: 20px;
+}
+
+.status-icon {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 4px;
 }

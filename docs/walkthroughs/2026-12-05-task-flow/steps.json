@@ -1,0 +1,194 @@
+{
+  "audience": "both",
+  "phone": false,
+  "allowOrigins": [],
+  "steps": [
+    {
+      "id": "board",
+      "title": "Start with the project board",
+      "actions": [
+        {
+          "goto": "/"
+        }
+      ],
+      "highlight": {
+        "role": "button",
+        "name": "+ New task",
+        "exact": true
+      },
+      "after": [
+        {
+          "click": {
+            "role": "button",
+            "name": "+ New task",
+            "exact": true
+          }
+        }
+      ],
+      "expected": "Six sample tasks appear in five named columns. The header explains the reload reset.",
+      "expectedAfter": "The New task dialog opens.",
+      "help": "Select New task to add work to the project.",
+      "warning": "Changes reset on reload."
+    },
+    {
+      "id": "draft",
+      "title": "Describe the task",
+      "actions": [
+        {
+          "fill": {
+            "role": "textbox",
+            "name": "Title",
+            "exact": true
+          },
+          "value": "Review the first release"
+        },
+        {
+          "fill": {
+            "role": "textbox",
+            "name": "Description",
+            "exact": true
+          },
+          "value": "Check the shared board and table."
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Add subtask",
+            "exact": true
+          }
+        },
+        {
+          "fill": {
+            "role": "textbox",
+            "name": "Subtask title",
+            "exact": true
+          },
+          "value": "Check keyboard focus"
+        }
+      ],
+      "highlight": {
+        "role": "button",
+        "name": "Save task",
+        "exact": true
+      },
+      "after": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Save task",
+            "exact": true
+          }
+        }
+      ],
+      "expected": "The private draft has a title, description and one subtask.",
+      "expectedAfter": "The dialog closes and the board contains the new task.",
+      "help": "Enter the title and details. Select Save task."
+    },
+    {
+      "id": "saved",
+      "title": "Find the saved task",
+      "actions": [
+        {
+          "fill": {
+            "role": "searchbox",
+            "name": "Search tasks",
+            "exact": true
+          },
+          "value": "Review the first release"
+        }
+      ],
+      "highlight": {
+        "role": "button",
+        "name": "Table",
+        "exact": true
+      },
+      "after": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Table",
+            "exact": true
+          }
+        }
+      ],
+      "expected": "The board shows one matching task.",
+      "expectedAfter": "The table shows the same task and checklist count.",
+      "help": "Search for the task. Select Table to review the same details."
+    },
+    {
+      "id": "table",
+      "title": "Move the task in the table",
+      "actions": [
+        {
+          "select": {
+            "role": "combobox",
+            "name": "Move SK-7",
+            "exact": true
+          },
+          "value": "review"
+        }
+      ],
+      "highlight": {
+        "role": "button",
+        "name": "Review the first release",
+        "exact": true
+      },
+      "after": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Review the first release",
+            "exact": true
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Delete\u2026",
+            "exact": true
+          }
+        }
+      ],
+      "expected": "The task has Review status and 0/1 subtasks complete.",
+      "expectedAfter": "The confirmation names the task.",
+      "help": "Change the status with Move. Open the title, then select Delete to see the confirmation."
+    },
+    {
+      "id": "delete",
+      "title": "Confirm the deletion",
+      "highlight": {
+        "role": "button",
+        "name": "Delete task",
+        "exact": true
+      },
+      "after": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Delete task",
+            "exact": true
+          }
+        }
+      ],
+      "expected": "The dialog asks whether to delete the named task.",
+      "expectedAfter": "The task disappears and No tasks match appears.",
+      "help": "Select Delete task to remove the task for this session."
+    },
+    {
+      "id": "reset",
+      "title": "Reload restores the samples",
+      "actions": [
+        {
+          "goto": "/"
+        }
+      ],
+      "highlight": {
+        "role": "button",
+        "name": "+ New task",
+        "exact": true
+      },
+      "expected": "The six original tasks return and the search is empty.",
+      "help": "Reload the page to restore the sample project."
+    }
+  ]
+}

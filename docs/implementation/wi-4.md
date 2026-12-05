@@ -9,3 +9,7 @@ Millwork shapes hold private primitive fields and keyed subtask shapes. Real-enu
 Verification: missing editor module first failed typecheck (red); implementation passes typecheck and eight QUnit tests. The browser create/invalid Save/nested edits/delete-cancel/Escape/reopen/confirmed-delete/plain-text flow passes without browser errors. The browser test caught and fixed capability-proxy template access, nested form teardown rollback during confirmation, and an asynchronous form baseline after machine draft release. JS/template/CSS lint pass. Skillsaw source hints complete without findings.
 
 WI-4 complete. Full cross-view acceptance, exhaustive boundary matrix, accessibility and performance remain WI-6.
+
+## Delivery reference
+
+Implementation commit: [4d51e47](https://github.com/kennethdavidbuck/skilsi/commit/4d51e470da9c4d1f9570f287f73dd30d5f79a000). Delivered on feat/skilsi-tracker through [draft PR #1](https://github.com/kennethdavidbuck/skilsi/pull/1). Final aligned-runtime checks and independent review status: [WI-6](wi-6.md).

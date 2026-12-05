@@ -17,3 +17,7 @@ Executed checks:
 Testem discovers the sandbox browser through a google-chrome symlink outside the checkout. It reports Chrome 158.0. A duplicate Switchyard waiter warning appears from dependency copies; the tests pass. No application content enters logs.
 
 WI-2 completes the shell/store slice. Board interactions, forms, queries/table and full acceptance remain WI-3 through WI-6.
+
+## Delivery reference
+
+Implementation commit: [4863132](https://github.com/kennethdavidbuck/skilsi/commit/4863132bea746cc44a794fa0f66e934376342caa). Delivered on feat/skilsi-tracker through [draft PR #1](https://github.com/kennethdavidbuck/skilsi/pull/1). Final aligned-runtime checks and independent review status: [WI-6](wi-6.md).
