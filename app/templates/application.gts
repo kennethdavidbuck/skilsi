@@ -1,2 +1,2 @@
-import StackCheck from '../components/stack-check';
-<template><StackCheck /></template>
+import Tracker from '../components/tracker';
+<template><Tracker /></template>

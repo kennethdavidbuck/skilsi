@@ -1,29 +1,28 @@
 import { test, expect } from '@playwright/test';
 
-test('required packages render and the strict machine transitions', async ({
+test('the seeded project shows all five statuses and resets deterministically', async ({
   page,
 }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   await expect(
-    page.getByRole('heading', { name: 'skilsi stack verification' }),
+    page.getByRole('heading', { name: 'The first release', exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole('grid', { name: 'Package verification table' }),
+    page.getByText('Changes reset on reload.', { exact: true }),
   ).toBeVisible();
-  await expect(page.getByLabel('Title', { exact: true })).toHaveValue(
-    'Verify the Workbench stack',
+  for (const name of ['Backlog', 'Ready', 'In progress', 'Review', 'Done']) {
+    await expect(
+      page.getByRole('heading', { name: new RegExp(name) }),
+    ).toBeVisible();
+  }
+  const before = await page.locator('[data-task-id]').allTextContents();
+  expect(before).toHaveLength(6);
+  await page.reload();
+  await expect(page.locator('[data-task-id]')).toHaveCount(6);
+  expect(await page.locator('[data-task-id]').allTextContents()).toEqual(
+    before,
   );
-  await page.getByRole('button', { name: 'Open machine', exact: true }).click();
-  await expect(
-    page.getByText('Machine opened.', { exact: true }),
-  ).toBeVisible();
-  await page
-    .getByRole('button', { name: 'Close machine', exact: true })
-    .click();
-  await expect(
-    page.getByRole('button', { name: 'Open machine', exact: true }),
-  ).toBeVisible();
   expect(errors).toEqual([]);
 });
