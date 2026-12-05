@@ -1,54 +1,70 @@
 # skilsi
 
-This README outlines the details of collaborating on this Ember application.
-A short introduction of this app could easily go here.
+A colourful browser-only tracker for one project, with a shared board and table. Tasks and filters live in page memory. **Changes reset on reload.**
 
-## Prerequisites
+Implementation checkpoint: WI-1 through WI-5 are committed; WI-6 is incomplete. A required Jig/Switchyard runtime conflict blocks final verification and PR delivery. See [the exact reproduction and proposed remedy](docs/implementation/wi-6.md) and [the requirement evidence map](docs/evidence/requirements.md). No shipped status or expert approval is claimed.
 
-You will need the following things properly installed on your computer.
+## Run locally
 
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/) (with npm)
-- [Google Chrome](https://google.com/chrome/)
+Use Node ≥22.12 (verified: 22.21.1) and npm (verified: 10.9.4).
 
-## Installation
+```sh
+npm ci
+npm run dev
+```
 
-- `git clone <repository-url>` this repository
-- `cd skilsi`
-- `npm install`
+Open the Vite URL printed in the terminal, normally http://localhost:5173. Use New task or a lane's + button, save/cancel the draft, move cards, and switch Board/Table. The task Move control is the alternative to dragging. With filters active, moves append to the full destination lane and same-lane reorder is disabled. No account, backend or product data service is needed.
 
-## Running / Development
+Keyboard board: focus a card, Space to pick up, arrows to move, Enter/Space to drop, Escape to cancel. Tab reaches title and Move controls. Dialog Escape returns from deletion confirmation first, then discards the editor draft.
 
-- `npm run start`
-- Visit your app at [http://localhost:4200](http://localhost:4200).
-- Visit your tests at [http://localhost:4200/tests](http://localhost:4200/tests).
+## Checks
 
-### Code Generators
+Chrome/Chromium must be available to Testem for QUnit. Playwright can install its normal browser with `npx playwright install chromium`; alternatively set `CHROMIUM_PATH` to an installed compatible executable.
 
-Make use of the many generators for code, try `npm exec ember help generate` for more details
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run test:browser -- --timeout=90000
+npm run build
+npm run build:jig
+npx playwright test --config playwright.jig.config.mjs
+```
 
-### Running Tests
+The final Jig browser command currently fails: the selected canvas renders behind a stale welcome overlay. This failure is retained, not skipped.
 
-- `npm run test`
+For the separate 500-task production fixture and memory/network checks:
 
-### Linting
+```sh
+npm run build:benchmark
+npm run test:production
+```
 
-- `npm run lint`
-- `npm run lint:fix`
+The normal production build excludes the benchmark entry. Reports are in [docs/evidence](docs/evidence). `npm run jig` opens the development workshop. `npm run build:jig` writes `dist-jig`; the Jig browser config serves that directory.
 
-### Building
+This sandbox initially had no Node/npm/Chrome on PATH and could not resolve the Playwright browser CDN. Verified registry toolchains were installed outside the repo. The existing sandbox commands use:
 
-- `npm exec vite build --mode development` (development)
-- `npm run build` (production)
+```sh
+export PATH=/data/workspace/toolchain/bin:$PATH
+export LD_LIBRARY_PATH=/data/workspace/browser-tools/lib:${LD_LIBRARY_PATH:-}
+export FONTCONFIG_PATH=/tmp/fonts
+export CHROMIUM_PATH=/tmp/chromium
+export CI=1
+```
 
-### Deploying
+These paths are sandbox-specific. CI=1 enables Testem's no-sandbox launch in this container.
 
-Specify what it takes to deploy your app.
+## Planning and evidence
 
-## Further Reading / Useful Links
+The [PRD](docs/prd/2026-12-05-kanban-tracker/index.html), approved one-pager and accepted ADRs define the fixed scope. The user explicitly authorizes implementation of the existing PRD; this does not claim expert approval.
 
-- [ember.js](https://emberjs.com/)
-- [Vite](https://vite.dev)
-- Development Browser Extensions
-  - [ember inspector for chrome](https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi)
-  - [ember inspector for firefox](https://addons.mozilla.org/en-US/firefox/addon/ember-inspector/)
+The interactive [editor machine reader](docs/machines/task-editor/machine.html) was generated and browser-tested before the editor implementation. No HTML publishing tool is available; planning and machine reader pages have not been published.
+
+```sh
+npx switchyard design check docs/machines/task-editor --legacy
+npx switchyard design build docs/machines/task-editor --legacy
+npx @skillsaw/cli prd build docs/prd/2026-12-05-kanban-tracker/index.html
+npx @skillsaw/cli prd check docs/prd/2026-12-05-kanban-tracker/index.html
+```
+
+Required package roles and versions are recorded in [WI-1](docs/implementation/wi-1.md). Its initial compatibility conclusion is reopened by the WI-6 runtime failure. npm audit currently reports 52 development-tooling findings, including one high-severity tmp path-traversal finding; details and limits are in WI-6.

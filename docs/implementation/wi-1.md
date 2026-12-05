@@ -5,6 +5,10 @@ Branch: feat/skilsi-tracker. Base: main at 9411f9d5b33c0742261baaa347f28fbe47483
 
 The user explicitly authorizes the existing PRD scope on 2026-12-05. The PRD status is Building. This is user authorization, not expert approval.
 
+## WI-6 correction
+
+The initial smoke fixture and Jig build passed, but full Jig browser use later failed. The compatible-set conclusion is reopened: Jig 0.2.0 requires Switchyard 0.5.x while the app uses 0.8.0. See [WI-6 blocker and decision](wi-6.md). Do not treat the earlier build alone as complete package accountability.
+
 ## Resolved set
 
 Node 22.21.1, npm 10.9.4, Ember/CLI 6.12.0, Glimmer component 2.2.1, Vite 8.4.1.
@@ -44,4 +48,4 @@ Production warnings: generated virtual vendor script/style warnings and a main c
 
 ## Status
 
-WI-1 is complete. WI-2 through WI-6 remain pending. No product acceptance criteria beyond this package fixture are claimed. No independent review has occurred. No PR exists (GitHub open-PR query returned an empty list). Planning pages are not published; links use relative paths.
+The initial WI-1 fixture passed. WI-2 through WI-5 were subsequently committed. WI-6 has reopened the package compatibility gate and is blocked. No product acceptance criteria beyond this package fixture are claimed. No independent review has occurred. No PR exists (GitHub open-PR query returned an empty list). Planning pages are not published; links use relative paths.

@@ -1,5 +1,6 @@
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
+import TaskEmpty from './task-empty';
 import QueryToolbar from './query-toolbar';
 import TaskTable from './task-table';
 import TaskBoard from './task-board';
@@ -62,8 +63,7 @@ export default class Tracker extends Component {
         {{this.task-store.tasks.length}}
         tasks</p>
       {{#if this.emptyProject}}
-        <div class="empty-state"><h2>Your project starts here</h2><p>Create your
-            first task to begin.</p></div>
+        <TaskEmpty @hasTasks={{false}} @onClear={{this.query-state.clear}} />
       {{else if this.visibleTasks.length}}
         {{#if this.query-state.view.isBoard}}
           <TaskBoard
@@ -75,11 +75,7 @@ export default class Tracker extends Component {
           <TaskTable @items={{this.visibleTasks}} @onOpen={{this.openTask}} />
         {{/if}}
       {{else}}
-        <div class="empty-state"><h2>No matching tasks</h2><p>Try a different
-            search or clear your filters.</p><button
-            type="button"
-            {{on "click" this.query-state.clear}}
-          >Clear filters</button></div>
+        <TaskEmpty @hasTasks={{true}} @onClear={{this.query-state.clear}} />
       {{/if}}
       {{#unless this.editor.state.isClosed}}
         <TaskEditor @editor={{this.editor}} @onClosed={{this.closed}} />

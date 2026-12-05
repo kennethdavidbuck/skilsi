@@ -19,7 +19,7 @@ export default class QueryState extends Service {
   @tracked search = '';
   @tracked priority: Priority | undefined;
   @tracked label = '';
-  @tracked sortField: SortField = SortField.Title;
+  @tracked sortField: SortField = SortField.Id;
   @tracked sortDirection: SortDirection = SortDirection.Ascending;
 
   get active(): boolean {
@@ -58,6 +58,7 @@ export default class QueryState extends Service {
       return compareText(a.id, b.id);
     }
     const order = SortField.match(field)
+      .when([SortField.Id], () => compareText(a.id, b.id))
       .when([SortField.Title], () =>
         compareText(
           a.title.toLocaleLowerCase('en'),

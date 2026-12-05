@@ -4,6 +4,7 @@ html:root {
   --card: #fff;
   --card-foreground: #17213c;
   --primary: #b83c08;
+  --destructive: #9c203c;
   --primary-foreground: #fff;
   --muted: #e9edf6;
   --muted-foreground: #506079;
@@ -363,4 +364,9 @@ a:focus-visible,
   .table-sort {
     flex-wrap: wrap;
   }
+}
+
+.story-card-preview {
+  width: 280px;
+  padding: 20px;
 }

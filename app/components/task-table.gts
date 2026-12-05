@@ -23,6 +23,10 @@ export default class TaskTable extends Component<{
   get rows() {
     return this.query.sort(this.args.items);
   }
+  progress = (task: Task) =>
+    task.subtasks.filter((item) => item.complete).length +
+    '/' +
+    task.subtasks.length;
   rowId = (task: Task) => task.id;
   sort = (event: Event) => {
     const field = SortField.valueFor((event.target as HTMLSelectElement).value);
@@ -87,6 +91,11 @@ export default class TaskTable extends Component<{
               >{{label}}</span>{{/each}}</:cell>
         </g.Column>
         <g.Column @id="dueDate" @label="Due date" @size={{130}} />
+        <g.Column @id="progress" @label="Subtasks" @size={{110}}>
+          <:cell as |cell|><span aria-label="Subtask progress">{{this.progress
+                cell.data
+              }}</span></:cell>
+        </g.Column>
       </LatticeGrid>
     </div>
     <p class="sr-only" role="status">{{this.task-moves.message}}</p>

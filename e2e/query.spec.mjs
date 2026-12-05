@@ -40,7 +40,7 @@ test('filters, edits and moves share one collection across board and table', asy
     .getByRole('searchbox', { name: 'Search tasks' })
     .fill('nothing matches');
   await expect(
-    page.getByRole('heading', { name: 'No matching tasks' }),
+    page.getByRole('heading', { name: 'No tasks match' }),
   ).toBeVisible();
   await page
     .getByRole('button', { name: 'Clear filters', exact: true })

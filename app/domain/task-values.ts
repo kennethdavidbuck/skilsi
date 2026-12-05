@@ -62,6 +62,7 @@ export class View extends Enum {
 }
 
 export class SortField extends Enum {
+  static Id = SortField.of('id');
   static Title = SortField.of('title');
   static Priority = SortField.of('priority');
   static Status = SortField.of('status');

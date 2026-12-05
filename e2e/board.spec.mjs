@@ -23,7 +23,9 @@ test('keyboard move, cancel, reorder, reopen, focus and Move alternative', async
     lane(page, 'backlog').locator('.lt-list-item').first(),
   ).toHaveAttribute('data-item-id', 'SK-6');
   await expect(card(page, 'SK-1')).toBeFocused();
-  await page.getByLabel('Move SK-5', { exact: true }).selectOption('backlog');
+  await page
+    .getByRole('combobox', { name: 'Move SK-5', exact: true })
+    .selectOption('backlog');
   await expect(
     lane(page, 'backlog').locator('[data-item-id="SK-5"]'),
   ).toHaveCount(1);

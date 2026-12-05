@@ -111,9 +111,16 @@ export default class TaskEditor extends Component<Signature> {
           <p>Delete “{{this.editor.draft.title}}”?</p>
           {{#each this.issues as |issue|}}<p role="alert">{{issue}}</p>{{/each}}
           <d.Footer>
-            <Button @variant="outline" {{on "click" this.keep}}>Keep task</Button>
-            <Button @variant="destructive" {{on "click" this.remove}}>Delete
-              task</Button>
+            <Button
+              type="button"
+              @variant="outline"
+              {{on "click" this.keep}}
+            >Keep task</Button>
+            <Button
+              type="button"
+              @variant="destructive"
+              {{on "click" this.remove}}
+            >Delete task</Button>
           </d.Footer>
         {{else if this.editor.draft}}
           <Form
@@ -185,6 +192,7 @@ export default class TaskEditor extends Component<Signature> {
                     />
                   </f.Form>
                   <Button
+                    type="button"
                     @variant="ghost"
                     aria-label="Remove subtask {{index}}"
                     {{on "click" (fn this.removeSubtask subtask)}}
@@ -192,6 +200,7 @@ export default class TaskEditor extends Component<Signature> {
                 </div>
               {{/each}}
               <Button
+                type="button"
                 @variant="outline"
                 disabled={{gte this.subtasks.length 100}}
                 {{on "click" this.addSubtask}}
@@ -203,10 +212,12 @@ export default class TaskEditor extends Component<Signature> {
               >{{issue}}</p>{{/each}}
             <d.Footer>
               {{#if this.canDelete}}<Button
+                  type="button"
                   @variant="ghost"
                   {{on "click" this.requestDelete}}
                 >Delete…</Button>{{/if}}
               <Button
+                type="button"
                 @variant="outline"
                 {{on "click" this.cancel}}
               >Cancel</Button>

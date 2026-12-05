@@ -3,6 +3,7 @@ import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { on } from '@ember/modifier';
 import { LatticeBoard } from '@ember-lattice/ember';
+import boardSemantics from '../modifiers/board-semantics';
 import TaskCard from './task-card';
 import type TaskStore from '../services/task-store';
 import type QueryState from '../services/query-state';
@@ -72,6 +73,7 @@ export default class TaskBoard extends Component<Signature> {
         @headingLevel={{2}}
         @estimateSize={{240}}
         aria-describedby="board-help"
+        {{boardSemantics}}
         as |b|
       >
         {{#each this.statuses as |status|}}

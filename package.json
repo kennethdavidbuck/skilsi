@@ -33,7 +33,9 @@
     "dev": "vite",
     "jig": "vite --open /jig/",
     "build:jig": "JIG_BUILD=1 vite build",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "build:benchmark": "SKILSI_BENCHMARK=1 vite build",
+    "test:production": "playwright test --config playwright.production.config.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
