@@ -196,7 +196,7 @@ img{max-width:100%;height:auto}
   <h2>The tree</h2>
   <div class="kb-controls" hidden>
     <label>Search <input type="search" name="q" autocomplete="off"></label>
-    <label>Status <select name="status"><option value="">All</option><option value="accepted">accepted</option><option value="approved">approved</option><option value="in-review">in-review</option></select></label>
+    <label>Status <select name="status"><option value="">All</option><option value="accepted">accepted</option><option value="approved">approved</option><option value="building">building</option></select></label>
     <label>Kind <select name="kind"><option value="">All</option><option value="adr">ADR</option><option value="prd">PRD</option><option value="one-pager">One-pager</option></select></label>
     <button type="button" data-open="1">Expand all</button>
     <button type="button" data-open="">Collapse all</button>
@@ -207,8 +207,8 @@ img{max-width:100%;height:auto}
 <summary><span class="kb-kind">One-pager</span> <a href="one-pagers/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a> <span class="tag">Approved</span> <span class="kb-sub">kb · changed 2026-12-05</span> <span class="kb-count">1 PRD</span></summary>
 <div class="kb-body"><p class="kb-lead">A colourful software project tracker for people, with one board and a table over the same tasks.</p>
 <div class="kb-children">
-<details class="kb-node" open data-kind="prd" data-status="in-review" data-text="skilsi kanban tracker a browser-only software project tracker for people, with a colourful board and a table over one task collection.">
-<summary><span class="kb-kind">PRD</span> <a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a> <span class="tag">In review</span> <span class="kb-sub">kb · changed 2026-12-05</span> <span class="kb-count">2 ADRs</span></summary>
+<details class="kb-node" open data-kind="prd" data-status="building" data-text="skilsi kanban tracker a browser-only software project tracker for people, with a colourful board and a table over one task collection.">
+<summary><span class="kb-kind">PRD</span> <a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a> <span class="tag">Building</span> <span class="kb-sub">kb · changed 2026-12-05</span> <span class="kb-count">2 ADRs</span></summary>
 <div class="kb-body"><p class="kb-lead">A browser-only software project tracker for people, with a colourful board and a table over one task collection.</p>
 <div class="kb-children">
 <details class="kb-node" open data-kind="adr" data-status="accepted" data-text="use ember workbench for the browser app use a modern ember typescript app with vite/embroider and the useful ember workbench packages.">
@@ -237,6 +237,8 @@ img{max-width:100%;height:auto}
 <tr><td>2026-12-05</td><td><a href="adr/0002-canonical-memory-store/index.html">Keep one canonical page-memory store with private drafts</a></td><td>kb (agent)</td><td>Recorded and accepted the technical direction from the user-approved one-pager. Product implementation and confirmation checks remain with the separate agent.</td></tr>
 <tr><td>2026-12-05</td><td><a href="one-pagers/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>User approved the one-pager in chat. Preparation of the detailed PRD and ADRs starts. Product implementation stays with the separate build agent.</td></tr>
 <tr><td>2026-12-05</td><td><a href="one-pagers/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>Recorded the human-only, memory-only scope, package evidence, colourful mock-ups and build handoff. Submitted for review.</td></tr>
+<tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>WI-1 complete: compatible package fixture, unchanged clean-install lockfile, production build, typecheck, lint, browser smoke test and Jig build pass. Evidence: WI-1 report. Implementation commit is the WI-1 commit on feat/skilsi-tracker; its exact reference follows in WI-2.</td></tr>
+<tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>WI-1 started on feat/skilsi-tracker for work item 4de3d8fe-10bc-55fc-a6bd-37cbf6e51a15. The current user instruction explicitly authorizes implementation of this existing PRD scope. This records user authorization, not expert approval. Combined fixture passes production build, typecheck and Chromium interactions. Clean-install verification remains in work.</td></tr>
 <tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>Added both linked accepted ADRs. Checked PRD diagram rendering and embedded mock-up content in Chrome. Full product checks remain in WI-6.</td></tr>
 <tr><td>2026-12-05</td><td><a href="prd/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></td><td>kb (agent)</td><td>Detailed the approved plan as 27 requirements, six ordered work items, frontend contracts, diagrams and two technical decisions. New detailed specification is In review; the one-pager approval is retained.</td></tr>
     </tbody>
