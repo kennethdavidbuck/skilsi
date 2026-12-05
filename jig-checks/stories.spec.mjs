@@ -8,7 +8,6 @@ test('built Jig opens every required real component example', async ({
   await page.goto('/');
   const canvas = page.frameLocator('iframe');
   const open = async (name) => {
-    console.log('Open', name);
     await page.getByRole('link', { name, exact: true }).click();
   };
   await open('All five coloured lanes');
@@ -17,7 +16,7 @@ test('built Jig opens every required real component example', async ({
   ).toBeVisible();
   await expect(canvas.locator('.lt-board-lane')).toHaveCount(5);
   await page.screenshot({
-    path: 'docs/evidence/jig-blocker.png',
+    path: 'docs/evidence/screenshots/jig.png',
     fullPage: true,
   });
   await expect(page.locator('.jig-welcome')).toHaveCount(0);
@@ -39,17 +38,7 @@ test('built Jig opens every required real component example', async ({
   ).toBeVisible();
   await canvas.getByRole('dialog').press('Escape');
   await open('Field errors');
-  console.log('Submit invalid story');
-  console.log(
-    'buttons',
-    await canvas
-      .getByRole('button', { name: 'Save task', exact: true })
-      .count(),
-  );
-  await canvas
-    .getByRole('button', { name: 'Save task', exact: true })
-    .press('Enter', { timeout: 5000 });
-  console.log('Submitted');
+  await canvas.getByRole('button', { name: 'Save task', exact: true }).click();
   await expect(
     canvas.getByRole('textbox', { name: 'Title', exact: true }),
   ).toHaveAttribute('aria-invalid', 'true');

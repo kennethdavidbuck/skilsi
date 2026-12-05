@@ -5,9 +5,13 @@ Branch: feat/skilsi-tracker. Base: main at 9411f9d5b33c0742261baaa347f28fbe47483
 
 The user explicitly authorizes the existing PRD scope on 2026-12-05. The PRD status is Building. This is user authorization, not expert approval.
 
-## WI-6 correction
+## Compatibility correction for PR #1
 
-The initial smoke fixture and Jig build passed, but full Jig browser use later failed. The compatible-set conclusion is reopened: Jig 0.2.0 requires Switchyard 0.5.x while the app uses 0.8.0. See [WI-6 blocker and decision](wi-6.md). Do not treat the earlier build alone as complete package accountability.
+The user authorized compatible dependency trials after opening [draft PR #1](https://github.com/kennethdavidbuck/skilsi/pull/1). The original built-Jig test failed with the 0.8.0 application runtime: five lanes rendered but `.jig-welcome` remained. Aligning application core/Ember/graph/test to 0.5.0 removed the failure without application machine changes. The final Jig browser test passes all required stories, including real pointer actions. The dependency graph deduplicates Jig and Lattice onto core 0.5.0. Joinery retains its declared private 0.3.0 core/adapter; its dialog and form controls pass application tests.
+
+The first trial exposed the CLI 0.8.0 peer requirement. CLI 0.5.0 now satisfies the root 0.5.0 peer set. `npm ls --all` passes and a clean `npm ci` preserves the lockfile. No force flag, override, patched dependency or overlay workaround is used. The registry still reports Jig 0.2.0 as latest.
+
+CLI 0.5.0 provides diagram/export but predates the design commands. The existing design artifact checks and builds with an isolated CLI 0.8.0 toolchain outside the product dependency graph (12 checks, 3 tours). Its exact invocation is in README. This keeps the approved interactive design verifiable without a conflicting root peer. The causal result is version alignment; no more specific claim about internal tracking is required.
 
 ## Resolved set
 
@@ -21,7 +25,7 @@ The lockfile records the complete dependency graph.
 | Formwright Ember and test support | 1.3.0 | Form and field |
 | Formwright real-enums | 4.0.1 | Lane options |
 | real-enums core | 2.3.1 | CheckStatus and machine State |
-| Switchyard core, Ember, graph, test | 0.8.0 | Strict open/close machine |
+| Switchyard core, Ember, graph, test, CLI | 0.5.0 | Strict open/close machine |
 | Millwork core | 1.1.1 | Editable CheckShape |
 | harnessed core, Ember, QUnit | 0.11.0 | Babel and QUnit initialization |
 | Jig CLI, Ember, Vite | 0.2.0 | CLI init and static story build |
@@ -48,4 +52,4 @@ Production warnings: generated virtual vendor script/style warnings and a main c
 
 ## Status
 
-The initial WI-1 fixture passed. WI-2 through WI-5 were subsequently committed. WI-6 has reopened the package compatibility gate and is blocked. No product acceptance criteria beyond this package fixture are claimed. No independent review has occurred. No PR exists (GitHub open-PR query returned an empty list). Planning pages are not published; links use relative paths.
+The reopened compatibility gate passes the aligned install, build, application and built-Jig checks. [WI-6](wi-6.md) records final acceptance and remaining review status. Six original commits and the correction are delivered through the same branch and draft PR #1. The earlier HTTP 403 push failure is historical; publication succeeded after write access changed. No independent review has occurred. Pages remain unpublished.
