@@ -1,4 +1,4 @@
-import { Enum } from '@real-enums/core';
+import { Enum, is } from '@real-enums/core';
 
 export class TaskStatus extends Enum {
   static Backlog = TaskStatus.of('backlog');
@@ -57,4 +57,23 @@ export class FailureCode extends Enum {
 export class View extends Enum {
   static Board = View.of('board');
   static Table = View.of('table');
+  @is() declare isBoard: boolean;
+  @is() declare isTable: boolean;
+}
+
+export class SortField extends Enum {
+  static Title = SortField.of('title');
+  static Priority = SortField.of('priority');
+  static Status = SortField.of('status');
+  static Date = SortField.of('due-date');
+}
+export class SortDirection extends Enum {
+  static Ascending = SortDirection.of('ascending');
+  static Descending = SortDirection.of('descending');
+  get multiplier(): number {
+    return SortDirection.match(this)
+      .when([SortDirection.Ascending], () => 1)
+      .when([SortDirection.Descending], () => -1)
+      .exhaustive();
+  }
 }

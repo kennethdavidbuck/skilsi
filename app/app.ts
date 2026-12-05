@@ -1,6 +1,7 @@
 import '@ember-joinery/ember/tokens.css';
 import '@ember-joinery/ember/joinery.css';
 import '@ember-lattice/theme/lattice.css';
+import './styles/board.css';
 import Application from '@ember/application';
 import compatModules from '@embroider/virtual/compat-modules';
 import Resolver from 'ember-resolver';
