@@ -61,11 +61,15 @@
   },
   "review": {
     "request": "87453075-003b-4adc-9766-be1e439fb969",
-    "verdict": "not ready; five Important corrections",
     "correctionRecord": "docs/evidence/review-corrections.md",
-    "readinessOwner": "foreman"
+    "readinessOwner": "foreman",
+    "historicalVerdict": "not ready; five Important corrections",
+    "correctionDisposition": "R1-R5 accepted by foreman on 2026-12-06",
+    "acceptedHead": "74fa1d4559797e7b08521026a41ecf26b9ace562",
+    "acceptanceChecks": "completed; existing correction verification retained",
+    "polish": "STABLE at round 3 of 5"
   },
-  "delivery": "single draft PR #1; not ready/merged/shipped",
+  "delivery": "single PR #1; foreman owns draft-to-ready transition; unmerged and unshipped",
   "reviewedHead": "c54440f151f415501b45028b8ed9531bbef1e9d5",
   "performanceHistory": "performance-c54440f.json, performance-overlapping-capture.json and review-87453075.json preserve prior outcomes"
 }

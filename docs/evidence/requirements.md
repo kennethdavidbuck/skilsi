@@ -1,6 +1,6 @@
 # Requirement evidence map — independent review corrections
 
-This map records executed checks for draft PR #1. It does not claim expert approval, merge readiness or shipped status. Independent review request `87453075-003b-4adc-9766-be1e439fb969` returned five Important findings. See [correction dispositions](review-corrections.md) and [WI-6](../implementation/wi-6.md) for exact commands, measurements, diagnostic failures and limits.
+This map records executed checks for PR #1. Acceptance checks are complete. The foreman accepted R1–R5 at published head 74fa1d4559797e7b08521026a41ecf26b9ace562 on 2026-12-06. The foreman owns the draft-to-ready transition. The work is unmerged and unshipped. Independent review request `87453075-003b-4adc-9766-be1e439fb969` returned five Important findings. See [correction dispositions](review-corrections.md) and [WI-6](../implementation/wi-6.md) for exact commands, measurements, diagnostic failures and limits.
 
 | Requirement | Result | Evidence |
 | --- | --- | --- |
@@ -30,6 +30,6 @@ This map records executed checks for draft PR #1. It does not claim expert appro
 | NFR-4 | PASS | production storage/cookie/request/log checks; independent tabs and reload reset |
 | NFR-5 | PASS with audit risk | unchanged-lock clean install; required family roles; aligned runtime; all scripts; development audit remains separate |
 | NFR-6 | PASS | production payload text in four field types; no executed markup, task-content logs or requests |
-| NFR-7 | CORRECTION CHECKS PASS; FOREMAN DISPOSITION PENDING | store/machine/harnessed/browser evidence, walkthrough and this map; review occurred at c54440f; correction records and quality reports follow its five findings |
+| NFR-7 | PASS; FOREMAN ACCEPTED R1–R5 | store/machine/harnessed/browser evidence, walkthrough and this map; review occurred at c54440f; correction records and quality reports follow its five findings |
 
 The development dependency audit risk and concurrent-workload performance failure remain visible in WI-6. Pages are not externally published.

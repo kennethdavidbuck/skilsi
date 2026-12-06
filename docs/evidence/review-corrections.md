@@ -4,7 +4,7 @@ Work item: `4de3d8fe-10bc-55fc-a6bd-37cbf6e51a15`. Delivery: [draft PR #1](https
 Review request: `87453075-003b-4adc-9766-be1e439fb969`. Reviewed head: `c54440f151f415501b45028b8ed9531bbef1e9d5`.
 Base: `main` at `9411f9d5b33c0742261baaa347f28fbe47483c5b`.
 
-The independent reviewer returned five Important corrections. The implementer made the changes below. The foreman owns readiness and correction disposition. The PR stays draft.
+The independent reviewer returned five Important corrections at c54440f. The foreman accepted R1–R5 at published head 74fa1d4559797e7b08521026a41ecf26b9ace562 on 2026-12-06. Acceptance checks are complete. This decision uses the completed independent review, correction verification and STABLE polish round 3 of 5. The foreman owns the draft-to-ready transition. The work is unmerged and unshipped.
 
 ## Finding dispositions
 

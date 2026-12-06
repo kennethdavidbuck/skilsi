@@ -3,7 +3,7 @@
 Work item: 4de3d8fe-10bc-55fc-a6bd-37cbf6e51a15. Branch: feat/skilsi-tracker. Base: main at 9411f9d5b33c0742261baaa347f28fbe47483c5b.
 Delivery: [single draft PR #1](https://github.com/kennethdavidbuck/skilsi/pull/1). Original WI-6 checkpoint: b655210. Compatibility correction: 56c2b4c. The WI-6 verification commit is c54440f. [Review correction evidence](../evidence/review-corrections.md) follows on the same branch.
 
-The user explicitly authorized the existing PRD scope and later authorized compatible dependency trials. This records user authorization, not expert approval. WI-1 compatibility now passes. WI-2 through WI-5 remain implemented. Independent review request 87453075-003b-4adc-9766-be1e439fb969 occurred at c54440f. It returned five Important corrections. The implementer owns corrections; the foreman owns their disposition and readiness. The PR stays draft. Nothing is shipped or merged.
+The user explicitly authorized the existing PRD scope and later authorized compatible dependency trials. This records user authorization, not expert approval. WI-1 compatibility now passes. WI-2 through WI-5 remain implemented. Independent review request 87453075-003b-4adc-9766-be1e439fb969 occurred at c54440f. It returned five Important corrections. The foreman accepted R1–R5 at published head 74fa1d4559797e7b08521026a41ecf26b9ace562 on 2026-12-06. Acceptance checks are complete. The decision uses correction verification, the completed independent review and STABLE polish round 3 of 5. The foreman owns the draft-to-ready transition. Nothing is shipped or merged.
 
 ## Compatibility result
 
@@ -65,4 +65,4 @@ Skillsaw quality measure against main reports no warnings and zero configured li
 
 The first push failed with HTTP 403 for openclaw72. After repository write access changed, a normal push published all six original commits. The user then confirmed draft PR #1. The compatibility correction was also pushed normally. No second branch or PR exists.
 
-The user supplied the completed independent review and assigned its five corrections. The correction evidence records each disposition and the authorized polish rounds. No second full independent review is requested. Keep PR #1 draft until the foreman confirms readiness. No expert approval, merge or shipped status is claimed. No HTML publishing tool is available; documents remain unpublished with relative links.
+The user supplied the completed independent review and assigned its five corrections. The correction evidence records each disposition and the authorized polish rounds. No second full independent review is requested. The foreman accepted all five correction dispositions. Acceptance checks are complete. The foreman owns the draft-to-ready transition for PR #1. The work remains unmerged and unshipped. No HTML publishing tool is available; documents remain unpublished with relative links.
