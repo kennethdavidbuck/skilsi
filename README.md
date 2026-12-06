@@ -55,6 +55,16 @@ export CI=1
 
 These paths are sandbox-specific. CI=1 enables Testem's no-sandbox launch in this container.
 
+## Pull-request CI
+
+[CI](.github/workflows/ci.yml) runs on Ubuntu 24.04 for pull requests to main, including drafts, and pushes to main. Node 22.21.1 and `npm ci` match the verified local runtime and lockfile.
+
+Stable checks are **Typecheck and lint**, **Builds and browser tests**, and **Production tests**. They cover types, all lint checks, QUnit/harnessed, app browser tests, production/Jig builds, built-Jig interaction, production performance and privacy.
+
+Playwright installs Chromium and its system dependencies. Testem uses the same installed Chromium. Production tests wait for the other jobs and run with one worker, zero retries and no traces. The 200 ms p95 assertions remain active.
+
+Each job has a timeout. Browser and production artifacts retain reports and evidence for seven days, including failure traces for browser tests. See [CI evidence and limits](docs/evidence/ci.md) and the PR's Actions checks for actual run results.
+
 ## Planning and evidence
 
 The [PRD](docs/prd/2026-12-05-kanban-tracker/index.html), approved one-pager and accepted ADRs define the fixed scope. The user explicitly authorizes implementation of the existing PRD; this does not claim expert approval.

@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+
+jobs:
+  quality:
+    name: Typecheck and lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22.21.1"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+
+  browser:
+    name: Builds and browser tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Clear generated browser evidence
+        run: |
+          rm -rf docs/evidence/screenshots
+          rm -f docs/evidence/axe.json
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22.21.1"
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Select Chromium for Testem
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          import { chromium } from '@playwright/test';
+          appendFileSync(process.env.GITHUB_ENV, 'CHROME_BIN=' + chromium.executablePath() + '\n');
+          NODE
+      - name: Unit and harnessed tests
+        run: npm test
+      - name: Application browser tests
+        run: npm run test:browser -- --reporter=line,html --trace=retain-on-failure --output=test-results/app
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/app
+      - name: Production build
+        run: npm run build
+      - name: Jig build
+        run: npm run build:jig
+      - name: Built-Jig browser tests
+        run: npx playwright test --config playwright.jig.config.mjs --reporter=line,html --trace=retain-on-failure --output=test-results/jig
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/jig
+      - name: Save browser reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: browser-evidence
+          retention-days: 7
+          path: |
+            playwright-report/
+            test-results/
+            testem.log
+            dist/testem.log
+            docs/evidence/axe.json
+            docs/evidence/screenshots/
+
+  production:
+    name: Production tests
+    needs: [quality, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Clear generated production evidence
+        run: rm -f docs/evidence/performance.json docs/evidence/privacy.json
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22.21.1"
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Benchmark production build
+        run: npm run build:benchmark
+      # Keep the existing single worker and zero retries. Trace capture affects timing.
+      - name: Performance and privacy tests
+        run: npm run test:production -- --reporter=line,html --trace=off --output=test-results/production
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/production
+      - name: Save production reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: production-evidence
+          retention-days: 7
+          path: |
+            playwright-report/
+            test-results/
+            docs/evidence/performance.json
+            docs/evidence/privacy.json
