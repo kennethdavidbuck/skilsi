@@ -1,4 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="prd:version" content="1"><meta name="prd:kind" content="greenfield"><title>skilsi Kanban Tracker PRD</title><!-- skillsaw:style --><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0iI2VhNTgwYyIvPjwvc3ZnPg=="><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="prd:version" content="1"><meta name="prd:kind" content="greenfield"><title>skilsi Kanban Tracker PRD</title><!-- skillsaw:style --><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0iI2VhNTgwYyIvPjwvc3ZnPg=="><script>
+// skillsaw embed mark. `skillsaw <kind> build` puts this script in the style block of each document
+// page, in the head, so it runs before the body. In a frame of the knowledge base viewer (?kb=1), it
+// marks the page as embedded and sets the theme of the viewer, so the first paint has both.
+// base.js does the rest of embed mode.
+(() => {
+  const query = new URLSearchParams(location.search);
+  if (query.get('kb') !== '1' || window.parent === window) return;
+  const root = document.documentElement;
+  root.setAttribute('data-sk-embed', '');
+  const theme = query.get('theme');
+  if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+})();
+</script><style>
 :root{--accent:#ea580c;--font-sans:-apple-system, "Segoe UI", system-ui, sans-serif;--font-serif:"Iowan Old Style", Georgia, serif;--font-mono:ui-monospace, "SF Mono", Menlo, monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:color-mix(in oklab, #ea580c 62%, #fff)}}
 :root[data-theme="dark"]{--accent:color-mix(in oklab, #ea580c 62%, #fff)}
@@ -39,9 +52,9 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
 
-.shell{max-width:1180px;margin:0 auto;padding-block:var(--space-10);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--space-8);align-items:start}
+.shell{max-width:1240px;margin:0 auto;padding-block:var(--space-8);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--space-8);align-items:start}
 .shell.single{grid-template-columns:minmax(0,1fr)}
-.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--space-6));display:flex;flex-direction:column;gap:var(--space-1);max-height:calc(100vh - var(--space-12));overflow-y:auto}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);display:flex;flex-direction:column;gap:var(--space-1);max-height:calc(100vh - 96px);overflow-y:auto}
 @media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);padding-block:var(--space-4)}.toc{display:none}}
 .toc .overline{margin-bottom:var(--space-2)}
 .toc a{font-size:14px;color:var(--text);text-decoration:none;padding:6px var(--space-3);border-radius:var(--radius-sm)}
@@ -55,14 +68,43 @@ body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.5 var(--
 .sheet section>*{max-width:740px}
 .sheet section>.wide,.sheet section>figure,.sheet section>.table-wrap,.sheet section>.grid,.sheet section>.tabs,.sheet section>.tab-panel{max-width:none}
 
-/* brand bar: the livery logo and the light / dark toggle */
-.brand{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-8);padding-bottom:var(--space-4);border-bottom:1px solid var(--line)}
-.brand-logo{display:inline-flex;align-items:center;gap:var(--space-3);color:var(--ink);min-width:0}
+/* top bar: the livery logo, the crumbs, the search and the light / dark toggle (base.js) */
+.sk-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:var(--space-4);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--surface);border-bottom:1px solid var(--line)}
+.sk-tools{display:flex;align-items:center;gap:var(--space-3);margin-left:auto}
+.sk-tools input{width:min(220px,40vw);height:32px;padding:0 var(--space-3);border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--paper,var(--surface));color:var(--ink);font:inherit;font-size:14px}
+/* a phone: the buttons go on a second row, so the breadcrumb keeps the width of the bar */
+@media (max-width:640px){.sk-tools input{display:none}.sk-top{flex-wrap:wrap;row-gap:var(--space-2)}.sk-id{flex:1 1 0}.sk-tools{flex:1 0 100%;justify-content:flex-end}}
+.brand-logo{display:inline-flex;align-items:center;flex:0 0 auto;text-decoration:none}
 .brand-mark{display:inline-flex}
-.brand-mark svg,.brand-mark img{height:28px;width:auto;display:block}
-.brand-name{font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.theme-toggle{font:500 13px/1 var(--font-sans);color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-pill);padding:7px 12px;cursor:pointer;white-space:nowrap}
-.theme-toggle:hover{border-color:var(--accent-line);color:var(--accent-strong)}
+.brand-mark svg,.brand-mark img{height:36px;width:auto;display:block}
+.sk-id{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:36px}
+.sk-wordmark{font-weight:700;font-size:20px;line-height:1.15;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-wordmark:hover{color:var(--accent-strong)}
+.sk-top .sk-crumbs{max-width:none;margin:0;padding:0;min-width:0;font-size:13px}
+.brand-name{font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+/* the tree of pages in nav.toc (base.js) */
+.sk-tree,.sk-tree ul{list-style:none;margin:0;padding:0}
+.sk-group{margin:0 0 var(--space-4)}
+.sk-group-title{font:600 12px/1.6 var(--font-mono);color:var(--muted);padding:2px var(--space-3)}
+.toc .sk-tree a{display:block;padding:4px var(--space-3);font-size:14px;overflow-wrap:anywhere}
+.toc .sk-tree a.sk-project-link{font-weight:600}
+.sk-project>ul{margin:2px 0 var(--space-2) var(--space-3);padding-left:var(--space-2);border-left:1px solid var(--line)}
+.toc .sk-doc>a{font-size:13px;color:var(--muted)}
+.sk-doc b{font:500 11px/1.4 var(--font-mono);color:var(--accent-ink);margin-right:6px}
+.toc .sk-tree a[aria-current]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.sk-sections{margin:2px 0 var(--space-2) var(--space-3);border-left:1px solid var(--line)}
+.toc .sk-sections a{font-size:13px;padding:3px var(--space-3)}
+.theme-toggle,.md-toggle,.md-actions button{font:500 13px/1 var(--font-sans);color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-pill);padding:7px 12px;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover,.md-toggle:hover,.md-actions button:hover{border-color:var(--accent-line);color:var(--accent-strong)}
+.md-toggle[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink)}
+
+/* Markdown of the page: closed until the reader opens it with the button in the top bar */
+.md-panel{margin:0 0 var(--space-8);border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--surface-2);overflow:hidden}
+.md-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line)}
+.md-bar p{margin:0;font-size:13px;color:var(--muted)}
+.md-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.md-said{font-size:13px;color:var(--muted)}
+.md-text{margin:0;border:0;border-radius:0;background:none;max-height:60vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 
 .overline{font:500 12px/1.5 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 h1{font-size:32px;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin:var(--space-2) 0 var(--space-3);text-wrap:balance}
@@ -147,7 +189,39 @@ figure{margin:var(--space-6) 0}
 figcaption{font-size:13px;color:var(--muted);margin-top:var(--space-2)}
 img{max-width:100%;height:auto}
 .clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media print{.toc,.theme-toggle,.tabs{display:none}.shell{display:block;padding:0}.sheet{border:0;box-shadow:none;padding:0}body{background:#fff}}
+/* The share control (share.js): the Share button of the header, its panel and the link buttons. */
+.sk-has-share{position:relative;padding-right:112px}
+.sk-share{position:absolute;top:0;right:0;z-index:15}
+.sk-share.in-bar{position:relative}
+.sk-share-btn{font:500 13px/1 var(--font-sans);color:#fff;background:var(--accent-strong);border:1px solid var(--accent-strong);border-radius:var(--radius-pill);padding:7px 14px;cursor:pointer;white-space:nowrap}
+.sk-share-btn::before{content:"\2197\00a0"}
+.sk-share-btn:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.sk-share-btn:focus-visible,.sk-share-panel button:focus-visible,.sk-part-link:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.sk-share-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(420px,calc(100vw - 32px));padding:var(--space-4);background:var(--surface);color:var(--text);border:1px solid var(--line-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-pop);font:400 14px/1.4 var(--font-sans);text-align:left;letter-spacing:normal;text-transform:none}
+.sk-share-title{margin:0 0 var(--space-2);font-weight:600;color:var(--ink)}
+.sk-share-label{display:block;margin-top:var(--space-3);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.sk-share-who{margin:2px 0 var(--space-1);font-size:12px;color:var(--muted)}
+.sk-share-row{display:flex;gap:var(--space-2)}
+.sk-share-panel input{flex:1;min-width:0;width:100%;font:12.5px/1.4 var(--font-mono);padding:6px 8px;color:var(--text);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--radius-sm)}
+.sk-share-panel button{font:500 13px/1 var(--font-sans);color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:6px 10px;cursor:pointer}
+.sk-share-panel button:hover{border-color:var(--accent-line);color:var(--accent-strong)}
+.sk-share-md{display:block;width:100%;margin-top:var(--space-3)}
+.sk-share-mdtext{margin-top:var(--space-2)}
+.sk-share-none,.sk-share-claude{margin:var(--space-2) 0 0;color:var(--muted)}
+.sk-share-said{margin:var(--space-2) 0 0;min-height:1.2em;font-size:13px;color:var(--accent-ink)}
+.sk-part-link{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;margin-left:.35em;vertical-align:middle;font:500 .7em/1 var(--font-sans);color:var(--accent-strong);text-decoration:none;border-radius:var(--radius-sm);opacity:0;transition:opacity .15s}
+.sk-part-link::before{content:"#"}
+:is(h2,h3,summary):hover>.sk-part-link,.sk-part-link:focus-visible{opacity:1}
+.sk-part-link:hover{background:var(--accent-soft)}
+@media (hover:none){.sk-part-link{opacity:.6}}
+.sk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;max-width:min(560px,calc(100vw - 32px));padding:10px 14px;background:var(--ink);color:var(--surface);border-radius:var(--radius-md);box-shadow:var(--shadow-pop);font:400 14px/1.4 var(--font-sans);opacity:0;pointer-events:none;transition:opacity .15s}
+.sk-toast.on{opacity:1;pointer-events:auto}
+.sk-toast-field{display:block;width:100%;margin-top:var(--space-2);font:12.5px/1.4 var(--font-mono);padding:6px 8px;border:0;border-radius:var(--radius-sm)}
+@media (max-width:640px){.sk-has-share{padding-right:0}.sk-has-share .sk-share{position:relative;display:flex;justify-content:flex-end;margin-bottom:var(--space-2)}}
+/* embed mode: a page in a frame of the knowledge base viewer (base.js, embed-head.js) */
+[data-sk-embed] .sk-top,[data-sk-embed] nav.toc{display:none!important}
+[data-sk-embed] .shell{grid-template-columns:minmax(0,1fr);max-width:1080px}
+@media print{.toc,.sk-top,.md-panel,.tabs,.sk-share,.sk-part-link,.sk-toast{display:none}.shell{display:block;padding:0}.sheet{border:0;box-shadow:none;padding:0}body{background:#fff}}
 
 /* PRD and ADR styles. `skillsaw prd build` and `skillsaw adr build` inline this file after base.css.
    It has only the parts that base.css does not have. Colour comes from the base variables, so the
@@ -330,17 +404,17 @@ table.interview td:first-child{color:var(--ink)}
 ul.assumptions li::marker{color:var(--accent-strong)}
 @media print{figure.uml .uml-bar,.uml-hint{display:none}}
 .decision .review[data-state="in-review"]::before{content:"In review";display:inline-block;font:600 11px/1.5 var(--font-sans);text-transform:uppercase;letter-spacing:.06em;background:var(--info-bg);color:var(--info);border-radius:var(--radius-pill);padding:0 8px;margin-right:var(--space-2)}
-</style><!-- /skillsaw:style --></head><body><!-- skillsaw:crumbs --><nav class="sk-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Knowledge base</a></li><li><a href="../../index.html#group-not-placed">Not placed</a></li><li><a href="../../one-pagers/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></li><li><span aria-current="page">skilsi Kanban Tracker</span></li></ol></nav><style>.sk-crumbs{max-width:1180px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 0;font-size:13px;color:var(--muted)}.sk-crumbs ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}.sk-crumbs li+li::before{content:"\203A";margin-right:4px;color:var(--muted)}.sk-crumbs a{color:var(--accent);text-decoration:none}.sk-crumbs a:hover{text-decoration:underline}.sk-crumbs [aria-current]{color:var(--muted)}</style><!-- /skillsaw:crumbs --><div class="shell"><nav class="toc" aria-label="Contents"></nav><main class="sheet"><header>
+</style><!-- /skillsaw:style --></head><body><!-- skillsaw:crumbs --><nav class="sk-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html#group-not-placed">Not placed</a></li><li><a href="../../one-pagers/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></li><li><span aria-current="page">PRD</span></li></ol></nav><style>.sk-crumbs{max-width:1180px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 0;font-size:13px;color:var(--muted)}.sk-crumbs ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}.sk-crumbs li+li::before{content:"\203A";margin-right:4px;color:var(--muted)}.sk-crumbs a{color:var(--accent);text-decoration:none}.sk-crumbs a:hover{text-decoration:underline}.sk-crumbs [aria-current]{color:var(--muted)}</style><script type="application/json" class="sk-nav">{"here":"prd/2026-12-05-kanban-tracker","kb":"../../index.html","groups":[{"title":"Not placed","projects":[{"title":"skilsi Kanban Tracker","href":"../../index.html#p-one-pager-2026-12-05-kanban-tracker","docs":[{"key":"one-pager/2026-12-05-kanban-tracker","label":"One-pager","title":"skilsi Kanban Tracker","href":"../../one-pagers/2026-12-05-kanban-tracker/index.html"},{"key":"prd/2026-12-05-kanban-tracker","label":"PRD","title":"skilsi Kanban Tracker","href":"#"},{"key":"adr/0001-ember-workbench-stack","label":"ADR","title":"Use Ember Workbench for the browser app","href":"../../adr/0001-ember-workbench-stack/index.html"},{"key":"adr/0002-canonical-memory-store","label":"ADR","title":"Keep one canonical page-memory store with private drafts","href":"../../adr/0002-canonical-memory-store/index.html"}]},{"title":"Code quality: feat/skilsi-tracker","href":"../../index.html#p-quality-2026-12-05-feat-skilsi-tracker","docs":[{"key":"quality/2026-12-05-feat-skilsi-tracker","label":"Quality report","title":"Code quality: feat/skilsi-tracker","href":"../../quality/2026-12-05-feat-skilsi-tracker/index.html"}]},{"title":"Create and review a task","href":"../../index.html#p-walkthrough-2026-12-05-task-flow","docs":[{"key":"walkthrough/2026-12-05-task-flow","label":"Walkthrough","title":"Create and review a task","href":"../../walkthroughs/2026-12-05-task-flow/index.html"}]},{"title":"Code quality: feat/skilsi-tracker","href":"../../index.html#p-quality-2026-12-06-feat-skilsi-tracker","docs":[{"key":"quality/2026-12-06-feat-skilsi-tracker","label":"Quality report","title":"Code quality: feat/skilsi-tracker","href":"../../quality/2026-12-06-feat-skilsi-tracker/index.html"}]},{"title":"Code quality: feat/skilsi-tracker","href":"../../index.html#p-quality-2026-12-06-feat-skilsi-tracker-02","docs":[{"key":"quality/2026-12-06-feat-skilsi-tracker-02","label":"Quality report","title":"Code quality: feat/skilsi-tracker","href":"../../quality/2026-12-06-feat-skilsi-tracker-02/index.html"}]}]}]}</script><script type="application/json" class="sk-share">{"key":"prd/2026-12-05-kanban-tracker","title":"skilsi Kanban Tracker","links":[]}</script><!-- /skillsaw:crumbs --><div class="shell"><nav class="toc" aria-label="Contents"></nav><main class="sheet"><header>
   <div class="overline">Product requirements</div>
   <h1>skilsi Kanban Tracker</h1>
   <p class="lead">A browser-only software project tracker for people, with a colourful board and a table over one task collection. This specification details the approved plan for a separate implementation agent.</p>
   <dl class="meta">
-    <div><dt>Status</dt><dd data-meta="status" data-status="in-review"><span class="tag">In review</span></dd></div>
+    <div><dt>Status</dt><dd data-meta="status" data-status="building"><span class="tag">Building</span></dd></div>
     <div><dt>Owner</dt><dd data-meta="owner">kb</dd></div>
     <div><dt>Created</dt><dd data-meta="created"><time>2026-12-05</time></dd></div>
-    <div><dt>Updated</dt><dd data-meta="updated"><time>2026-12-05</time></dd></div>
+    <div><dt>Updated</dt><dd data-meta="updated"><time>2026-12-06</time></dd></div>
     <div><dt>One-pager</dt><dd data-meta="one-pager"><a href="../../one-pagers/2026-12-05-kanban-tracker/index.html">skilsi Kanban Tracker</a></dd></div>
-    <div><dt>Related</dt><dd data-meta="related"><a href="../../adr/0001-ember-workbench-stack/index.html">ADR-0001 Use Ember Workbench for the browser app</a>, <a href="../../adr/0002-canonical-memory-store/index.html">ADR-0002 Keep one canonical page-memory store with private drafts</a></dd></div>
+    <div><dt>Related</dt><dd data-meta="related"><a href="https://github.com/kennethdavidbuck/skilsi/pull/1">Draft PR #1</a>, <a href="../../adr/0001-ember-workbench-stack/index.html">ADR-0001 Use Ember Workbench for the browser app</a>, <a href="../../adr/0002-canonical-memory-store/index.html">ADR-0002 Keep one canonical page-memory store with private drafts</a></dd></div>
   </dl>
 </header><section id="summary"><h2>Summary</h2><p>The approved plan calls for one human-operated project tracker, with one board and a table over the same in-memory tasks. This PRD has 20 functional and 7 non-functional requirements, six work items and two architecture decisions. Package compatibility is the main implementation risk. This session writes documents; a separate agent builds the product.</p></section><section id="glossary"><h2>Glossary</h2><dl class="glossary"><div><dt>Task</dt><dd>One unit of software work; the board card and table row refer to the same task.</dd></div><div><dt>Status</dt><dd>Backlog, Ready, In progress, Review or Done; every status can follow every other status.</dd></div><div><dt>Subtask</dt><dd>A one-level checklist item inside one task, without its own board status.</dd></div><div><dt>Draft</dt><dd>Private unconfirmed task edits, including independent copies of labels and subtasks.</dd></div><div><dt>Session</dt><dd>One page load through its next reload or close; view navigation stays within the session.</dd></div></dl><p>The canonical terms are in <a href="../../../GLOSSARY.md">GLOSSARY.md</a>.</p></section><section id="problem"><h2>Problem and context</h2><p>The repository has no application yet. The user wants a software project tracker that uses useful Ember Workbench packages, with a complete plan that a separate agent can implement. The user explicitly narrowed the first cut to human users, one project, browser memory, and no GitHub integration. There are no production usage metrics or existing failure rates to cite.</p><p>Source: <a href="../../one-pagers/2026-12-05-kanban-tracker/index.html#interview">approved one-pager interview</a>. The user approved it in chat on 2026-12-05.</p></section><section id="goals"><h2>Goals and non-goals</h2><h3 id="goals-in">Goals</h3><ul><li>A person completes the create → edit → move → filter → review-in-table → delete flow with one project and no server.</li><li>Both views reflect one canonical task collection and the same query.</li><li>Use eight useful Workbench tool families: Lattice, Joinery, Formwright, real-enums, Switchyard, Millwork, harnessed and Jig.</li><li>Every functional requirement has executable acceptance coverage; keyboard and visual checks complement automation.</li></ul><h3 id="goals-out">Non-goals</h3><p>Accounts, collaboration, agent tools, APIs, MCP, GitHub integration, persistence, import/export, multiple projects, custom columns, dependencies, estimates, comments and AI features.</p></section><section id="customers"><h2>Customers</h2><ul class="customers"><li>Human users who organize software work for one project. There is no agent user or account system in this version.</li></ul></section><section id="stakeholders"><h2>Internal stakeholders</h2><p>kb owns the scope and approves it. The separate implementation agent builds and verifies the app. No additional reviewer, company team or external tracker was named.</p></section><section id="users"><h2>Users and scenarios</h2><ol><li>Create a task in Ready, add a due date and checklist, save, and move it to In progress with the keyboard.</li><li>Search and filter the board, change to Table, edit a status, and return to the same filtered board.</li><li>Enter a blank title, see the field error, correct it, change a subtask, then cancel; the original task stays unchanged.</li><li>Confirm a task deletion, then reload; the sample project returns as the header states.</li></ol></section><section id="landscape"><h2>Landscape and constraints</h2><p>This is a greenfield Ember app. The only current repo content is the installed skills, rules and planning artifacts. There is no product package manifest, backend, database or deployment target. The first cut has no runtime services and no paid service cost. Build dependencies need registry access.</p><p>The approved one-pager contains the <a href="../../one-pagers/2026-12-05-kanban-tracker/index.html#codebase">package map and registry evidence</a>. Candidate versions were checked on 2026-12-05; they are not a proven lockfile. Step 0 of that plan becomes WI-1 here. The separate agent verifies actual exports, peers and compatibility before feature work.</p></section><section id="proposed"><h2>Proposed design</h2><figure class="uml" id="fig-context" data-title="One page, one task collection"><script type="text/x-mermaid">flowchart LR
  Human[Human] --> Board[Board view]
@@ -360,7 +434,7 @@ ul.assumptions li::marker{color:var(--accent-strong)}
  Editing --> ConfirmDelete: delete
  ConfirmDelete --> Editing: keep
  ConfirmDelete --> Closed: confirm
-</script><script type="application/json" class="uml-details">{"Closed": {"title": "Closed", "summary": "No active draft. Open creates one and records the focus origin.", "body": "No active draft. Open creates one and records the focus origin.", "why": "No active draft. Open creates one and records the focus origin."}, "Editing": {"title": "Editing", "summary": "A task draft exists. Validation chooses the valid or invalid save path. Cancel discards all nested edits.", "body": "A task draft exists. Validation chooses the valid or invalid save path. Cancel discards all nested edits.", "why": "A task draft exists. Validation chooses the valid or invalid save path. Cancel discards all nested edits."}, "ConfirmDelete": {"title": "ConfirmDelete", "summary": "An existing task awaits a human decision. Cancelling returns to its draft; confirming deletes it once.", "body": "An existing task awaits a human decision. Cancelling returns to its draft; confirming deletes it once.", "why": "An existing task awaits a human decision. Cancelling returns to its draft; confirming deletes it once."}}</script></figure><div class="table-wrap"><table><thead><tr><th>From</th><th>Event</th><th>Guard</th><th>To</th><th>Effect</th></tr></thead><tbody><tr><td>Closed</td><td>openNew / openTask</td><td>Existing ID valid if supplied</td><td>Editing</td><td>Create an independent draft; retain focus origin.</td></tr><tr><td>Editing</td><td>save</td><td>Draft valid; update ID exists if supplied</td><td>Closed</td><td>Commit once; clear draft; restore focus.</td></tr><tr><td>Editing</td><td>save</td><td>Draft invalid</td><td>Editing</td><td>Show errors; focus first invalid field; no store mutation.</td></tr><tr><td>Editing</td><td>save</td><td>Store rejects command</td><td>Editing</td><td>Show an error; retain draft and stored task.</td></tr><tr><td>Editing</td><td>cancel / Escape / close</td><td>None</td><td>Closed</td><td>Discard draft; restore focus.</td></tr><tr><td>Editing</td><td>requestDelete</td><td>Existing task only</td><td>ConfirmDelete</td><td>Open confirmation; retain draft.</td></tr><tr><td>ConfirmDelete</td><td>cancelDelete / Escape</td><td>None</td><td>Editing</td><td>Return to unchanged draft.</td></tr><tr><td>ConfirmDelete</td><td>confirmDelete</td><td>Existing ID valid</td><td>Closed</td><td>Remove once; clear draft; focus nearby task or New task.</td></tr></tbody></table></div><p>The diagram names saveValid/saveInvalid to show outcomes of the UI Save action; these are not two buttons. The implementation must choose exactly one valid transition path. Use strict unavailable-event checks. Impossible states: a closed editor with a draft, delete confirmation for an unsaved task, a task in two columns, or a cancelled draft that changed the store.</p></section><section id="ui"><h2>User interface and prior art</h2><figure class="screen" id="ui-board" data-title="Colourful project board" data-where="Default view for the human user." data-reqs="FR-3 FR-9 FR-10 FR-11 FR-12 FR-13 FR-14"><span class="screen-title">Colourful project board</span><div class="screen-states"><div class="screen-state" data-state="proposed"><iframe src="../../one-pagers/2026-12-05-kanban-tracker/ui/board.html" title="Colourful project board" loading="lazy"></iframe></div></div><ol class="pins"><li>Five named coloured lanes show status without colour alone.</li><li>Move controls preserve task IDs and announce the result.</li><li>Search and filters expose matching counts and empty results.</li></ol></figure><figure class="screen" id="ui-task" data-title="Task editor" data-where="New task or task title from either view." data-reqs="FR-4 FR-5 FR-6 FR-7 FR-8 FR-17"><span class="screen-title">Task editor</span><div class="screen-states"><div class="screen-state" data-state="proposed"><iframe src="../../one-pagers/2026-12-05-kanban-tracker/ui/task.html" title="Task editor" loading="lazy"></iframe></div></div><ol class="pins"><li>The draft keeps original values safe until Save.</li><li>Fields show errors and support a one-level subtask checklist.</li><li>The product must add confirmed deletion; the mock-up demonstrates edit/save/cancel only.</li></ol></figure><figure class="screen" id="ui-table" data-title="Table view" data-where="Table tab for the same project." data-reqs="FR-2 FR-12 FR-13 FR-15 FR-16"><span class="screen-title">Table view</span><div class="screen-states"><div class="screen-state" data-state="proposed"><iframe src="../../one-pagers/2026-12-05-kanban-tracker/ui/table.html" title="Table view" loading="lazy"></iframe></div></div><ol class="pins"><li>Columns show the same task IDs and fields as the board.</li><li>The product supports four sort fields; the mock-up demonstrates title sort.</li><li>Status changes use the same command as board moves.</li></ol></figure><p>Mock-ups are independent HTML scenes, not running Ember components. They establish appearance and sample interactions. Requirements govern features that the scenes do not simulate. Chrome later opened this PRD successfully. Its diagrams and embedded mock-up content rendered. Full product visual and interaction checks remain implementation work.</p><p><a class="walkthrough" href=""><span>Walkthrough pending the completed product and its real screenshots.</span></a></p><h3 id="ui-prior">Prior art</h3><div class="priors"><article class="prior" data-kind="standard"><h3>Keyboard grid navigation</h3><p class="prior-where">WAI-ARIA Authoring Practices grid pattern</p><div class="prior-shot"><img alt="Neutral sketch of a task state with readable text and a focus boundary" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20160%22%3E%3Crect%20width%3D%22600%22%20height%3D%22160%22%20fill%3D%22white%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22112%22%20rx%3D%228%22%20fill%3D%22%23eef2ff%22%20stroke%3D%22%232554c7%22/%3E%3Ctext%20x%3D%2244%22%20y%3D%2260%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%2317213c%22%3EReview%3A%20keyboard%20focus%20and%20a%20status%20name%3C/text%3E%3Ctext%20x%3D%2244%22%20y%3D%22100%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%2317213c%22%3EArrow%20keys%20move%20focus%3B%20colour%20repeats%20meaning.%3C/text%3E%3C/svg%3E"></div><p><b>Take:</b> Use documented directional focus navigation for the table. Retain visible focus.</p><p><b>Avoid:</b> Avoid a custom grid that requires Tab through every cell.</p><p><a class="source" href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/">Source</a></p></article><article class="prior" data-kind="standard"><h3>Readable coloured status</h3><p class="prior-where">WCAG 2.2 contrast guidance</p><div class="prior-shot"><img alt="Neutral sketch of a task state with readable text and a focus boundary" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20160%22%3E%3Crect%20width%3D%22600%22%20height%3D%22160%22%20fill%3D%22white%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22112%22%20rx%3D%228%22%20fill%3D%22%23eef2ff%22%20stroke%3D%22%232554c7%22/%3E%3Ctext%20x%3D%2244%22%20y%3D%2260%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%2317213c%22%3EReview%3A%20keyboard%20focus%20and%20a%20status%20name%3C/text%3E%3Ctext%20x%3D%2244%22%20y%3D%22100%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%2317213c%22%3EArrow%20keys%20move%20focus%3B%20colour%20repeats%20meaning.%3C/text%3E%3C/svg%3E"></div><p><b>Take:</b> Measure text contrast: at least 4.5:1 for ordinary text, or 3:1 for qualifying large text.</p><p><b>Avoid:</b> Avoid pale text on bright status colours and colour-only status marks.</p><p><a class="source" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Source</a></p></article></div></section><section id="requirements"><h2>Requirements</h2><article class="req" id="FR-1"><h3><span class="req-id">FR-1</span>One project and deterministic sample data</h3><p>Initialize one project with the five fixed statuses in order. Seed at least six realistic tasks across all five columns. No project selector or account flow exists.</p><ul class="ac"><li><b>Given</b> a fresh page load<br><b>When</b> the app opens<br><b>Then</b> one project and all five named columns appear, with at least one task in each column<br></li><li><b>Given</b> a task was changed in the previous page load<br><b>When</b> the user reloads<br><b>Then</b> the seed tasks return with their original IDs, values and order<br></li></ul></article><article class="req" id="FR-2"><h3><span class="req-id">FR-2</span>One task collection across both views</h3><p>Board and table are projections of the same TaskStore. View navigation must not reconstruct the store.</p><ul class="ac"><li><b>Given</b> a task has changed on the board<br><b>When</b> the user switches to Table and back<br><b>Then</b> the values and stable ID stay the same, with no duplicate task<br></li></ul></article><article class="req" id="FR-3"><h3><span class="req-id">FR-3</span>Colourful board cards</h3><p>Use the approved blue, violet, orange, pink and green columns. Cards show title, priority, labels, optional due date and completed/total subtasks.</p><ul class="ac"><li><b>Given</b> a task has two labels, a date and one of three completed subtasks<br><b>When</b> the board renders it<br><b>Then</b> one card shows those values and the 1/3 count<br><b>And</b> the column has its status name and an icon as well as colour<br></li></ul></article><article class="req" id="FR-4"><h3><span class="req-id">FR-4</span>Create a task</h3><p>New task opens a draft. Default status is Backlog, priority is Medium, and description, labels and subtasks are empty. A column Add task action preselects that column. Save appends to that lane.</p><ul class="ac"><li><b>Given</b> a new task draft with the title Fix focus<br><b>When</b> the user saves<br><b>Then</b> one new stable ID appears in the chosen lane and the table<br><b>And</b> the app keeps focus on the created task<br></li><li><b>Given</b> a new draft with unsaved values<br><b>When</b> the user cancels<br><b>Then</b> the task collection and all lane counts stay unchanged<br></li></ul></article><article class="req" id="FR-5"><h3><span class="req-id">FR-5</span>Validate and normalize values</h3><p>Trim the title; require 1–160 characters after trim. Description is plain text with a 10,000-character limit. Labels: at most 10, each 1–32 characters after trim, deduplicated without case sensitivity, first spelling retained. An optional due date must be an actual YYYY-MM-DD calendar date. Subtask titles have 1–160 characters; at most 100 subtasks per task. These are specification assumptions, not package limits.</p><ul class="ac"><li><b>Given</b> a title that contains only spaces or exceeds 160 characters<br><b>When</b> the user saves<br><b>Then</b> the editor stays open, shows a field error and focuses the first invalid field<br><b>And</b> no store mutation occurs<br></li><li><b>Given</b> labels Frontend, frontend and Quality<br><b>When</b> the user saves valid values<br><b>Then</b> the task has Frontend and Quality once each<br></li><li><b>Given</b> a due date such as 2026-02-30<br><b>When</b> validation runs<br><b>Then</b> the date field reports an error without changing the task<br></li></ul></article><article class="req" id="FR-6"><h3><span class="req-id">FR-6</span>Edit with an independent draft</h3><p>Open a task from either view. Copy nested labels and subtasks into the draft. Save commits all valid fields once. Cancel, Escape and close all discard the draft. No autosave.</p><ul class="ac"><li><b>Given</b> an existing task and a draft with a new title, label and subtask value<br><b>When</b> the user cancels or presses Escape<br><b>Then</b> every original field and nested value stays unchanged<br></li><li><b>Given</b> a valid changed draft<br><b>When</b> the user saves<br><b>Then</b> one atomic store update replaces the task values and both views reflect it<br></li></ul></article><article class="req" id="FR-7"><h3><span class="req-id">FR-7</span>Subtask checklist</h3><p>Add, rename, toggle and remove one level of checklist items. Each item has a stable ID within the task. Its complete flag changes the progress count. A completed task does not require all checklist items complete.</p><ul class="ac"><li><b>Given</b> an open task draft with three checklist items<br><b>When</b> the user checks one and saves<br><b>Then</b> the task shows 1/3 in both views<br></li><li><b>Given</b> a draft checklist was edited<br><b>When</b> the user cancels<br><b>Then</b> the stored checklist and progress count stay unchanged<br></li></ul></article><article class="req" id="FR-8"><h3><span class="req-id">FR-8</span>Delete with confirmation</h3><p>Delete is available for existing tasks only. Confirmation names the task. Cancel returns to the same editor draft. Confirm removes the task and its subtasks once.</p><ul class="ac"><li><b>Given</b> an existing task in the editor<br><b>When</b> the user cancels deletion<br><b>Then</b> the task and the current draft stay unchanged<br></li><li><b>Given</b> the user confirms deletion<br><b>When</b> the store removes the task<br><b>Then</b> neither view shows that ID and focus moves to a valid nearby target<br></li></ul></article><article class="req" id="FR-9"><h3><span class="req-id">FR-9</span>Move between any statuses</h3><p>All five statuses can follow each other, including reopening Done. A same-status move is a reorder. A cancelled pointer or keyboard move restores both the original status and order.</p><ul class="ac"><li><b>Given</b> a task in Done<br><b>When</b> the user moves it to Backlog<br><b>Then</b> the same task ID appears once in Backlog and disappears from Done<br></li><li><b>Given</b> a card is picked up and moved over another column<br><b>When</b> the user cancels<br><b>Then</b> its original status, order and lane counts remain<br></li></ul></article><article class="req" id="FR-10"><h3><span class="req-id">FR-10</span>Stable manual board order</h3><p>Unfiltered lanes support pointer and keyboard reorder. Store zero-based positions per lane and normalize affected lanes after a move or delete. A cross-lane move uses the explicit visible insertion target, or appends when no target exists.</p><ul class="ac"><li><b>Given</b> an unfiltered lane with tasks A, B and C<br><b>When</b> the user moves C before A<br><b>Then</b> the order is C, A, B in that lane<br><b>And</b> all IDs occur once and the positions are consecutive<br></li><li><b>Given</b> the user sorts the table<br><b>When</b> the user returns to the board<br><b>Then</b> the previous manual lane order remains<br></li></ul></article><article class="req" id="FR-11"><h3><span class="req-id">FR-11</span>Keyboard moves and focus</h3><p>Use Lattice’s published board keyboard support. Space picks up a focused card; arrows choose a lane/position; Enter or Space drops; Escape cancels. Provide a named Move menu as an alternative. After a move, focus stays with the card and a live region announces its new status and position.</p><ul class="ac"><li><b>Given</b> a focused card and no pointer<br><b>When</b> the user picks up, moves and drops with the keyboard<br><b>Then</b> the same move operation runs as for pointer drag<br><b>And</b> the moved card retains focus and its new location is announced<br></li><li><b>Given</b> a card has focus<br><b>When</b> the user chooses another status from Move<br><b>Then</b> the card moves without a drag gesture<br></li></ul></article><article class="req" id="FR-12"><h3><span class="req-id">FR-12</span>Search and combined filters</h3><p>Trim the search query and match title or description without case sensitivity. A selected priority and a selected label combine with AND. Use one label filter value at a time. Empty search adds no restriction.</p><ul class="ac"><li><b>Given</b> tasks with different titles, descriptions, priorities and labels<br><b>When</b> the user searches focus and selects High and Accessibility<br><b>Then</b> only tasks that match the text and both selected filters appear<br><b>And</b> board and table return the same IDs<br></li></ul></article><article class="req" id="FR-13"><h3><span class="req-id">FR-13</span>Shared query, counts and empty results</h3><p>Retain search, priority and label selections across view changes. Show matching and total task counts. Lane counts show matching cards. Clear filters resets all three filters. Distinguish no tasks from no matches.</p><ul class="ac"><li><b>Given</b> a query with no matches<br><b>When</b> the view renders<br><b>Then</b> the app shows No tasks match and a Clear filters action<br></li><li><b>Given</b> all tasks were deleted<br><b>When</b> the view renders<br><b>Then</b> the app offers New task rather than asking the user to clear filters<br></li><li><b>Given</b> a filtered board<br><b>When</b> the user changes to Table<br><b>Then</b> the same filters and match count stay selected<br></li></ul></article><article class="req" id="FR-14"><h3><span class="req-id">FR-14</span>Filtered movement preserves hidden order</h3><p>While any text, priority or label filter is active, disable manual reordering within a lane. A cross-status move remains available and appends to the full destination lane. Explain that filters must be cleared to reorder. Never infer a full-list position from a partial list.</p><ul class="ac"><li><b>Given</b> a destination lane contains hidden and visible tasks<br><b>When</b> a filtered card moves to that lane<br><b>Then</b> it appends after every task in the full lane<br><b>And</b> hidden tasks retain their relative order<br></li><li><b>Given</b> a filtered view<br><b>When</b> the user tries to reorder within a lane<br><b>Then</b> the app disables the reorder and offers Clear filters<br></li></ul></article><article class="req" id="FR-15"><h3><span class="req-id">FR-15</span>Table over the same tasks</h3><p>Use LatticeGrid to show ID, title, status, priority, labels, due date and subtask progress. Title opens the same editor. A status control uses the same TaskStore move operation, appending to the destination lane.</p><ul class="ac"><li><b>Given</b> a row in the table<br><b>When</b> the user changes its status<br><b>Then</b> the board reflects the new status on return with no task copy<br></li></ul></article><article class="req" id="FR-16"><h3><span class="req-id">FR-16</span>Stable table sort</h3><p>Support ascending and descending title, priority, status and due-date sorts. Priority order is High, Medium, Low; status order follows the board. Missing due dates sort last in either direction. Break equal-value ties by stable task ID. Default is ID order. Preserve the table sort across view changes.</p><ul class="ac"><li><b>Given</b> tasks with equal titles and tasks with no due date<br><b>When</b> the user sorts twice by due date<br><b>Then</b> the direction reverses for dates while missing dates stay last<br><b>And</b> equal-value ties have a deterministic ID order<br></li><li><b>Given</b> the table has a priority sort<br><b>When</b> the user changes a priority through the editor<br><b>Then</b> the row moves to the correct sorted position without a board reorder<br></li></ul></article><article class="req" id="FR-17"><h3><span class="req-id">FR-17</span>Editor lifecycle is explicit</h3><p>Use a Switchyard machine with Closed, Editing and ConfirmDelete. No task draft exists in Closed. A new task cannot enter ConfirmDelete. Invalid save remains Editing. Strict handling rejects unavailable events. The transition table below is authoritative.</p><ul class="ac"><li><b>Given</b> the editor is Closed<br><b>When</b> a save or confirmDelete event is sent<br><b>Then</b> the machine rejects the event and the TaskStore stays unchanged<br></li><li><b>Given</b> a new task draft<br><b>When</b> requestDelete is attempted<br><b>Then</b> the event is unavailable and the draft stays intact<br></li></ul></article><article class="req" id="FR-18"><h3><span class="req-id">FR-18</span>Clear data lifetime</h3><p>The header says Changes reset on reload. The app has no save-to-disk action, browser persistence or product API. A task change stays within this page session.</p><ul class="ac"><li><b>Given</b> a user edits a task<br><b>When</b> the user switches views<br><b>Then</b> the edit remains<br></li><li><b>Given</b> a user edits a task<br><b>When</b> the page reloads<br><b>Then</b> the sample values return and the header still explains the reset<br></li></ul></article><article class="req" id="FR-19"><h3><span class="req-id">FR-19</span>Atomic and valid store commands</h3><p>Create, update, move and remove validate their inputs before mutation. Reject unknown IDs, invalid enum values and an insertion target outside the destination lane. A rejected command preserves the complete collection. Duplicate labels or positions must not arise from a commit.</p><ul class="ac"><li><b>Given</b> a move request with an unknown task or invalid destination<br><b>When</b> the store evaluates it<br><b>Then</b> it returns a typed failure and does not mutate tasks<br></li><li><b>Given</b> a failed update<br><b>When</b> the editor shows the error<br><b>Then</b> the original task remains available and the draft stays open<br></li></ul></article><article class="req" id="FR-20"><h3><span class="req-id">FR-20</span>Reviewable Workshop stories</h3><p>Provide Jig stories for a task card with full metadata, each coloured lane, an empty board, empty matches, a valid editor, field errors, delete confirmation and the table. Harnessed drives the main stories with the same harness vocabulary as app tests.</p><ul class="ac"><li><b>Given</b> the implementation is complete<br><b>When</b> the agent builds Jig and opens the stories<br><b>Then</b> all named states have examples with accessible names and real sample text<br></li></ul></article><article class="req" id="NFR-1"><h3><span class="req-id">NFR-1</span>Keyboard access and accessible forms</h3><p>Target WCAG 2.2 AA for the shipped flows. Fields have labels and associated errors; dialogs trap and restore focus; every primary action works without a pointer. Status is never communicated by colour alone.</p><ul class="ac"><li><b>Given</b> a keyboard-only user<br><b>When</b> the user creates, edits, moves, filters and deletes a task<br><b>Then</b> every action completes and focus remains visible<br></li><li><b>Given</b> the tested board, table and editor states<br><b>When</b> axe runs<br><b>Then</b> there are no serious or critical violations<br><b>And</b> manual keyboard and contrast checks are also recorded<br></li></ul></article><article class="req" id="NFR-2"><h3><span class="req-id">NFR-2</span>Responsive colourful UI</h3><p>Match the approved theme and mock-ups with real Joinery components. At 360, 768 and 1440 CSS pixels, keep editor actions reachable. Board/table regions can scroll horizontally; the page itself must not require horizontal scrolling. Text contrast follows WCAG 2.2 AA.</p><ul class="ac"><li><b>Given</b> a viewport at each named width<br><b>When</b> the board, table and editor render<br><b>Then</b> all actions are reachable and only the intentional board/table region scrolls sideways<br></li></ul></article><article class="req" id="NFR-3"><h3><span class="req-id">NFR-3</span>Bounded interaction time</h3><p>On the reference machine recorded by the build agent, test 500 tasks with up to 10 subtasks each. Across 30 operations after warm-up, p95 input-to-updated-paint for search, filters and moves is at most 200 ms. This is an acceptance target, not an observed result.</p><ul class="ac"><li><b>Given</b> the 500-task fixture and five warm-up operations<br><b>When</b> 30 search, filter and move operations are measured with a monotonic browser clock through the next painted frame<br><b>Then</b> the p95 for each category is at most 200 ms<br><b>And</b> the report records machine, browser, production mode, fixtures and raw samples<br></li></ul></article><article class="req" id="NFR-4"><h3><span class="req-id">NFR-4</span>Session-only data and no runtime services</h3><p>Task and query data use page memory only. No cookies, localStorage, sessionStorage, IndexedDB, service-worker storage, API server, telemetry or external fonts are required. Product actions make zero data-network requests after static assets load. Independent tabs do not share edits.</p><ul class="ac"><li><b>Given</b> an isolated browser context and loaded static assets<br><b>When</b> the user completes every primary flow<br><b>Then</b> no task/query values appear in browser storage and no product data request is sent<br></li><li><b>Given</b> two independent tabs<br><b>When</b> one tab edits a task<br><b>Then</b> the other tab retains its own state<br></li></ul></article><article class="req" id="NFR-5"><h3><span class="req-id">NFR-5</span>Reproducible build and package accountability</h3><p>Pin a resolved compatible dependency set in one lockfile. Provide install, dev, production build, type-check, lint, test and Jig scripts. Each Workbench dependency has the named job in the approved package map. Do not use force or legacy-peer-deps to hide conflicts.</p><ul class="ac"><li><b>Given</b> a clean checkout and supported Node version<br><b>When</b> the agent performs the documented install and checks<br><b>Then</b> every command passes with the lockfile unchanged<br><b>And</b> all required package families have an exercised use<br></li></ul></article><article class="req" id="NFR-6"><h3><span class="req-id">NFR-6</span>Safe treatment of user text</h3><p>Render title, description, label and subtask text as text through Ember escaping. Do not use raw HTML rendering, eval or dynamically generated component specifications. No task content enters logs or a remote service.</p><ul class="ac"><li><b>Given</b> a title or description containing an HTML/script-shaped payload<br><b>When</b> the task renders in all views<br><b>Then</b> the payload appears as text and executes no code<br><b>And</b> no telemetry or console log sends task content<br></li></ul></article><article class="req" id="NFR-7"><h3><span class="req-id">NFR-7</span>Meaningful verification and handoff</h3><p>Use harnessed for human flows, state-machine tests for permitted and rejected editor events, and store tests for atomicity, reorder, filtered moves and drafts. Include measured results and exact commands. Keep docs and package evidence current.</p><ul class="ac"><li><b>Given</b> all implementation work items are complete<br><b>When</b> the build agent prepares the handoff<br><b>Then</b> the report maps every FR/NFR to a passing check or an explicit unresolved failure<br><b>And</b> it never describes a simulated mock-up as a tested product<br></li></ul></article></section><section id="data-api"><h2>Data model and API changes</h2><div class="data-model"><h3 id="data-model">Data model</h3><figure class="uml" id="fig-model" data-title="In-memory task model"><script type="text/x-mermaid">erDiagram
+</script><script type="application/json" class="uml-details">{"Closed": {"title": "Closed", "summary": "No active draft. Open creates one and records the focus origin.", "body": "No active draft. Open creates one and records the focus origin.", "why": "No active draft. Open creates one and records the focus origin."}, "Editing": {"title": "Editing", "summary": "A task draft exists. Validation chooses the valid or invalid save path. Cancel discards all nested edits.", "body": "A task draft exists. Validation chooses the valid or invalid save path. Cancel discards all nested edits.", "why": "A task draft exists. Validation chooses the valid or invalid save path. Cancel discards all nested edits."}, "ConfirmDelete": {"title": "ConfirmDelete", "summary": "An existing task awaits a human decision. Cancelling returns to its draft; confirming deletes it once.", "body": "An existing task awaits a human decision. Cancelling returns to its draft; confirming deletes it once.", "why": "An existing task awaits a human decision. Cancelling returns to its draft; confirming deletes it once."}}</script></figure><div class="table-wrap"><table><thead><tr><th>From</th><th>Event</th><th>Guard</th><th>To</th><th>Effect</th></tr></thead><tbody><tr><td>Closed</td><td>openNew / openTask</td><td>Existing ID valid if supplied</td><td>Editing</td><td>Create an independent draft; retain focus origin.</td></tr><tr><td>Editing</td><td>save</td><td>Draft valid; update ID exists if supplied</td><td>Closed</td><td>Commit once; clear draft; restore focus.</td></tr><tr><td>Editing</td><td>save</td><td>Draft invalid</td><td>Editing</td><td>Show errors; focus first invalid field; no store mutation.</td></tr><tr><td>Editing</td><td>save</td><td>Store rejects command</td><td>Editing</td><td>Show an error; retain draft and stored task.</td></tr><tr><td>Editing</td><td>cancel / Escape / close</td><td>None</td><td>Closed</td><td>Discard draft; restore focus.</td></tr><tr><td>Editing</td><td>requestDelete</td><td>Existing task only</td><td>ConfirmDelete</td><td>Open confirmation; retain draft.</td></tr><tr><td>ConfirmDelete</td><td>cancelDelete / Escape</td><td>None</td><td>Editing</td><td>Return to unchanged draft.</td></tr><tr><td>ConfirmDelete</td><td>confirmDelete</td><td>Existing ID valid</td><td>Closed</td><td>Remove once; clear draft; focus nearby task or New task.</td></tr></tbody></table></div><p>The diagram names saveValid/saveInvalid to show outcomes of the UI Save action; these are not two buttons. The implementation must choose exactly one valid transition path. Use strict unavailable-event checks. The editor forbids a draft in Closed and delete confirmation for an unsaved task. Tasks cannot occupy two columns; cancelled drafts cannot change the store.</p></section><section id="ui"><h2>User interface and prior art</h2><figure class="screen" id="ui-board" data-title="Colourful project board" data-where="Default view for the human user." data-reqs="FR-3 FR-9 FR-10 FR-11 FR-12 FR-13 FR-14"><span class="screen-title">Colourful project board</span><div class="screen-states"><div class="screen-state" data-state="proposed"><iframe src="../../one-pagers/2026-12-05-kanban-tracker/ui/board.html" title="Colourful project board" loading="lazy"></iframe></div></div><ol class="pins"><li>Five named coloured lanes show status without colour alone.</li><li>Move controls preserve task IDs and announce the result.</li><li>Search and filters expose matching counts and empty results.</li></ol></figure><figure class="screen" id="ui-task" data-title="Task editor" data-where="New task or task title from either view." data-reqs="FR-4 FR-5 FR-6 FR-7 FR-8 FR-17"><span class="screen-title">Task editor</span><div class="screen-states"><div class="screen-state" data-state="proposed"><iframe src="../../one-pagers/2026-12-05-kanban-tracker/ui/task.html" title="Task editor" loading="lazy"></iframe></div></div><ol class="pins"><li>The draft keeps original values safe until Save.</li><li>Fields show errors and support a one-level subtask checklist.</li><li>The product must add confirmed deletion; the mock-up demonstrates edit/save/cancel only.</li></ol></figure><figure class="screen" id="ui-table" data-title="Table view" data-where="Table tab for the same project." data-reqs="FR-2 FR-12 FR-13 FR-15 FR-16"><span class="screen-title">Table view</span><div class="screen-states"><div class="screen-state" data-state="proposed"><iframe src="../../one-pagers/2026-12-05-kanban-tracker/ui/table.html" title="Table view" loading="lazy"></iframe></div></div><ol class="pins"><li>Columns show the same task IDs and fields as the board.</li><li>The product supports four sort fields; the mock-up demonstrates title sort.</li><li>Status changes use the same command as board moves.</li></ol></figure><p>Mock-ups are independent HTML scenes. The product uses Ember components. They establish appearance and sample interactions. Requirements govern features that the scenes do not simulate. Chrome later opened this PRD successfully. Its diagrams and embedded mock-up content rendered. Full product visual and interaction checks remain implementation work.</p><p><a class="walkthrough" href="../../walkthroughs/2026-12-05-task-flow/index.html"><span>Create, query, move, delete and reset a task in the real application.</span></a></p><h3 id="ui-prior">Prior art</h3><div class="priors"><article class="prior" data-kind="standard"><h3>Keyboard grid navigation</h3><p class="prior-where">WAI-ARIA Authoring Practices grid pattern</p><div class="prior-shot"><img alt="Neutral sketch of a task state with readable text and a focus boundary" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20160%22%3E%3Crect%20width%3D%22600%22%20height%3D%22160%22%20fill%3D%22white%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22112%22%20rx%3D%228%22%20fill%3D%22%23eef2ff%22%20stroke%3D%22%232554c7%22/%3E%3Ctext%20x%3D%2244%22%20y%3D%2260%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%2317213c%22%3EReview%3A%20keyboard%20focus%20and%20a%20status%20name%3C/text%3E%3Ctext%20x%3D%2244%22%20y%3D%22100%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%2317213c%22%3EArrow%20keys%20move%20focus%3B%20colour%20repeats%20meaning.%3C/text%3E%3C/svg%3E"></div><p><b>Take:</b> Use documented directional focus navigation for the table. Retain visible focus.</p><p><b>Avoid:</b> Avoid a custom grid that requires Tab through every cell.</p><p><a class="source" href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/">Source</a></p></article><article class="prior" data-kind="standard"><h3>Readable coloured status</h3><p class="prior-where">WCAG 2.2 contrast guidance</p><div class="prior-shot"><img alt="Neutral sketch of a task state with readable text and a focus boundary" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20160%22%3E%3Crect%20width%3D%22600%22%20height%3D%22160%22%20fill%3D%22white%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22552%22%20height%3D%22112%22%20rx%3D%228%22%20fill%3D%22%23eef2ff%22%20stroke%3D%22%232554c7%22/%3E%3Ctext%20x%3D%2244%22%20y%3D%2260%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%2317213c%22%3EReview%3A%20keyboard%20focus%20and%20a%20status%20name%3C/text%3E%3Ctext%20x%3D%2244%22%20y%3D%22100%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%2317213c%22%3EArrow%20keys%20move%20focus%3B%20colour%20repeats%20meaning.%3C/text%3E%3C/svg%3E"></div><p><b>Take:</b> Measure text contrast: at least 4.5:1 for ordinary text, or 3:1 for qualifying large text.</p><p><b>Avoid:</b> Avoid pale text on bright status colours and colour-only status marks.</p><p><a class="source" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Source</a></p></article></div></section><section id="requirements"><h2>Requirements</h2><article class="req" id="FR-1"><h3><span class="req-id">FR-1</span>One project and deterministic sample data</h3><p>Initialize one project with the five fixed statuses in order. Seed at least six realistic tasks across all five columns. No project selector or account flow exists.</p><ul class="ac"><li><b>Given</b> a fresh page load<br><b>When</b> the app opens<br><b>Then</b> one project and all five named columns appear, with at least one task in each column<br></li><li><b>Given</b> a task was changed in the previous page load<br><b>When</b> the user reloads<br><b>Then</b> the seed tasks return with their original IDs, values and order<br></li></ul></article><article class="req" id="FR-2"><h3><span class="req-id">FR-2</span>One task collection across both views</h3><p>Board and table are projections of the same TaskStore. View navigation must not reconstruct the store.</p><ul class="ac"><li><b>Given</b> a task has changed on the board<br><b>When</b> the user switches to Table and back<br><b>Then</b> the values and stable ID stay the same, with no duplicate task<br></li></ul></article><article class="req" id="FR-3"><h3><span class="req-id">FR-3</span>Colourful board cards</h3><p>Use the approved blue, violet, orange, pink and green columns. Cards show title, priority, labels, optional due date and completed/total subtasks.</p><ul class="ac"><li><b>Given</b> a task has two labels, a date and one of three completed subtasks<br><b>When</b> the board renders it<br><b>Then</b> one card shows those values and the 1/3 count<br><b>And</b> the column has its status name and an icon as well as colour<br></li></ul></article><article class="req" id="FR-4"><h3><span class="req-id">FR-4</span>Create a task</h3><p>New task opens a draft. Default status is Backlog, priority is Medium, and description, labels and subtasks are empty. A column Add task action preselects that column. Save appends to that lane. If shared filters hide the created task, clear them before focus. Keep the selected view and table sort.</p><ul class="ac"><li><b>Given</b> a new task draft with the title Fix focus<br><b>When</b> the user saves<br><b>Then</b> one new stable ID appears in the chosen lane and the table<br><b>And</b> the app keeps focus on the created task<br></li><li><b>Given</b> a new draft with unsaved values<br><b>When</b> the user cancels<br><b>Then</b> the task collection and all lane counts stay unchanged<br></li></ul></article><article class="req" id="FR-5"><h3><span class="req-id">FR-5</span>Validate and normalize values</h3><p>Trim the title; require 1–160 characters after trim. Description is plain text with a 10,000-character limit. Labels: at most 10, each 1–32 characters after trim, deduplicated without case sensitivity, first spelling retained. An optional due date must be an actual YYYY-MM-DD calendar date. Subtask titles have 1–160 characters; at most 100 subtasks per task. These limits come from this specification.</p><ul class="ac"><li><b>Given</b> a title that contains only spaces or exceeds 160 characters<br><b>When</b> the user saves<br><b>Then</b> the editor stays open, shows a field error and focuses the first invalid field<br><b>And</b> no store mutation occurs<br></li><li><b>Given</b> labels Frontend, frontend and Quality<br><b>When</b> the user saves valid values<br><b>Then</b> the task has Frontend and Quality once each<br></li><li><b>Given</b> a due date such as 2026-02-30<br><b>When</b> validation runs<br><b>Then</b> the date field reports an error without changing the task<br></li></ul></article><article class="req" id="FR-6"><h3><span class="req-id">FR-6</span>Edit with an independent draft</h3><p>Open a task from either view. Copy nested labels and subtasks into the draft. Save commits all valid fields once. Cancel, Escape and close all discard the draft. No autosave.</p><ul class="ac"><li><b>Given</b> an existing task and a draft with a new title, label and subtask value<br><b>When</b> the user cancels or presses Escape<br><b>Then</b> every original field and nested value stays unchanged<br></li><li><b>Given</b> a valid changed draft<br><b>When</b> the user saves<br><b>Then</b> one atomic store update replaces the task values and both views reflect it<br></li></ul></article><article class="req" id="FR-7"><h3><span class="req-id">FR-7</span>Subtask checklist</h3><p>Add, rename, toggle and remove one level of checklist items. Each item has a stable ID within the task. Its complete flag changes the progress count. A completed task does not require all checklist items complete.</p><ul class="ac"><li><b>Given</b> an open task draft with three checklist items<br><b>When</b> the user checks one and saves<br><b>Then</b> the task shows 1/3 in both views<br></li><li><b>Given</b> a draft checklist was edited<br><b>When</b> the user cancels<br><b>Then</b> the stored checklist and progress count stay unchanged<br></li></ul></article><article class="req" id="FR-8"><h3><span class="req-id">FR-8</span>Delete with confirmation</h3><p>Delete is available for existing tasks only. Confirmation names the task. Cancel returns to the same editor draft. Confirm removes the task and its subtasks once.</p><ul class="ac"><li><b>Given</b> an existing task in the editor<br><b>When</b> the user cancels deletion<br><b>Then</b> the task and the current draft stay unchanged<br></li><li><b>Given</b> the user confirms deletion<br><b>When</b> the store removes the task<br><b>Then</b> neither view shows that ID and focus moves to a valid nearby target<br></li></ul></article><article class="req" id="FR-9"><h3><span class="req-id">FR-9</span>Move between any statuses</h3><p>All five statuses can follow each other, including reopening Done. A same-status move is a reorder. A cancelled pointer or keyboard move restores both the original status and order.</p><ul class="ac"><li><b>Given</b> a task in Done<br><b>When</b> the user moves it to Backlog<br><b>Then</b> the same task ID appears once in Backlog and disappears from Done<br></li><li><b>Given</b> a card is picked up and moved over another column<br><b>When</b> the user cancels<br><b>Then</b> its original status, order and lane counts remain<br></li></ul></article><article class="req" id="FR-10"><h3><span class="req-id">FR-10</span>Stable manual board order</h3><p>Unfiltered lanes support pointer and keyboard reorder. Store zero-based positions per lane and normalize affected lanes after a move or delete. A cross-lane move uses the explicit visible insertion target, or appends when no target exists.</p><ul class="ac"><li><b>Given</b> an unfiltered lane with tasks A, B and C<br><b>When</b> the user moves C before A<br><b>Then</b> the order is C, A, B in that lane<br><b>And</b> all IDs occur once and the positions are consecutive<br></li><li><b>Given</b> the user sorts the table<br><b>When</b> the user returns to the board<br><b>Then</b> the previous manual lane order remains<br></li></ul></article><article class="req" id="FR-11"><h3><span class="req-id">FR-11</span>Keyboard moves and focus</h3><p>Use Lattice’s published board keyboard support. Space picks up a focused card; arrows choose a lane/position; Enter or Space drops; Escape cancels. Provide a named Move menu as an alternative. After a move, focus stays with the card and a live region announces its new status and position.</p><ul class="ac"><li><b>Given</b> a focused card and no pointer<br><b>When</b> the user picks up, moves and drops with the keyboard<br><b>Then</b> the same move operation runs as for pointer drag<br><b>And</b> the moved card retains focus and its new location is announced<br></li><li><b>Given</b> a card has focus<br><b>When</b> the user chooses another status from Move<br><b>Then</b> the card moves without a drag gesture<br></li></ul></article><article class="req" id="FR-12"><h3><span class="req-id">FR-12</span>Search and combined filters</h3><p>Trim the search query and match title or description without case sensitivity. A selected priority and a selected label combine with AND. Use one label filter value at a time. Empty search adds no restriction.</p><ul class="ac"><li><b>Given</b> tasks with different titles, descriptions, priorities and labels<br><b>When</b> the user searches focus and selects High and Accessibility<br><b>Then</b> only tasks that match the text and both selected filters appear<br><b>And</b> board and table return the same IDs<br></li></ul></article><article class="req" id="FR-13"><h3><span class="req-id">FR-13</span>Shared query, counts and empty results</h3><p>Retain search, priority and label selections across view changes. Show matching and total task counts. Lane counts show matching cards. Clear filters resets all three filters. Distinguish no tasks from no matches.</p><ul class="ac"><li><b>Given</b> a query with no matches<br><b>When</b> the view renders<br><b>Then</b> the app shows No tasks match and a Clear filters action<br></li><li><b>Given</b> all tasks were deleted<br><b>When</b> the view renders<br><b>Then</b> the app offers New task<br></li><li><b>Given</b> a filtered board<br><b>When</b> the user changes to Table<br><b>Then</b> the same filters and match count stay selected<br></li></ul></article><article class="req" id="FR-14"><h3><span class="req-id">FR-14</span>Filtered movement preserves hidden order</h3><p>While any text, priority or label filter is active, disable manual reordering within a lane. A cross-status move remains available and appends to the full destination lane. Explain that filters must be cleared to reorder. Never infer a full-list position from a partial list.</p><ul class="ac"><li><b>Given</b> a destination lane contains hidden and visible tasks<br><b>When</b> a filtered card moves to that lane<br><b>Then</b> it appends after every task in the full lane<br><b>And</b> hidden tasks retain their relative order<br></li><li><b>Given</b> a filtered view<br><b>When</b> the user tries to reorder within a lane<br><b>Then</b> the app disables the reorder and offers Clear filters<br></li></ul></article><article class="req" id="FR-15"><h3><span class="req-id">FR-15</span>Table over the same tasks</h3><p>Use LatticeGrid to show ID, title, status, priority, labels, due date and subtask progress. Title opens the same editor. A status control uses the same TaskStore move operation, appending to the destination lane.</p><ul class="ac"><li><b>Given</b> a row in the table<br><b>When</b> the user changes its status<br><b>Then</b> the board reflects the new status on return with no task copy<br></li></ul></article><article class="req" id="FR-16"><h3><span class="req-id">FR-16</span>Stable table sort</h3><p>Support ascending and descending title, priority, status and due-date sorts. Priority order is High, Medium, Low; status order follows the board. Missing due dates sort last in either direction. Break equal-value ties by stable task ID. Default is ID order. Preserve the table sort across view changes.</p><ul class="ac"><li><b>Given</b> tasks with equal titles and tasks with no due date<br><b>When</b> the user sorts twice by due date<br><b>Then</b> the direction reverses for dates while missing dates stay last<br><b>And</b> equal-value ties have a deterministic ID order<br></li><li><b>Given</b> the table has a priority sort<br><b>When</b> the user changes a priority through the editor<br><b>Then</b> the row moves to the correct sorted position without a board reorder<br></li></ul></article><article class="req" id="FR-17"><h3><span class="req-id">FR-17</span>Editor lifecycle is explicit</h3><p>Use a Switchyard machine with Closed, Editing and ConfirmDelete. No task draft exists in Closed. A new task cannot enter ConfirmDelete. Invalid save remains Editing. Strict handling rejects unavailable events. The transition table below is authoritative.</p><ul class="ac"><li><b>Given</b> the editor is Closed<br><b>When</b> a save or confirmDelete event is sent<br><b>Then</b> the machine rejects the event and the TaskStore stays unchanged<br></li><li><b>Given</b> a new task draft<br><b>When</b> requestDelete is attempted<br><b>Then</b> the event is unavailable and the draft stays intact<br></li></ul></article><article class="req" id="FR-18"><h3><span class="req-id">FR-18</span>Clear data lifetime</h3><p>The header says Changes reset on reload. The app has no save-to-disk action, browser persistence or product API. A task change stays within this page session.</p><ul class="ac"><li><b>Given</b> a user edits a task<br><b>When</b> the user switches views<br><b>Then</b> the edit remains<br></li><li><b>Given</b> a user edits a task<br><b>When</b> the page reloads<br><b>Then</b> the sample values return and the header still explains the reset<br></li></ul></article><article class="req" id="FR-19"><h3><span class="req-id">FR-19</span>Atomic and valid store commands</h3><p>Create, update, move and remove validate their inputs before mutation. Reject unknown IDs, invalid enum values and an insertion target outside the destination lane. A rejected command preserves the complete collection. Duplicate labels or positions must not arise from a commit.</p><ul class="ac"><li><b>Given</b> a move request with an unknown task or invalid destination<br><b>When</b> the store evaluates it<br><b>Then</b> it returns a typed failure and does not mutate tasks<br></li><li><b>Given</b> a failed update<br><b>When</b> the editor shows the error<br><b>Then</b> the original task remains available and the draft stays open<br></li></ul></article><article class="req" id="FR-20"><h3><span class="req-id">FR-20</span>Reviewable Workshop stories</h3><p>Provide Jig stories for a full task card, each coloured lane, an empty board and empty matches. Include valid editors, field errors, delete confirmation and tables. Harnessed drives the main stories with the same harness vocabulary as app tests.</p><ul class="ac"><li><b>Given</b> the implementation is complete<br><b>When</b> the agent builds Jig and opens the stories<br><b>Then</b> all named states have examples with accessible names and real sample text<br></li></ul></article><article class="req" id="NFR-1"><h3><span class="req-id">NFR-1</span>Keyboard access and accessible forms</h3><p>Target WCAG 2.2 AA for the shipped flows. Fields have labels and associated errors; dialogs trap and restore focus; every primary action works without a pointer. Status is never communicated by colour alone.</p><ul class="ac"><li><b>Given</b> a keyboard-only user<br><b>When</b> the user creates, edits, moves, filters and deletes a task<br><b>Then</b> every action completes and focus remains visible<br></li><li><b>Given</b> the tested board, table and editor states<br><b>When</b> axe runs<br><b>Then</b> there are no serious or critical violations<br><b>And</b> manual keyboard and contrast checks are also recorded<br></li></ul></article><article class="req" id="NFR-2"><h3><span class="req-id">NFR-2</span>Responsive colourful UI</h3><p>Match the approved theme and mock-ups with real Joinery components. At 360, 768 and 1440 CSS pixels, keep editor actions reachable. Board/table regions can scroll horizontally; the page itself must not require horizontal scrolling. Text contrast follows WCAG 2.2 AA.</p><ul class="ac"><li><b>Given</b> a viewport at each named width<br><b>When</b> the board, table and editor render<br><b>Then</b> all actions are reachable and only the intentional board/table region scrolls sideways<br></li></ul></article><article class="req" id="NFR-3"><h3><span class="req-id">NFR-3</span>Bounded interaction time</h3><p>On the reference machine recorded by the build agent, test 500 tasks with up to 10 subtasks each. Across 30 operations after warm-up, p95 input-to-updated-paint for search, filters and moves is at most 200 ms. This acceptance target requires a measured result.</p><ul class="ac"><li><b>Given</b> the 500-task fixture and five warm-up operations<br><b>When</b> 30 search, filter and move operations are measured with a monotonic browser clock through the next painted frame<br><b>Then</b> the p95 for each category is at most 200 ms<br><b>And</b> the report records machine, browser, production mode, fixtures and raw samples<br></li></ul></article><article class="req" id="NFR-4"><h3><span class="req-id">NFR-4</span>Session-only data and no runtime services</h3><p>Task and query data use page memory only. No cookies, localStorage, sessionStorage, IndexedDB, service-worker storage, API server, telemetry or external fonts are required. Product actions make zero data-network requests after static assets load. Independent tabs do not share edits.</p><ul class="ac"><li><b>Given</b> an isolated browser context and loaded static assets<br><b>When</b> the user completes every primary flow<br><b>Then</b> no task/query values appear in browser storage and no product data request is sent<br></li><li><b>Given</b> two independent tabs<br><b>When</b> one tab edits a task<br><b>Then</b> the other tab retains its own state<br></li></ul></article><article class="req" id="NFR-5"><h3><span class="req-id">NFR-5</span>Reproducible build and package accountability</h3><p>Pin a resolved compatible dependency set in one lockfile. Provide install, dev, production build, type-check, lint, test and Jig scripts. Each Workbench dependency has the named job in the approved package map. Do not use force or legacy-peer-deps to hide conflicts.</p><ul class="ac"><li><b>Given</b> a clean checkout and supported Node version<br><b>When</b> the agent performs the documented install and checks<br><b>Then</b> every command passes with the lockfile unchanged<br><b>And</b> all required package families have an exercised use<br></li></ul></article><article class="req" id="NFR-6"><h3><span class="req-id">NFR-6</span>Safe treatment of user text</h3><p>Render title, description, label and subtask text as text through Ember escaping. Do not use raw HTML rendering, eval or dynamically generated component specifications. No task content enters logs or a remote service.</p><ul class="ac"><li><b>Given</b> a title or description containing an HTML/script-shaped payload<br><b>When</b> the task renders in all views<br><b>Then</b> the payload appears as text and executes no code<br><b>And</b> no telemetry or console log sends task content<br></li></ul></article><article class="req" id="NFR-7"><h3><span class="req-id">NFR-7</span>Meaningful verification and handoff</h3><p>Use harnessed for human flows, state-machine tests for permitted and rejected editor events, and store tests for atomicity, reorder, filtered moves and drafts. Include measured results and exact commands. Keep docs and package evidence current.</p><ul class="ac"><li><b>Given</b> all implementation work items are complete<br><b>When</b> the build agent prepares the handoff<br><b>Then</b> the report maps every FR/NFR to a passing check or an explicit unresolved failure<br><b>And</b> it never describes a simulated mock-up as a tested product<br></li></ul></article></section><section id="data-api"><h2>Data model and API changes</h2><div class="data-model"><h3 id="data-model">Data model</h3><figure class="uml" id="fig-model" data-title="In-memory task model"><script type="text/x-mermaid">erDiagram
  TASK ||--o{ SUBTASK : contains
  TASK {
   string id PK
@@ -377,7 +451,7 @@ ul.assumptions li::marker{color:var(--accent-strong)}
   string title
   boolean complete
  }
-</script><script type="application/json" class="uml-details">{"TASK": {"title": "TASK", "summary": "One canonical task. dueDate is optional; status/priority are enum members; labels and subtasks are task-owned values. No database table is implied.", "body": "One canonical task. dueDate is optional; status/priority are enum members; labels and subtasks are task-owned values. No database table is implied.", "why": "One canonical task. dueDate is optional; status/priority are enum members; labels and subtasks are task-owned values. No database table is implied."}, "SUBTASK": {"title": "SUBTASK", "summary": "One checklist item embedded in its parent task. IDs stay stable during edits; it has no independent board status.", "body": "One checklist item embedded in its parent task. IDs stay stable during edits; it has no independent board status.", "why": "One checklist item embedded in its parent task. IDs stay stable during edits; it has no independent board status."}}</script></figure><p>No migration or backfill. Initialize fixed sample data in page memory. Task IDs are stable strings for the session; seed IDs are deterministic. New IDs must be unique within that session. Date values are calendar dates, never midnight timestamps. A label filter matches normalized label text, not a separate global entity.</p></div><div class="api"><h3 id="api">API</h3><p class="no-change">No HTTP API, public library API, CLI or MCP interface is added. The following commands are private browser module contracts.</p><div class="table-wrap"><table><thead><tr><th>Private store command</th><th>Precondition</th><th>Result</th></tr></thead><tbody><tr><td>create(draft)</td><td>Valid normalized values; no existing ID.</td><td>New task ID; append to selected lane; no partial insert.</td></tr><tr><td>update(id, draft)</td><td>Known ID and valid fields.</td><td>Replace scalar and nested values atomically; retain ID. If status changes, append to new lane and normalize both lanes.</td></tr><tr><td>move(id, status, beforeId?)</td><td>Known ID; valid status; beforeId is in destination and differs from id.</td><td>Insert before target or append; normalize affected lanes; preserve all other task values.</td></tr><tr><td>remove(id)</td><td>Known ID.</td><td>Remove task and its checklist, normalize its lane; reject repeat/unknown deletion without mutation.</td></tr></tbody></table></div><p>Return a discriminated result with declared enum failure codes and field issues; do not compare string status literals throughout the app. Callers do not assign task fields directly. Data emitted to Lattice must flow back through these commands. The full contract belongs to the frontend, with no backend class.</p></div><div class="frontend"><h3 id="frontend">Frontend</h3><figure class="uml" id="fig-frontend" data-title="Frontend ownership and commands" data-layer="frontend"><script type="text/x-mermaid">classDiagram
+</script><script type="application/json" class="uml-details">{"TASK": {"title": "TASK", "summary": "One canonical task. dueDate is optional; status/priority are enum members; labels and subtasks are task-owned values. No database table is implied.", "body": "One canonical task. dueDate is optional; status/priority are enum members; labels and subtasks are task-owned values. No database table is implied.", "why": "One canonical task. dueDate is optional; status/priority are enum members; labels and subtasks are task-owned values. No database table is implied."}, "SUBTASK": {"title": "SUBTASK", "summary": "One checklist item embedded in its parent task. IDs stay stable during edits; it has no independent board status.", "body": "One checklist item embedded in its parent task. IDs stay stable during edits; it has no independent board status.", "why": "One checklist item embedded in its parent task. IDs stay stable during edits; it has no independent board status."}}</script></figure><p>No migration or backfill. Initialize fixed sample data in page memory. Task IDs are stable strings for the session; seed IDs are deterministic. New IDs must be unique within that session. Date values are calendar dates, never midnight timestamps. A label filter matches normalized label text.</p></div><div class="api"><h3 id="api">API</h3><p class="no-change">No HTTP API, public library API, CLI or MCP interface is added. The following commands are private browser module contracts.</p><div class="table-wrap"><table><thead><tr><th>Private store command</th><th>Precondition</th><th>Result</th></tr></thead><tbody><tr><td>create(draft)</td><td>Valid normalized values; no existing ID.</td><td>New task ID; append to selected lane; no partial insert.</td></tr><tr><td>update(id, draft)</td><td>Known ID and valid fields.</td><td>Replace scalar and nested values atomically; retain ID. If status changes, append to new lane and normalize both lanes.</td></tr><tr><td>move(id, status, beforeId?)</td><td>Known ID; valid status; beforeId is in destination and differs from id.</td><td>Insert before target or append; normalize affected lanes; preserve all other task values.</td></tr><tr><td>remove(id)</td><td>Known ID.</td><td>Remove task and its checklist, normalize its lane; reject repeat/unknown deletion without mutation.</td></tr></tbody></table></div><p>Return a discriminated result with declared enum failure codes and field issues; do not compare string status literals throughout the app. Callers do not assign task fields directly. Data emitted to Lattice must flow back through these commands. The full contract belongs to the frontend, with no backend class.</p></div><div class="frontend"><h3 id="frontend">Frontend</h3><figure class="uml" id="fig-frontend" data-title="Frontend ownership and commands" data-layer="frontend"><script type="text/x-mermaid">classDiagram
  class TaskStore {
   +tasks
   +create(draft)
@@ -443,14 +517,19 @@ ul.assumptions li::marker{color:var(--accent-strong)}
  EditorMachine --> TaskStore
  TaskDraft --> TaskEnums
  TaskStore --> TaskEnums
-</script><script type="application/json" class="uml-details">{"TaskStore": {"title": "TaskStore", "summary": "The only owner of committed task values and lane positions. It validates every mutation before publication.", "body": "The only owner of committed task values and lane positions. It validates every mutation before publication.", "why": "The only owner of committed task values and lane positions. It validates every mutation before publication."}, "QueryState": {"title": "QueryState", "summary": "The shared query and table presentation state. It owns no task copies.", "body": "The shared query and table presentation state. It owns no task copies.", "why": "The shared query and table presentation state. It owns no task copies."}, "BoardView": {"title": "BoardView", "summary": "A LatticeBoard adapter over filtered TaskStore values, with ordering and move callbacks.", "body": "A LatticeBoard adapter over filtered TaskStore values, with ordering and move callbacks.", "why": "A LatticeBoard adapter over filtered TaskStore values, with ordering and move callbacks."}, "TableView": {"title": "TableView", "summary": "A LatticeGrid adapter over the same IDs, with presentation-only sorting.", "body": "A LatticeGrid adapter over the same IDs, with presentation-only sorting.", "why": "A LatticeGrid adapter over the same IDs, with presentation-only sorting."}, "TaskEditor": {"title": "TaskEditor", "summary": "Joinery and Formwright controls, field errors, focus and human actions.", "body": "Joinery and Formwright controls, field errors, focus and human actions.", "why": "Joinery and Formwright controls, field errors, focus and human actions."}, "EditorMachine": {"title": "EditorMachine", "summary": "A strict Switchyard machine that owns the draft lifecycle and commits through TaskStore.", "body": "A strict Switchyard machine that owns the draft lifecycle and commits through TaskStore.", "why": "A strict Switchyard machine that owns the draft lifecycle and commits through TaskStore."}, "TaskDraft": {"title": "TaskDraft", "summary": "Millwork task and subtask shapes with independent nested values; validation returns field issues.", "body": "Millwork task and subtask shapes with independent nested values; validation returns field issues.", "why": "Millwork task and subtask shapes with independent nested values; validation returns field issues."}, "TaskEnums": {"title": "TaskEnums", "summary": "Real-enums classes centralize status and priority values, display data and ordering.", "body": "Real-enums classes centralize status and priority values, display data and ordering.", "why": "Real-enums classes centralize status and priority values, display data and ordering."}}</script></figure><p>Proposed files: app/services/task-store.ts; app/services/query-state.ts; app/domain/task-status.ts; app/domain/priority.ts; app/domain/task-draft.ts; app/machines/task-editor.ts; app/components/task-board.gts; app/components/task-table.gts; app/components/task-editor.gts; app/styles/app.css. These files do not exist yet. The agent may adjust names to the generated Ember app layout without changing ownership.</p></div></section><section id="security"><h2>Security and permissions</h2><p>Every person with access to the running page can read and change the in-memory project. There is no authentication or permission boundary between users because there is no shared backend. User-written task text can contain personal information; the app keeps it only in page memory and sends none to another party. No compliance regime was named or configured.</p><p>Render text with Ember escaping. Do not use raw HTML, remote scripts, telemetry or external AI calls for task data. Development package downloads are distinct from runtime task data. The static build can load only its own bundled assets; no service worker is required.</p></section><section id="observability"><h2>Observability and success metrics</h2><p>No production telemetry service or content logging. The delivery evidence is a local verification report: command output, requirement-to-test mapping, manual keyboard/contrast results, viewport screenshots and the NFR-3 performance samples. Targets: zero FR acceptance failures, zero serious/critical axe findings in tested states, one canonical occurrence of every task ID, and zero product data-network requests.</p><p>Record failures without task content. Success is completion of the named human flows and build checks; no adoption percentage is invented for this new prototype.</p></section><section id="rollout"><h2>Rollout and migration</h2><p>Follow the approved one-pager: package compatibility check, shell/store, board moves, editor, search/table, then verification. WI-1 is the compatibility check; WI-2 through WI-6 are the five implementation slices. No feature flag, cohort rollout, data migration or irreversible step exists. Revert the relevant implementation commit to return to the previous slice. Preserve the planning documents.</p></section><section id="work-items"><h2>Work items and build handoff</h2><p>Six ordered cards, estimated at 23 relative points. Estimates are planning assumptions, not elapsed-time promises. Each item is one reviewable implementation slice; no tracker issues are created.</p><figure class="work-graph" id="fig-work-items" data-title="Work item dependencies"></figure><article class="work" id="WI-1" data-depends="" data-reqs="NFR-5" data-estimate="2" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-1</span>Verify the stack and create the application shell</h3><p>Read package exports and peer requirements. Select a compatible Ember, Node and addon set. Create a TypeScript .gts Vite/Embroider app. In a minimal verification fixture, exercise LatticeBoard, LatticeGrid, one Joinery/Formwright form, a Millwork shape and one Switchyard machine. Initialize Jig and harnessed. Record actual versions and commands; commit one lockfile.</p><p><strong>Done when:</strong> A clean install and production build succeed. No required package is silently replaced. If a required package cannot work, report the exact conflict and proposed remedy before dependent slices.</p><p><strong>Rollback:</strong> Revert this implementation commit. Keep the approved planning documents.</p></article><article class="work" id="WI-2" data-depends="WI-1" data-reqs="FR-1 FR-2 FR-3 FR-18 FR-19 NFR-4" data-estimate="3" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-2</span>Shell, enums and canonical memory store</h3><p>Apply colourful Joinery tokens and the project header. Implement TaskStatus/Priority real-enums classes and a TaskStore with atomic create/update/move/remove commands. Define deterministic seed data. Add QueryState with one shared view selection.</p><p><strong>Done when:</strong> Store invariants and rejected-command atomicity pass. The shell shows all five columns and sample data, and reload resets it.</p><p><strong>Rollback:</strong> Revert the shell/store slice.</p></article><article class="work" id="WI-3" data-depends="WI-2" data-reqs="FR-9 FR-10 FR-11 FR-14 NFR-1" data-estimate="5" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-3</span>Accessible Lattice board and moves</h3><p>Render task cards from the store. Connect pointer, keyboard and Move menu actions to the same move command. Define lane insertion and cancellation. Guard filtered reorders from the query state. Add live announcements and stable focus.</p><p><strong>Done when:</strong> Pointer and keyboard moves produce identical IDs/order. Cancel restores state. Done can reopen. Hidden task order survives a filtered cross-column move.</p><p><strong>Rollback:</strong> Revert board interaction changes; retain the shell/store.</p></article><article class="work" id="WI-4" data-depends="WI-3" data-reqs="FR-4 FR-5 FR-6 FR-7 FR-8 FR-17 NFR-6" data-estimate="5" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-4</span>Task forms, drafts and editor machine</h3><p>Implement Formwright fields with Joinery controls and Millwork drafts. Add the strict Switchyard editor states. Include validation, nested checklist changes, Save, Cancel and confirmed Delete. Follow the canonical store contract.</p><p><strong>Done when:</strong> Cancel never leaks nested edits. Invalid values cannot commit. Confirmed deletion removes once. Machine tests cover every transition and rejected event.</p><p><strong>Rollback:</strong> Revert the editor slice; retain the seeded interactive board.</p></article><article class="work" id="WI-5" data-depends="WI-4" data-reqs="FR-12 FR-13 FR-15 FR-16 NFR-2" data-estimate="5" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-5</span>Search, filters and shared Lattice table</h3><p>Connect search and priority/label filters to both views. Add counts, distinct empty states, Clear filters and the table. Add the four deterministic sorts and same-editor links. Table status changes call the store.</p><p><strong>Done when:</strong> View switches preserve filters and edits. Equal sort values are stable, missing dates stay last, and table sorting preserves board order. Layouts work at all three widths.</p><p><strong>Rollback:</strong> Revert query/table changes; retain the board and editor.</p></article><article class="work" id="WI-6" data-depends="WI-5" data-reqs="FR-20 NFR-1 NFR-2 NFR-3 NFR-4 NFR-5 NFR-6 NFR-7" data-estimate="3" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-6</span>Acceptance coverage, Jig stories and final handoff</h3><p>Complete harnessed flows and stories. Run accessibility checks and manual keyboard/contrast tests. Measure NFR-3 on 500 tasks. Verify no persistence or product data requests. Provide installation/run instructions, version evidence, screenshots and a requirement map.</p><p><strong>Done when:</strong> All required scripts pass from a clean install. Every FR/NFR has a named check. Report actual failures; do not claim visual, timing or package tests that were not run.</p><p><strong>Rollback:</strong> Revert tooling changes if needed, then repair before declaring the prototype complete.</p></article><h3 id="agent-handoff">Instructions for the implementation agent</h3><ol><li>Read AGENTS.md, all repo rules, GLOSSARY.md, the approved one-pager, this PRD and its linked ADRs.</li><li>Build the human-only, browser-memory scope. The user approved the one-pager. This PRD details it; do not add an agent interface, persistence, backend or GitHub integration.</li><li>Run WI-1 before feature code. Read each dependency’s current documentation and published agent guide. Candidate versions in the one-pager are evidence, not an install recipe.</li><li>Read code-quality before product code, switchyard before machine code, and the installed package skills where present. Follow repo enum and state-machine rules.</li><li>Implement WI-2 through WI-6 in dependency order. Use separate commits. Existing paths cited by the documents are real; proposed product paths are design intent.</li><li>Keep the interactive mock-ups as review references. They are not reusable application code or proof of a working dependency.</li><li>Keep this PRD and the implementation evidence current. Record each WI start/completion in the changelog with its commit or PR.</li><li>Report a concrete blocker and a proposed remedy if a required dependency cannot run. Do not silently drop the required tool families or expand the product scope.</li><li>Finish with exact run commands, passing checks, viewport screenshots, timing samples, known limitations and the requirement-to-test map.</li></ol><p>Start instruction to paste into a new agent: <strong>Implement docs/prd/2026-12-05-kanban-tracker/index.html, beginning with WI-1. Follow its agent handoff and the linked approved one-pager and ADRs. Build all six work items, verify every acceptance criterion, and keep the first cut human-only and in browser memory.</strong></p></section><section id="future-work"><h2>Future work and research</h2><p>Persistence, agent tools, a backend, GitHub integration, multiple projects, Marquetry and Benchdog are outside this release. They have no work items or committed dates. Compatibility verification is required WI-1 work, not optional research.</p></section><section id="alternatives"><h2>Alternatives considered</h2><article class="decision" id="DEC-1" data-kind="technical" data-reqs="NFR-5"><h3><span class="decision-id">DEC-1</span>Ember Workbench application stack</h3><p>Use Ember with the useful Workbench packages. The approved plan selects eight tool families, and Lattice supplies both required views.</p><div class="table-wrap"><table class="options"><thead><tr><th>Option</th><th>Cost</th><th>Verdict</th></tr></thead><tbody><tr class="chosen"><td>Ember, Vite/Embroider and the approved Workbench packages</td><td>Compatibility work in WI-1</td><td>Matches the approved package goal. <a href="#proposed">Selected design</a></td></tr><tr><td>Ember with custom board/table components</td><td>More application-owned interaction code</td><td>Possible if dependencies fail, but requires an explicit plan change.</td></tr></tbody></table></div><p class="revisit">Revisit only if WI-1 proves a required package cannot run together, with exact version/export evidence.</p>  <p class="adr">Recorded in <a href="../../adr/0001-ember-workbench-stack/index.html">ADR-0001</a>.</p>
+</script><script type="application/json" class="uml-details">{"TaskStore": {"title": "TaskStore", "summary": "The only owner of committed task values and lane positions. It validates every mutation before publication.", "body": "The only owner of committed task values and lane positions. It validates every mutation before publication.", "why": "The only owner of committed task values and lane positions. It validates every mutation before publication."}, "QueryState": {"title": "QueryState", "summary": "The shared query and table presentation state. It owns no task copies.", "body": "The shared query and table presentation state. It owns no task copies.", "why": "The shared query and table presentation state. It owns no task copies."}, "BoardView": {"title": "BoardView", "summary": "A LatticeBoard adapter over filtered TaskStore values, with ordering and move callbacks.", "body": "A LatticeBoard adapter over filtered TaskStore values, with ordering and move callbacks.", "why": "A LatticeBoard adapter over filtered TaskStore values, with ordering and move callbacks."}, "TableView": {"title": "TableView", "summary": "A LatticeGrid adapter over the same IDs, with presentation-only sorting.", "body": "A LatticeGrid adapter over the same IDs, with presentation-only sorting.", "why": "A LatticeGrid adapter over the same IDs, with presentation-only sorting."}, "TaskEditor": {"title": "TaskEditor", "summary": "Joinery and Formwright controls, field errors, focus and human actions.", "body": "Joinery and Formwright controls, field errors, focus and human actions.", "why": "Joinery and Formwright controls, field errors, focus and human actions."}, "EditorMachine": {"title": "EditorMachine", "summary": "A strict Switchyard machine that owns the draft lifecycle and commits through TaskStore.", "body": "A strict Switchyard machine that owns the draft lifecycle and commits through TaskStore.", "why": "A strict Switchyard machine that owns the draft lifecycle and commits through TaskStore."}, "TaskDraft": {"title": "TaskDraft", "summary": "Millwork task and subtask shapes with independent nested values; validation returns field issues.", "body": "Millwork task and subtask shapes with independent nested values; validation returns field issues.", "why": "Millwork task and subtask shapes with independent nested values; validation returns field issues."}, "TaskEnums": {"title": "TaskEnums", "summary": "Real-enums classes centralize status and priority values, display data and ordering.", "body": "Real-enums classes centralize status and priority values, display data and ordering.", "why": "Real-enums classes centralize status and priority values, display data and ordering."}}</script></figure><p>Proposed files: app/services/task-store.ts; app/services/query-state.ts; app/domain/task-status.ts; app/domain/priority.ts; app/domain/task-draft.ts; app/machines/task-editor.ts; app/components/task-board.gts; app/components/task-table.gts; app/components/task-editor.gts; app/styles/app.css. These files do not exist yet. The agent may adjust names to the generated Ember app layout without changing ownership.</p></div></section><section id="security"><h2>Security and permissions</h2><p>Every person with access to the running page can read and change the in-memory project. There is no authentication or permission boundary between users because there is no shared backend. User-written task text can contain personal information; the app keeps it only in page memory and sends none to another party. No compliance regime was named or configured.</p><p>Render text with Ember escaping. Do not use raw HTML, remote scripts, telemetry or external AI calls for task data. Development package downloads are distinct from runtime task data. The static build can load only its own bundled assets; no service worker is required.</p></section><section id="observability"><h2>Observability and success metrics</h2><p>No production telemetry service or content logging. The delivery evidence is a local verification report: command output, requirement-to-test mapping, manual keyboard/contrast results, viewport screenshots and the NFR-3 performance samples. Targets: zero FR acceptance failures, zero serious/critical axe findings in tested states, one canonical occurrence of every task ID, and zero product data-network requests.</p><p>Record failures without task content. Success is completion of the named human flows and build checks; no adoption percentage is invented for this new prototype.</p></section><section id="rollout"><h2>Rollout and migration</h2><p>Follow the approved one-pager: package compatibility check, shell/store, board moves, editor, search/table, then verification. WI-1 is the compatibility check; WI-2 through WI-6 are the five implementation slices. No feature flag, cohort rollout, data migration or irreversible step exists. Revert the relevant implementation commit to return to the previous slice. Preserve the planning documents.</p></section><section id="work-items"><h2>Work items and build handoff</h2><p>Six ordered cards, estimated at 23 relative points. Estimates are relative planning assumptions. Each item is one reviewable implementation slice; no tracker issues are created.</p><figure class="work-graph" id="fig-work-items" data-title="Work item dependencies"></figure><article class="work" id="WI-1" data-depends="" data-reqs="NFR-5" data-estimate="2" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-1</span>Verify the stack and create the application shell</h3><p>Read package exports and peer requirements. Select a compatible Ember, Node and addon set. Create a TypeScript .gts Vite/Embroider app. In a minimal verification fixture, exercise LatticeBoard, LatticeGrid, one Joinery/Formwright form, a Millwork shape and one Switchyard machine. Initialize Jig and harnessed. Record actual versions and commands; commit one lockfile.</p><p><strong>Done when:</strong> A clean install and production build succeed. No required package is silently replaced. If a required package cannot work, report the exact conflict and proposed remedy before dependent slices.</p><p><strong>Rollback:</strong> Revert this implementation commit. Keep the approved planning documents.</p></article><article class="work" id="WI-2" data-depends="WI-1" data-reqs="FR-1 FR-2 FR-3 FR-18 FR-19 NFR-4" data-estimate="3" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-2</span>Shell, enums and canonical memory store</h3><p>Apply colourful Joinery tokens and the project header. Implement TaskStatus/Priority real-enums classes and a TaskStore with atomic create/update/move/remove commands. Define deterministic seed data. Add QueryState with one shared view selection.</p><p><strong>Done when:</strong> Store invariants and rejected-command atomicity pass. The shell shows all five columns and sample data, and reload resets it.</p><p><strong>Rollback:</strong> Revert the shell/store slice.</p></article><article class="work" id="WI-3" data-depends="WI-2" data-reqs="FR-9 FR-10 FR-11 FR-14 NFR-1" data-estimate="5" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-3</span>Accessible Lattice board and moves</h3><p>Render task cards from the store. Connect pointer, keyboard and Move menu actions to the same move command. Define lane insertion and cancellation. Guard filtered reorders from the query state. Add live announcements and stable focus.</p><p><strong>Done when:</strong> Pointer and keyboard moves produce identical IDs/order. Cancel restores state. Done can reopen. Hidden task order survives a filtered cross-column move.</p><p><strong>Rollback:</strong> Revert board interaction changes; retain the shell/store.</p></article><article class="work" id="WI-4" data-depends="WI-3" data-reqs="FR-4 FR-5 FR-6 FR-7 FR-8 FR-17 NFR-6" data-estimate="5" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-4</span>Task forms, drafts and editor machine</h3><p>Implement Formwright fields with Joinery controls and Millwork drafts. Add the strict Switchyard editor states. Include validation, nested checklist changes, Save, Cancel and confirmed Delete. Follow the canonical store contract.</p><p><strong>Done when:</strong> Cancel never leaks nested edits. Invalid values cannot commit. Confirmed deletion removes once. Machine tests cover every transition and rejected event.</p><p><strong>Rollback:</strong> Revert the editor slice; retain the seeded interactive board.</p></article><article class="work" id="WI-5" data-depends="WI-4" data-reqs="FR-12 FR-13 FR-15 FR-16 NFR-2" data-estimate="5" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-5</span>Search, filters and shared Lattice table</h3><p>Connect search and priority/label filters to both views. Add counts, distinct empty states, Clear filters and the table. Add the four deterministic sorts and same-editor links. Table status changes call the store.</p><p><strong>Done when:</strong> View switches preserve filters and edits. Equal sort values are stable, missing dates stay last, and table sorting preserves board order. Layouts work at all three widths.</p><p><strong>Rollback:</strong> Revert query/table changes; retain the board and editor.</p></article><article class="work" id="WI-6" data-depends="WI-5" data-reqs="FR-20 NFR-1 NFR-2 NFR-3 NFR-4 NFR-5 NFR-6 NFR-7" data-estimate="3" data-team="Implementation" data-issue=""><h3><span class="work-id">WI-6</span>Acceptance coverage, Jig stories and final handoff</h3><p>Complete harnessed flows and stories. Run accessibility checks and manual keyboard/contrast tests. Measure NFR-3 on 500 tasks. Verify no persistence or product data requests. Provide installation/run instructions, version evidence, screenshots and a requirement map.</p><p><strong>Done when:</strong> All required scripts pass from a clean install. Every FR/NFR has a named check. Report actual failures; do not claim visual, timing or package tests that were not run.</p><p><strong>Rollback:</strong> Revert tooling changes if needed, then repair before declaring the prototype complete.</p></article><h3 id="agent-handoff">Instructions for the implementation agent</h3><ol><li>Read AGENTS.md, all repo rules, GLOSSARY.md, the approved one-pager, this PRD and its linked ADRs.</li><li>Build the human-only, browser-memory scope. The user approved the one-pager. This PRD details it; do not add an agent interface, persistence, backend or GitHub integration.</li><li>Run WI-1 before feature code. Read each dependency’s current documentation and published agent guide. Candidate versions in the one-pager require compatibility checks before installation.</li><li>Read code-quality before product code, switchyard before machine code, and the installed package skills where present. Follow repo enum and state-machine rules.</li><li>Implement WI-2 through WI-6 in dependency order. Use separate commits. Existing paths cited by the documents are real; proposed product paths are design intent.</li><li>Keep the interactive mock-ups as review references. They are not reusable application code or proof of a working dependency.</li><li>Keep this PRD and the implementation evidence current. Record each WI start/completion in the changelog with its commit or PR.</li><li>Report a concrete blocker and a proposed remedy if a required dependency cannot run. Do not silently drop the required tool families or expand the product scope.</li><li>Finish with exact run commands, passing checks, viewport screenshots, timing samples, known limitations and the requirement-to-test map.</li></ol><p>Start instruction to paste into a new agent: <strong>Implement docs/prd/2026-12-05-kanban-tracker/index.html, beginning with WI-1. Follow its agent handoff and the linked approved one-pager and ADRs. Build all six work items, verify every acceptance criterion, and keep the first cut human-only and in browser memory.</strong></p></section><section id="future-work"><h2>Future work and research</h2><p>Persistence, agent tools, a backend, GitHub integration, multiple projects, Marquetry and Benchdog are outside this release. They have no work items or committed dates. Compatibility verification is required WI-1 work.</p></section><section id="alternatives"><h2>Alternatives considered</h2><article class="decision" id="DEC-1" data-kind="technical" data-reqs="NFR-5"><h3><span class="decision-id">DEC-1</span>Ember Workbench application stack</h3><p>Use Ember with the useful Workbench packages. The approved plan selects eight tool families, and Lattice supplies both required views.</p><div class="table-wrap"><table class="options"><thead><tr><th>Option</th><th>Cost</th><th>Verdict</th></tr></thead><tbody><tr class="chosen"><td>Ember, Vite/Embroider and the approved Workbench packages</td><td>Compatibility work in WI-1</td><td>Matches the approved package goal. <a href="#proposed">Selected design</a></td></tr><tr><td>Ember with custom board/table components</td><td>More application-owned interaction code</td><td>Possible if dependencies fail, but requires an explicit plan change.</td></tr></tbody></table></div><p class="revisit">Revisit only if WI-1 proves a required package cannot run together, with exact version/export evidence.</p>  <p class="adr">Recorded in <a href="../../adr/0001-ember-workbench-stack/index.html">ADR-0001</a>.</p>
   </article><article class="decision" id="DEC-2" data-kind="technical" data-reqs="FR-2 FR-6 FR-18 NFR-4"><h3><span class="decision-id">DEC-2</span>One canonical page-memory store and private drafts</h3><p>Keep committed task state in one browser service. The board and table are projections; a task editor has a separate private draft.</p><div class="table-wrap"><table class="options"><thead><tr><th>Option</th><th>Cost</th><th>Verdict</th></tr></thead><tbody><tr class="chosen"><td>One TaskStore plus isolated editor draft</td><td>Explicit commit and draft boundaries</td><td>Keeps both views consistent and fits session-only scope. <a href="#data-api">Selected design</a></td></tr><tr><td>Separate board and table collections</td><td>Synchronization and duplicate ownership</td><td>Easy at first, but a view can show stale values.</td></tr></tbody></table></div><p class="revisit">Revisit when persistence, multi-user collaboration or runtime agent access enters scope.</p>  <p class="adr">Recorded in <a href="../../adr/0002-canonical-memory-store/index.html">ADR-0002</a>.</p>
-  </article></section><section id="risks"><h2>Risks</h2><div class="table-wrap"><table><thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead><tbody><tr><td>Stale docs or incompatible peers</td><td>Medium</td><td>High</td><td>WI-1 verifies exports and a combined build before feature work.</td></tr><tr><td>Nested draft leaks into tasks</td><td>Medium</td><td>High</td><td>Deeply independent draft values; cancel and atomic commit tests.</td></tr><tr><td>Filtered moves reorder hidden tasks</td><td>Medium</td><td>Medium</td><td>Append filtered cross-status moves; disable filtered within-lane reorder.</td></tr><tr><td>Colour-only or lost-focus controls</td><td>Medium</td><td>High</td><td>Named statuses/icons, measured contrast, keyboard and axe checks.</td></tr><tr><td>Unexpected reset on reload</td><td>High by design</td><td>Medium</td><td>Permanent clear header message and a deterministic reload test.</td></tr><tr><td>Claimed package or performance verification without evidence</td><td>Medium</td><td>High</td><td>NFR-7 evidence map; no mock-up-as-product claims.</td></tr></tbody></table></div></section><section id="open-questions"><h2>Open questions</h2><p>No unresolved product-scope question blocks the first cut. WI-1 must determine exact package versions, supported Ember/Node versions and verified exports. WI-6 must record the reference machine and performance results. The PRD does not claim these implementation checks already passed.</p></section><section id="interview"><h2>Interview record</h2><div class="table-wrap"><table class="interview"><thead><tr><th>Question</th><th>Answer</th><th>Source</th></tr></thead><tbody><tr><td>Which source defines the scope?</td><td>The one-pager, approved by the user in chat on 2026-12-05.</td><td>User; approved one-pager</td></tr><tr><td>Who uses the product and where does it run?</td><td>Humans only, one project, browser memory, no backend or GitHub.</td><td>One-pager</td></tr><tr><td>What remains for the build agent?</td><td>WI-1 compatibility work and all application implementation/testing.</td><td>User; one-pager</td></tr><tr><td>Which UI and field choices apply?</td><td>Colourful five-column board, table, search, filters and detailed tasks.</td><td>One-pager</td></tr><tr><td>Do users need accounts or shared permissions?</td><td>No; each page session owns its own project instance.</td><td>One-pager</td></tr><tr><td>What metrics exist today?</td><td>No product usage metrics. Acceptance targets replace invented usage numbers.</td><td>Code: no application exists</td></tr><tr><td>What input limits apply?</td><td>Title/subtask 160, description 10000, label 32; 10 labels and 100 subtasks per task.</td><td>Assumption: bounded prototype inputs</td></tr><tr><td>What is the timing target?</td><td>At most 200 ms p95 for 30 measured search/filter/move operations per category on 500 tasks after warm-up.</td><td>Assumption: refines the one-pager target; not measured</td></tr><tr><td>Which reviewers and estimates apply?</td><td>kb owns scope. One implementation agent/team. Relative points total 23, not a time promise.</td><td>Assumption</td></tr><tr><td>Which compliance regime applies?</td><td>None was supplied or configured. Task text may contain personal data and must stay in page memory.</td><td>User scope; .skillsaw/config.json</td></tr><tr><td>Is an additional design vote required?</td><td>No team vote requested. The user approved the one-pager and its selected direction.</td><td>User</td></tr><tr><td>Which architecture decisions were selected?</td><td>Workbench stack and one canonical page-memory store with private drafts.</td><td>Approved one-pager</td></tr><tr><td>Has browser visual verification completed?</td><td>The PRD opened in Chrome and its diagrams and embedded mock-up content rendered. Full product checks remain for the build agent.</td><td>Planning session browser observation</td></tr><tr><td>Does the PRD change scope?</td><td>No; detailed limits, sorting ties, focus fallbacks and verification budgets are explicit implementation assumptions.</td><td>Assumption; approved one-pager constraints</td></tr></tbody></table></div></section><section id="changelog"><h2>Changelog</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Author</th><th>Change</th></tr></thead><tbody><tr><td>2026-12-05</td><td>kb (agent)</td><td>Added both linked accepted ADRs. Checked PRD diagram rendering and embedded mock-up content in Chrome. Full product checks remain in WI-6.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>Detailed the approved plan as 27 requirements, six ordered work items, frontend contracts, diagrams and two technical decisions. New detailed specification is In review; the one-pager approval is retained.</td></tr></tbody></table></div></section><p class="foot">Source of truth for the first product build. The one-pager is approved; the detailed PRD is In review. All diagrams describe proposed application code.</p></main></div><!-- skillsaw:script --><!-- mermaid 11.17.2: its licence is in ../_assets/mermaid.LICENSE.txt -->
+  </article></section><section id="risks"><h2>Risks</h2><div class="table-wrap"><table><thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead><tbody><tr><td>Stale docs or incompatible peers</td><td>Medium</td><td>High</td><td>WI-1 verifies exports and a combined build before feature work.</td></tr><tr><td>Nested draft leaks into tasks</td><td>Medium</td><td>High</td><td>Deeply independent draft values; cancel and atomic commit tests.</td></tr><tr><td>Filtered moves reorder hidden tasks</td><td>Medium</td><td>Medium</td><td>Append filtered cross-status moves; disable filtered within-lane reorder.</td></tr><tr><td>Colour-only or lost-focus controls</td><td>Medium</td><td>High</td><td>Named statuses/icons, measured contrast, keyboard and axe checks.</td></tr><tr><td>Unexpected reset on reload</td><td>High by design</td><td>Medium</td><td>Permanent clear header message and a deterministic reload test.</td></tr><tr><td>Claimed package or performance verification without evidence</td><td>Medium</td><td>High</td><td>NFR-7 evidence map; no mock-up-as-product claims.</td></tr></tbody></table></div></section><section id="open-questions"><h2>Open questions</h2><p>No unresolved product-scope question blocks the first cut. WI-1 must determine exact package versions, supported Ember/Node versions and verified exports. WI-6 must record the reference machine and performance results. The PRD does not claim these implementation checks already passed.</p></section><section id="interview"><h2>Interview record</h2><div class="table-wrap"><table class="interview"><thead><tr><th>Question</th><th>Answer</th><th>Source</th></tr></thead><tbody><tr><td>Which source defines the scope?</td><td>The one-pager, approved by the user in chat on 2026-12-05.</td><td>User; approved one-pager</td></tr><tr><td>Who uses the product and where does it run?</td><td>Humans only, one project, browser memory, no backend or GitHub.</td><td>One-pager</td></tr><tr><td>What remains for the build agent?</td><td>WI-1 compatibility work and all application implementation/testing.</td><td>User; one-pager</td></tr><tr><td>Which UI and field choices apply?</td><td>Colourful five-column board, table, search, filters and detailed tasks.</td><td>One-pager</td></tr><tr><td>Do users need accounts or shared permissions?</td><td>No; each page session owns its own project instance.</td><td>One-pager</td></tr><tr><td>What metrics exist today?</td><td>No product usage metrics. Acceptance targets replace invented usage numbers.</td><td>Code: no application exists</td></tr><tr><td>What input limits apply?</td><td>Title/subtask 160, description 10000, label 32; 10 labels and 100 subtasks per task.</td><td>Assumption: bounded prototype inputs</td></tr><tr><td>What is the timing target?</td><td>At most 200 ms p95 for 30 measured search/filter/move operations per category on 500 tasks after warm-up.</td><td>Assumption: refines the one-pager target; not measured</td></tr><tr><td>Which reviewers and estimates apply?</td><td>kb owns scope. One implementation agent/team. Relative points total 23, not a time promise.</td><td>Assumption</td></tr><tr><td>Which compliance regime applies?</td><td>None was supplied or configured. Task text may contain personal data and must stay in page memory.</td><td>User scope; .skillsaw/config.json</td></tr><tr><td>Is an additional design vote required?</td><td>No team vote requested. The user approved the one-pager and its selected direction.</td><td>User</td></tr><tr><td>Which architecture decisions were selected?</td><td>Workbench stack and one canonical page-memory store with private drafts.</td><td>Approved one-pager</td></tr><tr><td>Has browser visual verification completed?</td><td>The PRD opened in Chrome and its diagrams and embedded mock-up content rendered. Full product checks remain for the build agent.</td><td>Planning session browser observation</td></tr><tr><td>Does the PRD change scope?</td><td>No; detailed limits, sorting ties, focus fallbacks and verification budgets are explicit implementation assumptions.</td><td>Assumption; approved one-pager constraints</td></tr></tbody></table></div></section><section id="changelog"><h2>Changelog</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Author</th><th>Change</th></tr></thead><tbody>
+<tr><td>2026-12-06</td><td>kb (agent)</td><td>The foreman accepted R1–R5 at published head 74fa1d4559797e7b08521026a41ecf26b9ace562. Acceptance checks are complete. This decision uses independent review 87453075-003b-4adc-9766-be1e439fb969, correction verification and STABLE polish round 3 of 5. <a href="../../evidence/review-corrections.md">Accepted correction dispositions</a>. The foreman owns the draft-to-ready transition for PR #1. The PRD stays Building until merge. The work is unmerged and unshipped. This metadata change retains test provenance and known limits.</td></tr>
+<tr><td>2026-12-06</td><td>kb (agent)</td><td>Independent review request 87453075-003b-4adc-9766-be1e439fb969 checked c54440f and returned five Important corrections. Nested errors and created-task focus now pass browser regressions. Controls use shared limits. Skillsaw CLI 0.5.0 reproduced 14 PRD check problems; runtime and text corrections now pass. <a href="../../evidence/review-corrections.md">Correction dispositions and polish evidence</a>. The foreman owns readiness; PR #1 stays draft.</td></tr>
+<tr><td>2026-12-05</td><td>kb (agent)</td><td>The user authorized compatibility trials and requested review after verification. WI-1 correction 56c2b4c aligns Switchyard 0.5.0 with Jig 0.2.0; built workshop pointer use passes. WI-6 implementation checks pass: 18 unit/harnessed tests, 13 browser checks, production privacy/performance, refreshed screenshots and a real walkthrough. <a href="../../implementation/wi-6.md">Final evidence and limits</a>; <a href="../../evidence/requirements.md">all 27 requirement results</a>. <a href="https://github.com/kennethdavidbuck/skilsi/pull/1">Draft PR #1</a> contains the original six commits and correction. The prior 403 failure is historical; normal publication now succeeds. Independent review later returned five Important corrections; see the newer correction entry. The PRD stays Building under explicit user authorization of its existing scope; no expert approval or shipped status is claimed. Documents remain unpublished.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>Historical checkpoint b655210: WI-6 started after WI-5 commit b001b61 and was blocked. Completion remained pending. The current user instruction authorizes the existing scope; no expert approval is claimed. Unit/harnessed, axe, production timing and memory/network evidence are retained. Built Jig fails browser use: its required Switchyard 0.5.x runtime differs from the app 0.8.0 set, and its stale welcome overlay blocks the canvas. The package compatibility gate is reopened. Per the user's explicit conflict-stop instruction, dependent work stops pending a version-alignment decision. <a href="../../implementation/wi-6.md">Reproduction, remedy proposal and remaining gates</a>; <a href="../../evidence/requirements.md">all 27 requirement statuses</a>. No independent review or draft PR exists; documents remain unpublished. Publishing feat/skilsi-tracker also failed: GitHub returned HTTP 403, denying write access to openclaw72. Six local commits are preserved; repository write credentials are required.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>WI-5 started after WI-4 commit 4d51e47 and is complete: shared search/filters, counts, empty states, Lattice table and deterministic sorts. Cross-view flow and 360/768/1440 layout checks pass. <a href="../../implementation/wi-5.md">WI-5 evidence</a>. Exact commit follows in WI-6.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>WI-4 started after WI-3 commit 34e9dd5. The interactive machine design preceded editor code. Private drafts, strict transitions, forms and confirmed deletion pass unit and browser checks. <a href="../../implementation/wi-4.md">WI-4 evidence</a>. Exact implementation commit follows in WI-5. No expert approval is claimed.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>WI-3 complete: pointer/keyboard/menu moves, cancel, reopen, reorder, focus, announcements and hidden-order tests pass. <a href="../../implementation/wi-3.md">WI-3 evidence</a>. Commit reference follows in WI-4.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>WI-3 started on feat/skilsi-tracker. WI-2 commit: 4863132. Lattice owns gesture previews and cancellation; TaskMoves applies one store command and the shared filtered-order policy.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>WI-2 complete on feat/skilsi-tracker: canonical frozen store, private drafts, real-enums, seed and shared query state. Three store tests and the browser seed/reload test pass. <a href="../../implementation/wi-2.md">WI-2 evidence</a>. The next slice records this implementation commit.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>WI-2 started on feat/skilsi-tracker. WI-1 commit: 367c34979ff2d401072505047e741210ee8836e3. Store contract tests: three pass plus the Ember error-validation check. Unknown IDs, bad enum values and bad anchors preserve the complete collection.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>WI-1 complete: compatible package fixture, unchanged clean-install lockfile, production build, typecheck, lint, browser smoke test and Jig build pass. Evidence: <a href="../../implementation/wi-1.md">WI-1 report</a>. Implementation commit is the WI-1 commit on feat/skilsi-tracker; its exact reference follows in WI-2.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>WI-1 started on feat/skilsi-tracker for work item 4de3d8fe-10bc-55fc-a6bd-37cbf6e51a15. The current user instruction explicitly authorizes implementation of this existing PRD scope. This records user authorization. Expert approval remains separate. Combined fixture passes production build, typecheck and Chromium interactions. Clean-install verification remains in work.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>Added both linked accepted ADRs. Checked PRD diagram rendering and embedded mock-up content in Chrome. Full product checks remain in WI-6.</td></tr><tr><td>2026-12-05</td><td>kb (agent)</td><td>Detailed the approved plan as 27 requirements, six ordered work items, frontend contracts, diagrams and two technical decisions. New detailed specification is In review; the one-pager approval is retained.</td></tr></tbody></table></div></section><p class="foot">Source of truth for the first product build. The one-pager is approved. The PRD is Building under explicit user authorization of its existing scope. Acceptance checks are complete; the foreman accepted R1–R5. The work is unmerged and unshipped.</p></main></div><!-- skillsaw:script --><!-- mermaid 11.17.2: its licence is in ../_assets/mermaid.LICENSE.txt -->
 <script src="../_assets/mermaid.min.js"></script><script>
 window.SKILLSAW={"brand":"\u003cspan class=\"brand-name\">skilsi\u003c/span>","name":"skilsi"}</script>
 <script>
 // skillsaw base runtime. `skillsaw <kind> build` inlines this file into each artifact.
-// It adds the brand bar, the light / dark toggle, the contents rail and the tabs.
+// It adds the top bar (logo, crumbs, search, the Markdown button, light / dark toggle), the
+// Markdown of the page, the tree or contents rail and the tabs. In a frame of the knowledge base
+// viewer (?kb=1), embed mode hides the top bar and the contents, and talks to the viewer.
 // Data comes from window.SKILLSAW = { brand: "<html of the logo>", name: "<project name>" }.
 (() => {
   const root = document.documentElement;
@@ -459,7 +538,23 @@ window.SKILLSAW={"brand":"\u003cspan class=\"brand-name\">skilsi\u003c/span>","n
   // ---------- theme ----------
   const KEY = 'skillsaw-theme';
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  try { const t = localStorage.getItem(KEY); if (t === 'light' || t === 'dark') root.dataset.theme = t; } catch (e) {}
+  const setTheme = (t) => {
+    if (t === 'dark' || t === 'light') root.dataset.theme = t;
+    else delete root.dataset.theme;
+  };
+  // Embed mode: the page is in a frame of the knowledge base viewer. embed-head.js marks it in the
+  // head. The viewer owns the theme, so a stored theme does not apply.
+  const query = new URLSearchParams(location.search);
+  const embed = query.get('kb') === '1' && window.parent !== window;
+  if (embed) {
+    root.setAttribute('data-sk-embed', '');
+    setTheme(query.get('theme'));
+  } else {
+    try { const t = localStorage.getItem(KEY); if (t === 'light' || t === 'dark') root.dataset.theme = t; } catch (e) {}
+  }
+  // A message to the viewer. An opaque origin (a sandbox, a file) cannot name itself as the target.
+  const opaque = location.origin === 'null' || location.protocol === 'file:';
+  const tell = (msg) => parent.postMessage(Object.assign({ skillsawKb: 1 }, msg), opaque ? '*' : location.origin);
 
   function themeButton() {
     const btn = document.createElement('button');
@@ -481,44 +576,316 @@ window.SKILLSAW={"brand":"\u003cspan class=\"brand-name\">skilsi\u003c/span>","n
     return btn;
   }
 
-  // ---------- brand bar ----------
-  function brandBar() {
-    const sheet = document.querySelector('main.sheet');
-    if (!sheet || sheet.querySelector(':scope > .brand')) return;
-    const bar = document.createElement('div');
-    bar.className = 'brand';
-    const logo = document.createElement('span');
-    logo.className = 'brand-logo';
-    logo.innerHTML = data.brand || ''; // built by the CLI from the livery; the logo SVG is sanitised there
-    bar.append(logo, themeButton());
-    sheet.prepend(bar);
+  // ---------- Markdown ----------
+  // The page as Markdown, for an LLM. markdown.js (window.SkillsawMarkdown) turns a plain tree into
+  // the text; this part makes the tree from the live page, so the text has what a script drew.
+  // A kind script gives its own Markdown for an element, for example a view that shows one step:
+  //   SKILLSAW.markdownFor('#app', (el) => '## Steps\n\n…')
+  const own = [];
+  data.markdownFor = (selector, fn) => own.push({ selector, fn });
+
+  // The text of a ::before or ::after: only quoted strings, not counter() or attr().
+  function pseudoText(el, which) {
+    const v = getComputedStyle(el, which).content;
+    if (!v || v === 'none' || v === 'normal') return '';
+    return [...v.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1].replace(/\\(.)/g, '$1')).join('');
   }
 
-  // ---------- contents rail ----------
-  function contents() {
-    const nav = document.querySelector('nav.toc');
-    if (!nav || nav.children.length) return;
-    const heads = [...document.querySelectorAll('main.sheet section[id] > h2')];
-    if (!heads.length) return;
-    const over = document.createElement('div');
-    over.className = 'overline';
-    over.textContent = 'Contents';
-    nav.append(over);
-    const links = heads.map((h) => {
-      const a = document.createElement('a');
-      a.href = '#' + h.parentElement.id;
-      a.textContent = h.textContent;
-      nav.append(a);
-      return a;
+  function mdTree(el, inPre) {
+    const node = { tag: el.localName, attrs: {}, children: [] };
+    for (const a of el.attributes) node.attrs[a.name] = a.value;
+    if (node.attrs['data-md'] === 'skip') return node;
+    for (const o of own) {
+      if (!el.matches(o.selector)) continue;
+      try {
+        return { tag: '#md', attrs: {}, children: [String(o.fn(el) || '')] };
+      } catch (e) {
+        console.error('skillsaw: the Markdown of ' + o.selector + ' failed', e);
+      }
+    }
+    // A chart or a rendered diagram: only its label. A diagram keeps its Mermaid source elsewhere.
+    if (el.namespaceURI !== 'http://www.w3.org/1999/xhtml') {
+      const title = el.querySelector(':scope > title');
+      if (!node.attrs['aria-label'] && title) node.attrs['aria-label'] = title.textContent;
+      return node;
+    }
+    const style = getComputedStyle(el);
+    if (style.display !== 'none') node.attrs['#display'] = style.display;
+    // An inline badge with a side margin, such as the id of a requirement, has no space in the HTML.
+    if (/^inline/.test(style.display)) {
+      const left = parseFloat(style.marginLeft) > 0;
+      const right = parseFloat(style.marginRight) > 0;
+      if (left || right) node.attrs['#space'] = left && right ? 'both' : left ? 'before' : 'after';
+    }
+    const pre = inPre || node.tag === 'pre';
+    const before = pre ? '' : pseudoText(el, '::before');
+    const after = pre ? '' : pseudoText(el, '::after');
+    if (before) node.children.push({ tag: '#before', attrs: {}, children: [before] });
+    for (const c of el.childNodes) {
+      if (c.nodeType === 3) node.children.push(c.data);
+      else if (c.nodeType === 1) node.children.push(mdTree(c, pre));
+    }
+    if (after) node.children.push({ tag: '#after', attrs: {}, children: [after] });
+    return node;
+  }
+
+  function pageMarkdown(sheet) {
+    return window.SkillsawMarkdown ? window.SkillsawMarkdown.toMarkdown(mdTree(sheet, false)) : '';
+  }
+
+  // The file name: the folder of an index.html, else the name of the file, else the title.
+  function mdName() {
+    const clean = (text) => text.replace(/\.html?$/i, '').replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '');
+    let parts = [];
+    try { parts = decodeURIComponent(location.pathname).split('/').filter(Boolean); } catch (e) {}
+    let name = parts.pop() || '';
+    // A path with no HTML file, such as a published page, has no useful name: the title is used.
+    if (/^index(\.inline)?\.html?$/i.test(name)) name = parts.pop() || '';
+    else if (!/\.html?$/i.test(name)) name = '';
+    return (clean(name) || clean(document.title).toLowerCase() || 'page') + '.md';
+  }
+
+  function markdownView(sheet) {
+    if (!window.SkillsawMarkdown) return null;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'md-toggle';
+    btn.textContent = 'Markdown';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'skillsaw-markdown');
+    const panel = document.createElement('div');
+    panel.className = 'md-panel';
+    panel.id = 'skillsaw-markdown';
+    panel.dataset.md = 'skip';
+    panel.hidden = true;
+    panel.innerHTML =
+      '<div class="md-bar"><p>The text of this page as Markdown, for an LLM. Each diagram is its Mermaid source.</p>' +
+      '<span class="md-actions"><button type="button" data-act="copy">Copy</button>' +
+      '<button type="button" data-act="save">Download .md</button>' +
+      '<span class="md-said" role="status"></span></span></div>' +
+      '<pre class="md-text" tabindex="0" aria-label="Markdown of this page"><code></code></pre>';
+    const code = panel.querySelector('code');
+    const said = panel.querySelector('.md-said');
+    // The page can change after it loads (a diagram state, a filter), so each use makes the text again.
+    const fresh = () => (code.textContent = pageMarkdown(sheet));
+    let quiet = 0;
+    const say = (text) => {
+      said.textContent = text;
+      clearTimeout(quiet);
+      quiet = setTimeout(() => (said.textContent = ''), 4000);
+    };
+    btn.addEventListener('click', () => {
+      const open = panel.hidden;
+      if (open) fresh();
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
     });
-    if (!('IntersectionObserver' in window)) return;
+    panel.querySelector('[data-act="copy"]').addEventListener('click', async () => {
+      const text = fresh();
+      try {
+        await navigator.clipboard.writeText(text);
+        say('Copied.');
+      } catch (e) {
+        // No clipboard access (an old browser, or a frame with no permission): select the text.
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        say('Press Ctrl+C or ⌘C to copy the selected text.');
+      }
+    });
+    // On claude.ai a page cannot start a download: the viewer saves the file for the page with the
+    // `downloads` capability, which the page has when it is published with it. In a viewer with no
+    // capability, the button is hidden: Copy still works.
+    const save = panel.querySelector('[data-act="save"]');
+    const viewer = () => !!(window.claude && typeof window.claude.use === 'function');
+    let downloads; // undefined: not asked; null: the viewer cannot save; else the capability
+    const ask = () => {
+      if (!viewer() || downloads !== undefined) return;
+      downloads = null;
+      save.hidden = true;
+      Promise.resolve(window.claude.use('downloads')).then((d) => {
+        downloads = d || null;
+        save.hidden = !downloads;
+      }, () => {});
+    };
+    // In the viewer, the viewer saves the file and says the result: the page asks for nothing.
+    if (!embed) {
+      ask();
+      btn.addEventListener('click', ask);
+    }
+    save.addEventListener('click', () => {
+      if (embed) return tell({ type: 'save', filename: mdName(), data: fresh() });
+      if (downloads) {
+        downloads.save({ filename: mdName(), data: fresh() }).then(
+          () => say('Saved.'),
+          (e) => say(e && e.code === 'declined' ? 'Not saved.' : 'This view cannot save the file. Use Copy.'),
+        );
+        return;
+      }
+      if (viewer()) return say('This view cannot save the file. Use Copy.');
+      const url = URL.createObjectURL(new Blob([fresh()], { type: 'text/markdown' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = mdName();
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    return { btn, panel, say };
+  }
+
+  let mdView = null; // { btn, panel, say } of the Markdown view, for embed mode
+
+  // ---------- the frame: one top bar and the tree of pages ----------
+  // `tree build` writes the crumbs and the tree (script.sk-nav) into each page. With them, the
+  // top bar has the logo, the crumbs, a search of the tree and the theme button, and nav.toc has
+  // the tree with the sections of this page under it. With no tree, nav.toc lists the sections.
+  const navData = (() => {
+    const el = document.querySelector('script.sk-nav');
+    try { return el ? JSON.parse(el.textContent) : null; } catch (e) { return null; }
+  })();
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+
+  function topBar() {
+    if (document.querySelector('.sk-top')) return null;
+    const bar = make('header', 'sk-top');
+    // data.brand is built by the CLI from the livery; the logo SVG is sanitised there.
+    const brand = document.createElement('template');
+    brand.innerHTML = data.brand || '';
+    const mark = brand.content.querySelector('.brand-mark');
+    const home = (cls) => {
+      const el = make(navData ? 'a' : 'span', cls);
+      if (navData) el.href = navData.kb;
+      return el;
+    };
+    if (mark) {
+      const logo = home('brand-logo');
+      logo.append(mark);
+      if (navData) logo.setAttribute('aria-label', (data.name || 'Knowledge base') + ': knowledge base');
+      bar.append(logo);
+    }
+    // The wordmark, with the crumbs on a line under it. With no crumbs, it is centred on the mark.
+    const id = make('div', 'sk-id');
+    if (data.name) id.append(Object.assign(home('sk-wordmark'), { textContent: data.name }));
+    const crumbs = document.querySelector('nav.sk-crumbs');
+    if (crumbs && crumbs.querySelector('li')) id.append(crumbs);
+    else if (crumbs) crumbs.remove();
+    if (id.children.length) bar.append(id);
+    const tools = make('div', 'sk-tools');
+    let search = null;
+    if (navData) {
+      search = make('input');
+      search.type = 'search';
+      search.placeholder = 'Search pages';
+      search.setAttribute('aria-label', 'Search pages');
+      tools.append(search);
+    }
+    // The Markdown view of main.sheet: its button is in the top bar, its panel at the top of the sheet.
+    const sheet = document.querySelector('main.sheet');
+    const md = sheet ? markdownView(sheet) : null;
+    mdView = md;
+    if (md) tools.append(md.btn);
+    tools.append(themeButton());
+    bar.append(tools);
+    document.body.prepend(bar);
+    if (md) sheet.prepend(md.panel);
+    return search;
+  }
+
+  function sectionLinks() {
+    const heads = [...document.querySelectorAll('main.sheet section[id] > h2')];
+    return heads.map((h) => { const a = make('a', '', h.textContent); a.href = '#' + h.parentElement.id; return { a, h }; });
+  }
+
+  function railSpy(pairs) {
+    if (!pairs.length || !('IntersectionObserver' in window)) return;
     const seen = new Set();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
-      const first = heads.findIndex((h) => seen.has(h.parentElement));
-      links.forEach((a, i) => a.classList.toggle('on', i === first));
+      const first = pairs.findIndex((p) => seen.has(p.h.parentElement));
+      pairs.forEach((p, i) => p.a.classList.toggle('on', i === first));
     }, { rootMargin: '-10% 0px -60% 0px' });
-    heads.forEach((h) => io.observe(h.parentElement));
+    pairs.forEach((p) => io.observe(p.h.parentElement));
+  }
+
+  function tree(nav, search) {
+    const onKb = navData.here === 'tree';
+    const pairs = onKb ? [] : sectionLinks();
+    const list = make('ul', 'sk-tree');
+    for (const g of navData.groups) {
+      const gi = make('li', 'sk-group');
+      const head = make('div', 'sk-group-title', g.title);
+      const projects = make('ul');
+      for (const p of g.projects) {
+        const pi = make('li', 'sk-project');
+        const pa = make('a', 'sk-project-link', p.title);
+        pa.href = p.href;
+        pi.dataset.text = p.title.toLowerCase();
+        const docs = make('ul');
+        for (const d of p.docs) {
+          const di = make('li', 'sk-doc');
+          di.dataset.text = (d.label + ' ' + d.title).toLowerCase();
+          const da = make('a');
+          da.href = d.href;
+          da.append(make('b', '', d.label), document.createTextNode(d.title));
+          di.append(da);
+          if (d.key === navData.here) {
+            da.setAttribute('aria-current', 'page');
+            if (pairs.length) {
+              const secs = make('div', 'sk-sections');
+              pairs.forEach((x) => secs.append(x.a));
+              di.append(secs);
+            }
+          }
+          docs.append(di);
+        }
+        pi.append(pa, docs);
+        projects.append(pi);
+      }
+      gi.append(head, projects);
+      list.append(gi);
+    }
+    const more = make('li', 'sk-group');
+    const feed = make('a', 'sk-project-link', "What's new");
+    feed.href = (onKb ? '' : navData.kb) + '#whats-new';
+    more.append(feed);
+    list.append(more);
+    nav.append(list);
+    railSpy(pairs);
+    if (!search) return;
+    search.addEventListener('input', () => {
+      const t = search.value.trim().toLowerCase();
+      for (const p of nav.querySelectorAll('li.sk-project')) {
+        let any = false;
+        for (const d of p.querySelectorAll('li.sk-doc')) {
+          d.hidden = Boolean(t) && !d.dataset.text.includes(t) && !p.dataset.text.includes(t);
+          if (!d.hidden) any = true;
+        }
+        p.hidden = Boolean(t) && !any && !p.dataset.text.includes(t);
+      }
+      for (const g of nav.querySelectorAll('li.sk-group')) {
+        const ps = g.querySelectorAll('li.sk-project');
+        if (ps.length) g.hidden = ![...ps].some((p) => !p.hidden);
+      }
+    });
+  }
+
+  function contents(search) {
+    const nav = document.querySelector('nav.toc');
+    if (!nav || nav.children.length) return;
+    if (navData) return tree(nav, search);
+    const pairs = sectionLinks();
+    if (!pairs.length) return;
+    nav.append(make('div', 'overline', 'Contents'));
+    pairs.forEach((p) => nav.append(p.a));
+    railSpy(pairs);
   }
 
   // ---------- tabs ----------
@@ -540,9 +907,619 @@ window.SKILLSAW={"brand":"\u003cspan class=\"brand-name\">skilsi\u003c/span>","n
     });
   }
 
-  const start = () => { brandBar(); contents(); tabs(); };
+  // ---------- embed mode: the page side of the knowledge base viewer ----------
+  // Each message has skillsawKb: 1. To the viewer: ready, nav, at, open, md and save. From the
+  // viewer: theme, go, share, markdown and said. A message counts only when it comes from the
+  // parent window, and from the origin of the page when that origin is not opaque.
+  const decode = (text) => { try { return decodeURIComponent(text); } catch (e) { return text; } };
+  const heads = () => [...document.querySelectorAll('main.sheet section[id] > h2')];
+  let quiet = false; // true while the page changes its hash for the viewer
+
+  // The section in view, for the tree of the viewer.
+  function spy() {
+    const list = heads().map((h) => h.parentElement);
+    if (!list.length || !('IntersectionObserver' in window)) return;
+    const seen = new Set();
+    let last = '';
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      const first = list.find((s) => seen.has(s));
+      const id = first ? first.id : last;
+      if (id !== last) tell({ type: 'at', id: (last = id) });
+    }, { rootMargin: '-10% 0px -60% 0px' });
+    list.forEach((s) => io.observe(s));
+  }
+
+  function onMessage(e) {
+    if (e.source !== parent || (!opaque && e.origin !== location.origin)) return;
+    const d = e.data;
+    if (!d || typeof d !== 'object' || d.skillsawKb !== 1) return;
+    if (d.theme === '' || d.theme === 'dark' || d.theme === 'light') {
+      setTheme(d.theme);
+      document.dispatchEvent(new CustomEvent('skillsaw:theme', { detail: isDark() ? 'dark' : 'light' }));
+    }
+    if (typeof d.go === 'string') {
+      // The hash of the page follows the viewer, so a script that reads the hash (the panes of the
+      // knowledge base page) shows the part. The viewer knows of the change: no nav goes back.
+      if (decode(location.hash.slice(1)) !== d.go) {
+        history.replaceState(history.state, '', d.go ? '#' + encodeURIComponent(d.go) : location.pathname + location.search);
+        quiet = true;
+        dispatchEvent(new HashChangeEvent('hashchange'));
+        quiet = false;
+      }
+      const el = d.go && document.getElementById(d.go);
+      const fold = el && el.closest('details');
+      if (fold) fold.open = true;
+      if (el) el.scrollIntoView({ block: 'start' });
+      else if (!d.go) scrollTo(0, 0);
+    }
+    if (d.share && typeof d.share === 'object' && window.SkillsawShare) window.SkillsawShare.render(d.share);
+    if (d.markdown === true && mdView) {
+      mdView.btn.click();
+      const open = mdView.btn.getAttribute('aria-expanded') === 'true';
+      tell({ type: 'md', open });
+      if (open) scrollTo(0, 0);
+    }
+    if (typeof d.said === 'string' && mdView) mdView.say(d.said);
+  }
+
+  // A link to another page goes to the viewer, which swaps the page. A link to another site opens
+  // in a new tab from the viewer: a page cannot leave the frame. A link to a part of this page also
+  // goes to the viewer: the viewer adds the history entry and sends go, so Back takes one press.
+  function onClick(e) {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.hasAttribute('download')) return;
+    let url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+    if (/^https?:$/.test(url.protocol) && url.origin !== location.origin) {
+      e.preventDefault();
+      tell({ type: 'open', href: url.href });
+      return;
+    }
+    if (url.protocol !== location.protocol) return;
+    if (url.pathname === location.pathname && a.classList.contains('sk-part-link')) return; // share.js
+    if (url.pathname !== location.pathname && !/(\.html?|\/)$/i.test(url.pathname)) return; // a file, such as an image
+    e.preventDefault();
+    tell({ type: 'nav', path: decode(url.pathname), part: decode(url.hash.slice(1)) });
+  }
+
+  function embedMode() {
+    addEventListener('message', onMessage);
+    document.addEventListener('click', onClick, true);
+    addEventListener('hashchange', () => {
+      if (!quiet) tell({ type: 'nav', path: decode(location.pathname), part: decode(location.hash.slice(1)) });
+    });
+    // Ready when the fonts are in, so the viewer can show the page at once with no reflow.
+    const send = () => {
+      tell({ type: 'ready', path: decode(location.pathname), part: decode(location.hash.slice(1)),
+        title: document.title, sections: heads().map((h) => ({ id: h.parentElement.id, text: h.textContent.trim() })) });
+      spy();
+    };
+    const fonts = document.fonts && document.fonts.ready;
+    Promise.race([fonts || Promise.resolve(), new Promise((r) => setTimeout(r, 800))]).then(() => setTimeout(send, 0));
+  }
+
+  // In embed mode the top bar is there but hidden: the viewer uses its Markdown view.
+  const start = () => {
+    const search = topBar();
+    if (embed) embedMode();
+    else contents(search);
+    tabs();
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
+})();
+</script>
+<script>
+// Generated from src/markdown/core.ts by scripts/markdown-core.mjs. Do not edit.
+window.SkillsawMarkdown = (() => {
+const tagSet = (list) => new Set(list.split(' '));
+const BLOCK = tagSet('address article aside blockquote details div dl fieldset figcaption figure footer form header hgroup hr main nav ol p pre section summary table ul h1 h2 h3 h4 h5 h6 #md');
+const STRUCTURE = tagSet('dl figure hr ol pre table ul h1 h2 h3 h4 h5 h6 #md');
+const SKIP = tagSet('canvas dialog head input link meta noscript option select source style template textarea title track');
+const BLOCK_DISPLAY = /^(block|flex|grid|list-item|table|flow-root)$/;
+const BOX_DISPLAY = /(^|-)(flex|grid)$/;
+const PHRASING = tagSet('a abbr b cite code data del dfn em i img ins kbd mark q s samp small span strong sub sup svg time u var');
+const BR = '\u2028';
+const FORM_CONTROL = tagSet('input select textarea');
+const PSEUDO = tagSet('#before #after');
+const OWN_LINE = /^(?:[-*+] |\d+\. |#|```|~~~|\||>)/;
+const elements = (n) => n.children.filter((c) => typeof c !== 'string');
+function descendants(n) {
+return elements(n).flatMap(c => [c, ...descendants(c)]);
+}
+const classes = (n) => (n.attrs.class ?? '').split(/\s+/).filter(Boolean);
+const hasClass = (n, cls) => classes(n).includes(cls);
+function textOf(n) {
+return typeof n === 'string' ? n : n.children.map(textOf).join('');
+}
+const isMermaid = (n) => n.tag === 'script' && n.attrs.type === 'text/x-mermaid';
+function skipped(n) {
+if (SKIP.has(n.tag) || n.attrs['data-md'] === 'skip' || n.attrs['aria-hidden'] === 'true')
+return true;
+if (n.attrs.hidden !== undefined && !hasClass(n, 'tab-panel'))
+return true;
+if (n.tag === 'script')
+return !isMermaid(n);
+if (n.tag === 'nav' && hasClass(n, 'toc'))
+return true;
+if (n.tag === 'label')
+return descendants(n).some(d => FORM_CONTROL.has(d.tag));
+if (n.tag === 'button')
+return !descendants(n).some(d => d.tag === 'img');
+return false;
+}
+function isBlock(n) {
+if (STRUCTURE.has(n.tag) || isMermaid(n))
+return true;
+const display = n.attrs['#display'];
+if (display)
+return BLOCK_DISPLAY.test(display);
+return BLOCK.has(n.tag);
+}
+function escapeText(text) {
+return text
+.replace(/[\\`*]/g, '\\$&')
+.replace(/(^|[^\p{L}\p{N}])_|_(?=[^\p{L}\p{N}]|$)/gu, (m) => m.replace('_', '\\_'))
+.replace(/<(?=[a-zA-Z/!?])/g, '\\<');
+}
+function escapeStart(line) {
+return line
+.replace(/^(\s*)(#{1,6}(?=\s|$)|>|[-+*](?=\s|$))/, '$1\\$2')
+.replace(/^(\s*\d+)([.)])(?=\s|$)/, '$1\\$2');
+}
+const collapse = (text) => text.replace(/[ \t\n\r\f]+/g, ' ');
+function fenceFor(text, min) {
+const longest = Math.max(0, ...[...text.matchAll(/`+/g)].map(m => m[0].length));
+return '`'.repeat(Math.max(min, longest + 1));
+}
+function codeSpan(text) {
+const body = collapse(text).trim();
+if (!body)
+return '';
+const fence = fenceFor(body, 1);
+const pad = body.startsWith('`') || body.endsWith('`') ? ' ' : '';
+return `${fence}${pad}${body}${pad}${fence}`;
+}
+function wrap(mark, text) {
+const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);
+return m[2] ? `${m[1]}${mark}${m[2]}${mark}${m[3]}` : text;
+}
+const target = (href) => /[\s()<>]/.test(href) ? `<${href.replace(/[<>]/g, encodeURIComponent)}>` : href;
+function pseudo(n) {
+const text = textOf(n).trim();
+if (!text || text.endsWith(':') || !/[\p{L}\p{N}+\-−~·]/u.test(text))
+return '';
+const shown = /\p{L}/u.test(text) ? `[${escapeText(text)}]` : escapeText(text);
+return n.tag === '#before' ? `${shown} ` : ` ${shown}`;
+}
+function image(n) {
+const alt = collapse(n.attrs.alt ?? '')
+.trim()
+.replace(/[[\]]/g, '\\$&');
+const src = n.attrs.src ?? '';
+if (!src)
+return alt ? `[Image: ${alt}]` : '';
+if (src.startsWith('data:'))
+return `[Image: ${alt || 'no description'}]`;
+return `![${alt}](${target(src)})`;
+}
+function media(n, name) {
+const src = n.attrs.src || elements(n).find(c => c.tag === 'source')?.attrs.src || '';
+const title = collapse(n.attrs.title ?? n.attrs['aria-label'] ?? '').trim();
+const label = title ? `${name}: ${escapeText(title)}` : name;
+return src && !src.startsWith('data:') ? `[${label}](${target(src)})` : `[${label}]`;
+}
+function svgText(n) {
+const label = collapse(n.attrs['aria-label'] ?? textOf(elements(n).find(c => c.tag === 'title') ?? '')).trim();
+return label ? `[Graphic: ${escapeText(label)}]` : '';
+}
+function link(n, ctx) {
+const href = (n.attrs.href ?? '').trim();
+const dead = !href || /^javascript:/i.test(href);
+const text = n.children
+.filter(c => dead || typeof c === 'string' || !PSEUDO.has(c.tag))
+.map(c => inline(c, ctx))
+.join(BOX_DISPLAY.test(n.attrs['#display'] ?? '') ? ' ' : '')
+.trim();
+if (dead)
+return text;
+if (!text)
+return `<${href}>`;
+if (text === escapeText(href))
+return `<${href}>`;
+return `[${text}](${target(href)})`;
+}
+function inlineChildren(n, ctx) {
+const gap = BOX_DISPLAY.test(n.attrs['#display'] ?? '') ? ' ' : '';
+return n.children.map(c => inline(c, ctx)).join(gap);
+}
+function inline(n, ctx) {
+if (typeof n === 'string')
+return escapeText(collapse(n));
+if (skipped(n))
+return '';
+const text = inlineBody(n, ctx);
+const space = n.attrs['#space'] ?? '';
+const before = space === 'before' || space === 'both' ? ' ' : '';
+const after = space === 'after' || space === 'both' ? ' ' : '';
+return text ? before + text + after : text;
+}
+function inlineBody(n, ctx) {
+switch (n.tag) {
+case '#before':
+case '#after':
+return pseudo(n);
+case '#md':
+return textOf(n);
+case 'br':
+return BR;
+case 'wbr':
+return '';
+case 'img':
+return image(n);
+case 'iframe':
+return media(n, 'Embedded page');
+case 'video':
+return media(n, 'Video');
+case 'audio':
+return media(n, 'Audio');
+case 'svg':
+return svgText(n);
+case 'code':
+case 'kbd':
+case 'samp':
+return codeSpan(textOf(n));
+case 'strong':
+case 'b':
+return wrap('**', inlineChildren(n, ctx));
+case 'em':
+case 'i':
+case 'cite':
+return wrap('*', inlineChildren(n, ctx));
+case 'del':
+case 's':
+return wrap('~~', inlineChildren(n, ctx));
+case 'a':
+return link(n, ctx);
+}
+return inlineChildren(n, ctx);
+}
+function flat(text) {
+return text.split(BR).join(' ').replace(/ {2,}/g, ' ').trim();
+}
+function paragraph(text) {
+return text
+.split(BR)
+.map(line => escapeStart(line.replace(/ {2,}/g, ' ').trim()))
+.filter(Boolean)
+.join('  \n');
+}
+function blocks(n, ctx) {
+const out = [];
+const gap = BOX_DISPLAY.test(n.attrs['#display'] ?? '') ? ' ' : '';
+let run = '';
+const flush = () => {
+const p = paragraph(run);
+if (p)
+out.push(p);
+run = '';
+};
+for (const c of n.children) {
+if (typeof c !== 'string' && !skipped(c) && isBlock(c) && !(gap && PHRASING.has(c.tag))) {
+flush();
+out.push(...block(c, ctx));
+}
+else
+run += (run && gap) + inline(c, ctx);
+}
+flush();
+return out;
+}
+function indentAfterFirst(text, pad) {
+return text
+.split('\n')
+.map((line, i) => (i === 0 || line === '' ? line : pad + line))
+.join('\n');
+}
+function item(marker, body) {
+if (!body.length)
+return marker.trimEnd();
+return marker + indentAfterFirst(body.join('\n\n'), ' '.repeat(marker.length));
+}
+function list(n, ctx) {
+const ordered = n.tag === 'ol';
+const start = Number.parseInt(n.attrs.start ?? '1', 10);
+let k = Number.isFinite(start) ? start : 1;
+return elements(n)
+.filter(c => !skipped(c) && !PSEUDO.has(c.tag))
+.map(c => item(ordered ? `${k++}. ` : '- ', c.tag === 'li' ? blocks(c, ctx) : block(c, ctx)))
+.join('\n');
+}
+function definitions(n, ctx) {
+const items = [];
+let term = '';
+let open = false;
+const visit = (parent) => {
+for (const c of elements(parent)) {
+if (skipped(c))
+continue;
+if (c.tag === 'div')
+visit(c);
+else if (c.tag === 'dt') {
+if (open)
+items.push(item('- ', [`**${term}**`]));
+term = flat(inlineChildren(c, ctx)).replace(/:$/, '');
+open = !!term;
+}
+else if (c.tag === 'dd') {
+const body = blocks(c, ctx);
+const head = term ? `**${term}:**` : '';
+const parts = head && body[0] && OWN_LINE.test(body[0])
+? [head, ...body]
+: [[head, body[0] ?? ''].filter(Boolean).join(' '), ...body.slice(1)];
+if (parts[0])
+items.push(item('- ', parts));
+open = false;
+}
+}
+};
+visit(n);
+if (open)
+items.push(item('- ', [`**${term}**`]));
+return items.join('\n');
+}
+function cell(n, ctx) {
+return blocks(n, ctx)
+.join('\n')
+.split('\n')
+.map(s => s.trim())
+.filter(Boolean)
+.join('<br>')
+.replace(/\|/g, '\\|');
+}
+function tableRows(n) {
+const rows = [];
+const visit = (parent, head) => {
+for (const c of elements(parent)) {
+if (c.tag === 'tr')
+rows.push({ row: c, head });
+else if (c.tag === 'thead')
+visit(c, true);
+else if (c.tag === 'tbody' || c.tag === 'tfoot')
+visit(c, false);
+}
+};
+visit(n, false);
+return rows;
+}
+function table(n, ctx) {
+const rows = tableRows(n).map(({ row, head }) => {
+const cells = [];
+for (const c of elements(row).filter(c => c.tag === 'td' || c.tag === 'th')) {
+cells.push(cell(c, ctx));
+const span = Number.parseInt(c.attrs.colspan ?? '1', 10);
+for (let i = 1; i < span && i < 50; i++)
+cells.push('');
+}
+return { cells, head: head || elements(row).every(c => c.tag === 'th') };
+});
+if (!rows.length)
+return [];
+const width = Math.max(1, ...rows.map(r => r.cells.length));
+const line = (cells) => `| ${[...cells, ...Array(width - cells.length).fill('')].join(' | ')} |`;
+const [first, ...rest] = rows[0].head ? rows : [{ cells: [], head: true }, ...rows];
+const caption = elements(n).find(c => c.tag === 'caption');
+const out = [
+line(first.cells),
+`|${' --- |'.repeat(width)}`,
+...rest.map(r => line(r.cells)),
+].join('\n');
+return caption ? [paragraph(`**${flat(inlineChildren(caption, ctx))}**`), out] : [out];
+}
+function dedent(text) {
+const lines = text.replace(/\r\n?/g, '\n').split('\n');
+while (lines.length && !lines[0].trim())
+lines.shift();
+while (lines.length && !lines.at(-1).trim())
+lines.pop();
+const indent = Math.min(...lines.filter(l => l.trim()).map(l => /^[ \t]*/.exec(l)[0].length));
+return lines.map(l => l.slice(Number.isFinite(indent) ? indent : 0).trimEnd()).join('\n');
+}
+function fence(lang, code) {
+const f = fenceFor(code, 3);
+return `${f}${lang}\n${code}\n${f}`;
+}
+function preText(n) {
+const ADD = '\u0001';
+const DEL = '\u0002';
+let diff = false;
+const walk = (c) => {
+if (typeof c === 'string')
+return c;
+if (PSEUDO.has(c.tag) || skipped(c))
+return '';
+if (c.tag === 'br')
+return '\n';
+let text = c.children.map(walk).join('');
+if (c.tag === 'ins' || c.tag === 'del') {
+diff = true;
+const mark = c.tag === 'ins' ? ADD : DEL;
+text = text
+.split('\n')
+.map(l => (l ? mark + l : l))
+.join('\n');
+}
+if (BLOCK_DISPLAY.test(c.attrs['#display'] ?? '') && !text.endsWith('\n'))
+text += '\n';
+return text;
+};
+const raw = n.children.map(walk).join('').replace(/^\n/, '').replace(/\s+$/, '');
+if (!diff)
+return { text: raw, diff };
+const lines = raw.split('\n').map(line => {
+const mark = line.includes(ADD) ? '+' : line.includes(DEL) ? '-' : ' ';
+return mark + line.replace(/[\u0001\u0002]/g, '');
+});
+return { text: lines.join('\n'), diff };
+}
+function codeBlock(n) {
+const code = elements(n).find(c => c.tag === 'code');
+const lang = /(?:^|\s)lang(?:uage)?-(\S+)/.exec(`${code?.attrs.class ?? ''} ${n.attrs.class ?? ''}`)?.[1];
+const { text, diff } = preText(n);
+return text.trim() ? fence(diff ? 'diff' : (lang ?? ''), text) : '';
+}
+const STATE_NAMES = { current: 'Current', proposed: 'Proposed' };
+const stateName = (state) => STATE_NAMES[state] ?? state.charAt(0).toUpperCase() + state.slice(1);
+function words(value) {
+if (typeof value === 'string')
+return value.trim();
+if (Array.isArray(value))
+return value.filter(v => typeof v === 'string').join(', ');
+return '';
+}
+function details(fig) {
+const script = descendants(fig).find(d => d.tag === 'script' && hasClass(d, 'uml-details'));
+if (!script)
+return '';
+let value;
+try {
+value = JSON.parse(textOf(script));
+}
+catch {
+return '';
+}
+if (typeof value !== 'object' || value === null || Array.isArray(value))
+return '';
+const items = Object.entries(value).map(([key, raw]) => {
+const d = (typeof raw === 'object' && raw !== null ? raw : {});
+const title = words(d.title);
+const name = title && title !== key ? `**${escapeText(title)}** (\`${key}\`)` : `**${escapeText(key)}**`;
+const summary = words(d.summary);
+const body = words(d.body)
+.split(/\n{2,}/)
+.map(p => paragraph(escapeText(p).replace(/\n/g, BR)))
+.filter(Boolean);
+const facts = [
+['Why', words(d.why)],
+['Requirements', words(d.reqs)],
+['Paths', words(d.paths)],
+]
+.filter(([, v]) => v)
+.map(([k, v]) => `${k}: ${k === 'Paths' ? v.split(', ').map(codeSpan).join(', ') : escapeText(v)}`);
+return item('- ', [summary ? `${name}: ${escapeText(summary)}` : name, ...body, ...facts]);
+});
+return items.length ? `Elements of the diagram:\n\n${items.join('\n')}` : '';
+}
+function umlFigure(fig) {
+const out = [];
+const title = collapse(fig.attrs['data-title'] ?? '').trim();
+if (title)
+out.push(`**Diagram: ${escapeText(title)}**`);
+const sources = descendants(fig).filter(isMermaid);
+for (const s of sources) {
+const state = s.attrs['data-state'] || 'current';
+if (sources.length > 1)
+out.push(`*${stateName(state)}:*`);
+out.push(fence('mermaid', dedent(textOf(s))));
+}
+const text = hasClass(fig, 'work-graph') ? '' : details(fig);
+if (text)
+out.push(text);
+return out;
+}
+function figure(n, ctx) {
+if (hasClass(n, 'uml'))
+return umlFigure(n);
+return blocks(n, ctx);
+}
+const quote = (parts) => {
+const text = parts.join('\n\n');
+return text
+? [
+text
+.split('\n')
+.map(l => (l ? `> ${l}` : '>'))
+.join('\n'),
+]
+: [];
+};
+function tabLabels(n, ctx) {
+const group = n.attrs['data-group'] ?? '';
+for (const b of descendants(n).filter(d => d.attrs['data-tab'] !== undefined))
+ctx.tabs.set(`${group}\u0000${b.attrs['data-tab']}`, flat(inlineChildren(b, ctx)));
+}
+function block(n, ctx) {
+const heading = /^h([1-6])$/.exec(n.tag);
+if (heading) {
+const text = flat(inlineChildren(n, ctx));
+if (!text)
+return [];
+ctx.level = Number(heading[1]);
+return [`${'#'.repeat(ctx.level)} ${text}`];
+}
+switch (n.tag) {
+case '#md':
+return [textOf(n).trim()].filter(Boolean);
+case 'script':
+return [fence('mermaid', dedent(textOf(n)))];
+case 'p':
+return [paragraph(inlineChildren(n, ctx))].filter(Boolean);
+case 'ul':
+case 'ol':
+return [list(n, ctx)].filter(Boolean);
+case 'dl':
+return [definitions(n, ctx)].filter(Boolean);
+case 'table':
+return table(n, ctx);
+case 'pre':
+return [codeBlock(n)].filter(Boolean);
+case 'hr':
+return ['---'];
+case 'blockquote':
+return quote(blocks(n, ctx));
+case 'figure':
+return figure(n, ctx);
+case 'summary': {
+const text = flat(inlineChildren(n, ctx));
+return text ? [paragraph(`**${text}**`)] : [];
+}
+case 'header': {
+const parts = blocks(n, ctx);
+const title = parts.findIndex(p => p.startsWith('# '));
+return title > 0 ? [parts[title], ...parts.filter((_, i) => i !== title)] : parts;
+}
+case 'a':
+case 'img':
+case 'iframe':
+case 'video':
+case 'audio':
+case 'svg':
+return [paragraph(inline(n, ctx))].filter(Boolean);
+}
+if (hasClass(n, 'tabs')) {
+tabLabels(n, ctx);
+return [];
+}
+if (hasClass(n, 'callout'))
+return quote(blocks(n, ctx));
+if (hasClass(n, 'tab-panel')) {
+const label = ctx.tabs.get(`${n.attrs['data-group'] ?? ''}\u0000${n.attrs['data-tab'] ?? ''}`);
+const level = Math.min(ctx.level + 1, 6);
+const body = blocks(n, ctx);
+return label ? [`${'#'.repeat(level)} ${label}`, ...body] : body;
+}
+if (!BLOCK.has(n.tag) && !elements(n).some(c => !skipped(c) && isBlock(c)))
+return [paragraph(inline(n, ctx))].filter(Boolean);
+return blocks(n, ctx);
+}
+function toMarkdown(root) {
+const ctx = { level: 1, tabs: new Map() };
+const text = (isBlock(root) ? block(root, ctx) : [paragraph(inline(root, ctx))]).join('\n\n');
+return `${text.replace(/\n{3,}/g, '\n\n').trim()}\n`;
+}
+return { textOf, escapeText, dedent, toMarkdown };
 })();
 </script>
 <script>
@@ -1344,6 +2321,247 @@ window.SKILLSAW={"brand":"\u003cspan class=\"brand-name\">skilsi\u003c/span>","n
     document.addEventListener('skillsaw:theme', rerender);
   }
 
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+<script>
+// skillsaw share control. `skillsaw <kind> build` inlines this file into each document page, after
+// the scripts of the kind. It adds a Share button to the header of the page (or to the top bar of a
+// page with no header), and a link button to each section and each card with an id.
+// The links come from script.sk-share, which `tree build` writes: { key, title, publicBase, links }.
+// The knowledge base viewer gives a page in its frame other links with SkillsawShare.render(data).
+(() => {
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+
+  // The browser copy of withPart in src/share/links.ts: keep the two the same.
+  const withPart = (url, part) => {
+    if (!part) return url;
+    const at = url.indexOf('#');
+    if (at === -1) return url + '#' + part;
+    return at === url.length - 1 ? url + part : url + '--' + part;
+  };
+  const hostOf = (url) => {
+    try { return new URL(url).hostname; } catch (e) { return ''; }
+  };
+  const NAMES = { team: 'Team link', public: 'Public link' };
+  const WHO = {
+    team: 'For the people who can open the artifact on claude.ai.',
+    public: 'For anyone with the link.',
+  };
+  const PRESS = 'Press Ctrl+C or ⌘C to copy the selected link.';
+
+  const read = () => {
+    const el = document.querySelector('script.sk-share');
+    try { return el ? JSON.parse(el.textContent) : null; } catch (e) { return null; }
+  };
+  let data = read() || { title: document.title, links: [] };
+
+  // The link of the place where the reader is comes first: the public link on the public site.
+  const links = () => {
+    const all = (data.links || []).filter((l) => l && /^https?:\/\//.test(l.url));
+    const onPublic = data.publicBase && location.href.startsWith(data.publicBase + '/');
+    return onPublic ? all.filter((l) => l.kind === 'public').concat(all.filter((l) => l.kind !== 'public')) : all;
+  };
+
+  async function copy(text, field) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      // No clipboard access (an old browser, or a frame with no permission): select the text.
+      if (field) {
+        field.hidden = false;
+        field.value = text;
+        field.focus();
+        field.select();
+      }
+      return false;
+    }
+  }
+
+  // ---------- the toast of a link button ----------
+  let toastEl = null;
+  let quiet = 0;
+  function toast(text, link) {
+    if (!toastEl) {
+      toastEl = make('div', 'sk-toast');
+      toastEl.setAttribute('role', 'status');
+      toastEl.dataset.md = 'skip';
+      document.body.append(toastEl);
+    }
+    toastEl.textContent = text;
+    clearTimeout(quiet);
+    if (link) {
+      const field = make('input', 'sk-toast-field');
+      field.readOnly = true;
+      field.setAttribute('aria-label', 'Link');
+      toastEl.append(field);
+      field.value = link;
+      field.focus();
+      field.select();
+    } else quiet = setTimeout(() => (toastEl.textContent = ''), 3000);
+    toastEl.classList.toggle('on', true);
+    if (!link) setTimeout(() => toastEl.classList.toggle('on', Boolean(toastEl.textContent)), 3100);
+  }
+
+  // ---------- the Share button and its panel ----------
+  const wrap = make('div', 'sk-share');
+  wrap.dataset.md = 'skip';
+  const btn = make('button', 'sk-share-btn', 'Share');
+  btn.type = 'button';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'sk-share-panel');
+  const panel = make('div', 'sk-share-panel');
+  panel.id = 'sk-share-panel';
+  panel.hidden = true;
+  panel.setAttribute('role', 'group');
+  panel.setAttribute('aria-label', 'Share this page');
+  wrap.append(btn, panel);
+
+  let said;
+  let mdField;
+  function fill() {
+    panel.textContent = '';
+    const list = links();
+    panel.append(make('p', 'sk-share-title', 'Share “' + (data.title || document.title) + '”'));
+    list.forEach((l, i) => {
+      const id = 'sk-share-' + i;
+      const label = make('label', 'sk-share-label', NAMES[l.kind] + ' · ' + hostOf(l.url));
+      label.htmlFor = id;
+      const row = make('div', 'sk-share-row');
+      const field = make('input');
+      field.id = id;
+      field.readOnly = true;
+      field.value = l.url;
+      const go = make('button', '', 'Copy');
+      go.type = 'button';
+      go.dataset.copy = String(i);
+      go.setAttribute('aria-label', 'Copy the ' + NAMES[l.kind].toLowerCase());
+      row.append(field, go);
+      panel.append(label, make('p', 'sk-share-who', WHO[l.kind]), row);
+    });
+    // A page alone on claude.ai cannot know its own claude.ai link: the menu of claude.ai has it.
+    const inClaude = !!(window.claude && typeof window.claude.use === 'function');
+    if (inClaude && !list.some((l) => l.kind === 'team'))
+      panel.append(make('p', 'sk-share-claude',
+        'Team link: use Copy link in the claude.ai menu. It keeps the part of the page that you see.'));
+    if (!list.length && !inClaude)
+      panel.append(make('p', 'sk-share-none',
+        'This page has no link yet. Publish it to claude.ai, or set tracker.pagesUrl in the config of skillsaw.'));
+    const md = make('button', 'sk-share-md', 'Copy as Markdown link');
+    md.type = 'button';
+    md.hidden = !list.length;
+    mdField = make('input', 'sk-share-mdtext');
+    mdField.readOnly = true;
+    mdField.hidden = true;
+    mdField.setAttribute('aria-label', 'Markdown link');
+    said = make('p', 'sk-share-said');
+    said.setAttribute('role', 'status');
+    panel.append(md, mdField, said);
+  }
+
+  const say = (text) => {
+    said.textContent = text;
+  };
+  const markdownLink = (url) => '[' + String(data.title || document.title).replace(/([[\]])/g, '\\$1') + '](' + url + ')';
+
+  function show(open) {
+    if (open) fill();
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const first = panel.querySelector('[data-copy], .sk-share-none');
+      if (first && first.localName === 'button') first.focus();
+    }
+  }
+  btn.addEventListener('click', () => show(panel.hidden));
+  panel.addEventListener('click', async (e) => {
+    const go = e.target.closest('[data-copy]');
+    const list = links();
+    if (go) {
+      const l = list[Number(go.dataset.copy)];
+      if (!l) return;
+      const field = panel.querySelector('#sk-share-' + go.dataset.copy);
+      say((await copy(l.url, field)) ? NAMES[l.kind] + ' copied.' : PRESS);
+    } else if (e.target.closest('.sk-share-md') && list[0]) {
+      say((await copy(markdownLink(list[0].url), mdField)) ? 'Markdown link copied.' : PRESS);
+    }
+  });
+  wrap.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || panel.hidden) return;
+    show(false);
+    btn.focus();
+  });
+  document.addEventListener('click', (e) => {
+    if (!panel.hidden && !wrap.contains(e.target)) show(false);
+  });
+
+  function place() {
+    const header = document.querySelector('main.sheet > header');
+    if (header && !header.hidden && getComputedStyle(header).display !== 'none') {
+      header.classList.add('sk-has-share');
+      header.prepend(wrap);
+      return;
+    }
+    const tools = document.querySelector('.sk-top .sk-tools');
+    wrap.classList.add('in-bar');
+    if (tools) tools.prepend(wrap);
+    else (document.querySelector('main.sheet') || document.body).prepend(wrap);
+  }
+
+  // ---------- the link button of each section and card ----------
+  const nameOf = (h) => [...h.childNodes].map((n) => n.textContent.trim()).filter(Boolean).join(' ');
+  function partLinks() {
+    const sheet = document.querySelector('main.sheet');
+    if (!sheet) return;
+    const heads = sheet.querySelectorAll('section[id] > h2, article[id] > h3, details[id] > summary');
+    for (const h of heads) {
+      if (h.querySelector(':scope > .sk-part-link')) continue;
+      const id = h.parentElement.id;
+      const a = make('a', 'sk-part-link');
+      a.href = '#' + id;
+      a.dataset.md = 'skip';
+      a.setAttribute('aria-label', 'Copy the link to ' + (nameOf(h) || id));
+      h.append(a);
+    }
+    sheet.addEventListener('click', async (e) => {
+      const a = e.target.closest && e.target.closest('a.sk-part-link');
+      if (!a) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const id = a.getAttribute('href').slice(1);
+      const first = links()[0];
+      const name = nameOf(a.parentElement) || id;
+      const copied = first ? copy(withPart(first.url, id)) : Promise.resolve(null);
+      // In the viewer, replace: the viewer adds the history entry when it hears of the hashchange.
+      const inViewer = document.documentElement.hasAttribute('data-sk-embed');
+      if (location.hash !== '#' + id) inViewer ? location.replace('#' + id) : (location.hash = id);
+      const ok = await copied;
+      if (ok === null) toast('This page has no link yet. Open Share to see why.');
+      else if (ok) toast('The link to ' + name + ' is copied.');
+      else toast(PRESS + ' ', withPart(first.url, id));
+    });
+  }
+
+  // The viewer (or a test) gives the page its links again.
+  window.SkillsawShare = {
+    withPart,
+    render(next) {
+      if (next) data = next;
+      if (!panel.hidden) fill();
+    },
+  };
+
+  const start = () => {
+    place();
+    partLinks();
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

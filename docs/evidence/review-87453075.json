@@ -1,0 +1,40 @@
+{
+  "request": "87453075-003b-4adc-9766-be1e439fb969",
+  "head": "c54440f151f415501b45028b8ed9531bbef1e9d5",
+  "source": "Independent review results supplied by the foreman in the correction assignment. No second full independent review requested.",
+  "verdict": "not ready; five Important corrections",
+  "passed": {
+    "typecheck": true,
+    "lintChecks": 5,
+    "qunit": 18,
+    "applicationBrowser": 13,
+    "productionBuild": true,
+    "jigBuild": true,
+    "builtJigBrowser": true,
+    "productionPrivacyTextSafety": true,
+    "machineDesignChecks": 12,
+    "machineDesignTours": 3,
+    "dependencyTree": true,
+    "unchangedLockHash": true
+  },
+  "notRepeatedIndependently": [
+    "clean install"
+  ],
+  "performance": {
+    "isolatedP95Ms": {
+      "search": 115.4,
+      "filter": 164.0,
+      "move": 57.0
+    },
+    "isolatedResult": "pass",
+    "concurrentCommandsFilterP95Ms": 232.7,
+    "concurrentResult": "FAIL; exceeds 200 ms",
+    "rawSamples": "Not supplied in this handoff; these are the reported reviewer results."
+  },
+  "limits": [
+    "Chromium only; Firefox, Safari and a full screen reader were not tested.",
+    "52 development audit findings: 11 low, 40 moderate, 1 high. Review security-pass disposition; no task-input exploit or zero-audit gate established.",
+    "Lizard/coupling not measured; .gts manually read; no measured health claim.",
+    "Relative documentation pages exist; no HTML publish tool."
+  ]
+}

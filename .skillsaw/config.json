@@ -10,5 +10,21 @@
     "tokens": [
       "docs/one-pagers/2026-12-05-kanban-tracker/ui/design-tokens.css"
     ]
+  },
+  "walkthrough": {
+    "start": [
+      "npm",
+      "run",
+      "dev",
+      "--",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "4173",
+      "--strictPort"
+    ],
+    "signIn": "none",
+    "baseUrl": "http://127.0.0.1:4173",
+    "seed": "Reload restores the six sample tasks."
   }
 }

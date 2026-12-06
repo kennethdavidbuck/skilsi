@@ -1,0 +1,75 @@
+{
+  "base": "main",
+  "originalHead": "b655210dda527cadbb9aae5238274462759b07d7",
+  "compatibilityCommit": "56c2b4c",
+  "lockfileSha256": "f53d1cfe54c07bd52a7441e1e5989e9c2c618b7520ac7b0eaabbd89713552892",
+  "checks": {
+    "cleanLockedInstall": "pass; SHA-256 unchanged",
+    "dependencyTree": "npm ls --all exit 0",
+    "typecheck": "pass",
+    "lint": "types, JavaScript, templates, CSS, formatting pass",
+    "productionBuild": "pass",
+    "qunit": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "passed": 16,
+      "failed": 0
+    },
+    "builtJig": {
+      "passed": 1,
+      "failed": 0
+    },
+    "production": {
+      "passed": 2,
+      "failed": 0
+    },
+    "machineDesign": "isolated CLI 0.8.0: 12 checks in 3 tours",
+    "walkthrough": "6 captures; build/check pass",
+    "prd": "Skillsaw CLI 0.5.0: reproduced 14 problems, then build/check passed after runtime and text corrections"
+  },
+  "quality": {
+    "warnings": [],
+    "violations": [],
+    "unmeasured": [
+      {
+        "language": "typescript",
+        "tool": "lizard",
+        "metrics": [
+          "CQ-HEALTH",
+          "CQ-CC",
+          "CQ-FLOC",
+          "CQ-PARAM",
+          "CQ-NEST",
+          "CQ-LOC"
+        ],
+        "install": "python3 -m venv .venv && .venv/bin/pip install lizard"
+      },
+      {
+        "language": "typescript",
+        "tool": "depcruise",
+        "metrics": [
+          "CQ-COUP"
+        ],
+        "install": "npm install --save-dev dependency-cruiser"
+      }
+    ],
+    "gts": "self-inspected; not covered by metric tools",
+    "score": null
+  },
+  "review": {
+    "request": "87453075-003b-4adc-9766-be1e439fb969",
+    "correctionRecord": "docs/evidence/review-corrections.md",
+    "readinessOwner": "foreman",
+    "historicalVerdict": "not ready; five Important corrections",
+    "correctionDisposition": "R1-R5 accepted by foreman on 2026-12-06",
+    "acceptedHead": "74fa1d4559797e7b08521026a41ecf26b9ace562",
+    "acceptanceChecks": "completed; existing correction verification retained",
+    "polish": "STABLE at round 3 of 5"
+  },
+  "delivery": "single PR #1; foreman owns draft-to-ready transition; unmerged and unshipped",
+  "reviewedHead": "c54440f151f415501b45028b8ed9531bbef1e9d5",
+  "performanceHistory": "performance-c54440f.json, performance-overlapping-capture.json and review-87453075.json preserve prior outcomes"
+}

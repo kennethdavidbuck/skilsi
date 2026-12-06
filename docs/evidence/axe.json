@@ -1,0 +1,30 @@
+[
+  {
+    "name": "board",
+    "violations": []
+  },
+  {
+    "name": "table",
+    "violations": []
+  },
+  {
+    "name": "new editor",
+    "violations": []
+  },
+  {
+    "name": "field errors",
+    "violations": []
+  },
+  {
+    "name": "existing editor",
+    "violations": []
+  },
+  {
+    "name": "delete confirmation",
+    "violations": []
+  },
+  {
+    "name": "empty matches",
+    "violations": []
+  }
+]

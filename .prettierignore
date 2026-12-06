@@ -1,0 +1,25 @@
+# unconventional js
+/blueprints/*/files/
+
+# compiled output
+/dist/
+
+# misc
+/coverage/
+!.*
+.*/
+/pnpm-lock.yaml
+ember-cli-update.json
+*.html
+
+docs/
+.agents/
+.claude/
+.skillsaw/
+dist-jig/
+
+AGENTS.md
+GLOSSARY.md
+
+# Local polish review records
+.skillsaw/polish/
