@@ -12,11 +12,17 @@ function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
-function titleOf(value: unknown, path: string, issues: Issues): string {
+export function titleIssue(value: unknown): string | undefined {
   const title = typeof value === 'string' ? value.trim() : '';
   if (!title || title.length > limits.title)
-    issues[path] = 'Use 1–160 characters.';
-  return title;
+    return `Use 1–${limits.title} characters.`;
+  return undefined;
+}
+
+function titleOf(value: unknown, path: string, issues: Issues): string {
+  const issue = titleIssue(value);
+  if (issue) issues[path] = issue;
+  return typeof value === 'string' ? value.trim() : '';
 }
 
 function labelsOf(value: unknown, issues: Issues): string[] {

@@ -7,7 +7,8 @@ import { Button, Dialog } from '@ember-joinery/ember';
 import { setupJoineryForms } from '@ember-joinery/formwright';
 import { enumOptions } from '@ember-formwright/real-enums';
 import { TaskStatus, Priority } from '../domain/task-values';
-import { validateTask } from '../domain/validate-task';
+import { titleIssue, validateTask } from '../domain/validate-task';
+import { limits } from '../domain/task';
 import type { TaskDraft, SubtaskDraft } from '../domain/task-draft';
 import type { TaskEditorMachine } from '../domain/task-editor';
 
@@ -15,7 +16,10 @@ setupJoineryForms();
 const gte = (value: number, limit: number) => value >= limit;
 
 interface Signature {
-  Args: { editor: TaskEditorMachine; onClosed: (id?: string) => void };
+  Args: {
+    editor: TaskEditorMachine;
+    onClosed: (id?: string, created?: boolean) => void;
+  };
 }
 
 export default class TaskEditor extends Component<Signature> {
@@ -24,6 +28,8 @@ export default class TaskEditor extends Component<Signature> {
   draft = this.args.editor.draft!;
   statuses = enumOptions(TaskStatus);
   priorities = enumOptions(Priority);
+  limits = limits;
+  labelsHint = `Separate labels with commas. Up to ${limits.labels} labels, ${limits.label} characters each.`;
   get editor() {
     return this.args.editor;
   }
@@ -42,17 +48,24 @@ export default class TaskEditor extends Component<Signature> {
     const result = validateTask(draft.input());
     if (result.ok) return {};
     return Object.fromEntries(
-      Object.entries(result.issues).map(([path, issue]) => [
-        path === 'labels' ? 'labelsText' : path,
-        [issue],
-      ]),
+      Object.entries(result.issues)
+        .filter(([path]) => !path.startsWith('subtasks.'))
+        .map(([path, issue]) => [
+          path === 'labels' ? 'labelsText' : path,
+          [issue],
+        ]),
     );
+  };
+  validateSubtask = (subtask: SubtaskDraft) => {
+    const issue = titleIssue(subtask.title);
+    return issue ? { title: [issue] } : {};
   };
   invalid = () => this.editor.save();
   save = () => {
+    const created = !this.editor.id;
     this.editor.save();
     if (this.editor.state.isClosed)
-      this.args.onClosed(this.editor.lastCommittedId);
+      this.args.onClosed(this.editor.lastCommittedId, created);
   };
   cancel = () => {
     this.editor.cancel();
@@ -136,13 +149,13 @@ export default class TaskEditor extends Component<Signature> {
               @for="title"
               @label="Title"
               @required={{true}}
-              @maxLength={{160}}
+              @maxLength={{this.limits.title}}
             />
             <f.Field
               @for="description"
               @label="Description"
               @control="textarea"
-              @maxLength={{10000}}
+              @maxLength={{this.limits.description}}
             />
             <div class="field-pair">
               <f.Field
@@ -168,14 +181,15 @@ export default class TaskEditor extends Component<Signature> {
             <f.Field
               @for="labelsText"
               @label="Labels"
-              @hint="Separate labels with commas. Up to 10 labels, 32 characters each."
+              @hint={{this.labelsHint}}
             />
             <fieldset class="subtask-editor">
-              <legend>Subtasks ({{this.subtasks.length}}/100)</legend>
+              <legend>Subtasks ({{this.subtasks.length}}/{{this.limits.subtasks}})</legend>
               {{#each this.subtasks key="id" as |subtask index|}}
                 <div class="subtask-row">
                   <f.Form
                     @model={{subtask}}
+                    @validator={{this.validateSubtask}}
                     @resetOnDestroy={{false}}
                     @legend="Subtask"
                     as |s|
@@ -183,7 +197,7 @@ export default class TaskEditor extends Component<Signature> {
                     <s.Field
                       @for="title"
                       @label="Subtask title"
-                      @maxLength={{160}}
+                      @maxLength={{this.limits.title}}
                     />
                     <s.Field
                       @for="complete"
@@ -202,7 +216,7 @@ export default class TaskEditor extends Component<Signature> {
               <Button
                 type="button"
                 @variant="outline"
-                disabled={{gte this.subtasks.length 100}}
+                disabled={{gte this.subtasks.length this.limits.subtasks}}
                 {{on "click" this.addSubtask}}
               >Add subtask</Button>
             </fieldset>

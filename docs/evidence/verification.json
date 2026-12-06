@@ -15,7 +15,7 @@
       "skipped": 0
     },
     "browser": {
-      "passed": 13,
+      "passed": 16,
       "failed": 0
     },
     "builtJig": {
@@ -28,7 +28,7 @@
     },
     "machineDesign": "isolated CLI 0.8.0: 12 checks in 3 tours",
     "walkthrough": "6 captures; build/check pass",
-    "prd": "build/check pass"
+    "prd": "Skillsaw CLI 0.5.0: reproduced 14 problems, then build/check passed after runtime and text corrections"
   },
   "quality": {
     "warnings": [],
@@ -56,8 +56,16 @@
         "install": "npm install --save-dev dependency-cruiser"
       }
     ],
-    "gts": "self-inspected; not covered by metric tools"
+    "gts": "self-inspected; not covered by metric tools",
+    "score": null
   },
-  "review": "not performed; foreman dispatch pending",
-  "delivery": "single draft PR #1; not ready/merged/shipped"
+  "review": {
+    "request": "87453075-003b-4adc-9766-be1e439fb969",
+    "verdict": "not ready; five Important corrections",
+    "correctionRecord": "docs/evidence/review-corrections.md",
+    "readinessOwner": "foreman"
+  },
+  "delivery": "single draft PR #1; not ready/merged/shipped",
+  "reviewedHead": "c54440f151f415501b45028b8ed9531bbef1e9d5",
+  "performanceHistory": "performance-c54440f.json, performance-overlapping-capture.json and review-87453075.json preserve prior outcomes"
 }

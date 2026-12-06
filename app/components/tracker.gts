@@ -34,9 +34,12 @@ export default class Tracker extends Component {
     this.editor.openNew(status);
   };
   newTask = () => this.openNew();
-  closed = (id?: string) => {
-    if (id) focusTask(id);
-    else
+  closed = (id?: string, created = false) => {
+    if (id) {
+      if (created && !this.visibleTasks.some((task) => task.id === id))
+        this['query-state'].clear();
+      focusTask(id);
+    } else
       requestAnimationFrame(() => {
         if (this.origin?.isConnected) this.origin.focus();
         else document.querySelector<HTMLElement>('[data-new-task]')?.focus();

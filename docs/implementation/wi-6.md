@@ -1,9 +1,9 @@
 # WI-6 verification and review handoff
 
 Work item: 4de3d8fe-10bc-55fc-a6bd-37cbf6e51a15. Branch: feat/skilsi-tracker. Base: main at 9411f9d5b33c0742261baaa347f28fbe47483c5b.
-Delivery: [single draft PR #1](https://github.com/kennethdavidbuck/skilsi/pull/1). Original WI-6 checkpoint: b655210. Compatibility correction: 56c2b4c. The WI-6 verification commit follows on the same branch.
+Delivery: [single draft PR #1](https://github.com/kennethdavidbuck/skilsi/pull/1). Original WI-6 checkpoint: b655210. Compatibility correction: 56c2b4c. The WI-6 verification commit is c54440f. [Review correction evidence](../evidence/review-corrections.md) follows on the same branch.
 
-The user explicitly authorized the existing PRD scope and later authorized compatible dependency trials. This records user authorization, not expert approval. WI-1 compatibility now passes. WI-2 through WI-5 remain implemented. WI-6 implementation checks pass; independent review and its corrections remain with the foreman. The PR stays draft. Nothing is shipped or merged.
+The user explicitly authorized the existing PRD scope and later authorized compatible dependency trials. This records user authorization, not expert approval. WI-1 compatibility now passes. WI-2 through WI-5 remain implemented. Independent review request 87453075-003b-4adc-9766-be1e439fb969 occurred at c54440f. It returned five Important corrections. The implementer owns corrections; the foreman owns their disposition and readiness. The PR stays draft. Nothing is shipped or merged.
 
 ## Compatibility result
 
@@ -26,14 +26,14 @@ Use README's sandbox toolchain/browser environment where necessary. Commands run
 | npm run typecheck | Pass |
 | npm run lint | Pass; five checks: types, JS, templates, CSS, format |
 | npm test | 18 passed, 0 failed, 0 skipped; includes 3 harnessed app/story flows |
-| npx playwright test | 13 passed, 0 failed |
+| npx playwright test | 16 passed, 0 failed after review corrections |
 | npm run build | Production build pass |
 | npm run build:jig | Production workshop build pass |
 | npx playwright test --config playwright.jig.config.mjs | Required real story examples and pointer actions pass |
 | npm run build:benchmark; npm run test:production | 2 passed: performance and privacy/text safety |
 | Isolated CLI design check/build --legacy | 12 checks pass in 3 tours; interactive reader rebuilt |
 | npx @skillsaw/cli walkthrough capture/build/check | Six real application screenshots; check passes |
-| npx @skillsaw/cli prd build/check | Updated PRD and links checked |
+| npx --yes @skillsaw/cli@0.5.0 prd build/check | Pass after correction; the prior claim failed reproduction with 14 problems |
 
 The final lint and normal production build passed after document refresh. [Machine-readable verification](../evidence/verification.json) records the gate totals and lockfile hash. Earlier diagnostic runs exposed a cold-start timeout, an incorrect test selector and a virtualized-DOM count assumption. These were corrected; none is skipped. The browser suite allows 90 seconds for cold Vite compilation.
 
@@ -49,9 +49,9 @@ The final lint and normal production build passed after document refresh. [Machi
 
 ## Production measurements
 
-[Raw final performance samples](../evidence/performance.json): 500 tasks with 10 subtasks each, 5 warmups and 30 samples per operation. Chromium 158.0.8127.0; Linux gVisor x64, 3 reported CPUs, 4294967296 bytes memory; CPU model unavailable. Production benchmark entry, 1280×720, no CPU throttling and no concurrent browser workload. p95 search/filter/move: 115.2/158.6/58.9 ms, each ≤200 ms. The timer runs from native input/change dispatch through two animation-frame callbacks. Every sample captures the actual rendered count or status synchronously at the timed frame boundary. A non-retrying assertion then verifies that snapshot; a later render cannot turn it into a pass.
+[Raw final performance samples](../evidence/performance.json): 500 tasks with 10 subtasks each, 5 warmups and 30 samples per operation. Chromium 158.0.8127.0; Linux gVisor x64, 3 reported CPUs, 4294967296 bytes memory; CPU model unavailable. Production benchmark entry, 1280×720, no CPU throttling and no concurrent browser workload. Correction-run p95 search/filter/move: 116.5/177.8/47.5 ms, each ≤200 ms. The timer runs from native input/change dispatch through two animation-frame callbacks. Every sample captures the actual rendered count or status synchronously at the timed frame boundary. A non-retrying assertion then verifies that snapshot; a later render cannot turn it into a pass.
 
-A run concurrent with walkthrough capture exceeded the filter target (305.1 ms). [That raw run is retained](../evidence/performance-overlapping-capture.json). The final isolated run passes. These measurements do not promise the target under other concurrent CPU workloads.
+A run concurrent with walkthrough capture exceeded the filter target (305.1 ms). [That raw run is retained](../evidence/performance-overlapping-capture.json). The prior isolated implementer run passed at 115.2/158.6/58.9 ms; [its raw samples remain](../evidence/performance-c54440f.json). The reviewer reported an isolated pass at 115.4/164.0/57.0 ms and a concurrent-command filter failure at 232.7 ms. [The reviewer summary preserves both](../evidence/review-87453075.json). The correction run also passes in isolation. These measurements do not promise the target under other concurrent CPU workloads.
 
 [Privacy/text report](../evidence/privacy.json): zero cookies, localStorage, sessionStorage, IndexedDB, cache storage, service workers, post-asset product requests or task-content logs. Independent tabs retain separate tasks. Reload restores six original tasks and blank query. HTML-shaped title/description/label/subtask text stays escaped.
 
@@ -59,10 +59,10 @@ A run concurrent with walkthrough capture exceeded the filter target (305.1 ms).
 
 [npm audit summary](../evidence/dependency-audit.json): 52 development findings (11 low, 40 moderate, 1 high, 0 critical). The high finding is tmp ≤0.2.5 path traversal, GHSA-ph9p-34f9-6g65, under can-symlink/external-editor. npm proposes a major downgrade of Ember CLI, not a validated compatible fix. No forced remediation was applied. This remains a development-tool risk; it is separate from the resolved Jig compatibility failure.
 
-Skillsaw quality measure against main reports no warnings and zero configured linter branch/simplification findings. Lizard and dependency-cruiser metrics are not measured; .gts files require source inspection. This is self-verification, not independent review.
+Skillsaw quality measure against main reports no warnings and zero configured linter branch/simplification findings. Lizard and dependency-cruiser metrics are not measured; .gts files require source inspection. The correction run is implementation verification. The independent review results remain separate. The reviewer supplied a security-pass disposition for the audit risk; no task-input exploit or zero-audit gate was established.
 
 ## Delivery history and next step
 
 The first push failed with HTTP 403 for openclaw72. After repository write access changed, a normal push published all six original commits. The user then confirmed draft PR #1. The compatibility correction was also pushed normally. No second branch or PR exists.
 
-The user now requests verification before independent review. The foreman must dispatch that review once against the exact final head, then route any findings to the implementer. Keep PR #1 draft until the foreman confirms readiness. No expert approval, merge or shipped status is claimed. No HTML publishing tool is available; documents remain unpublished with relative links.
+The user supplied the completed independent review and assigned its five corrections. The correction evidence records each disposition and the authorized polish rounds. No second full independent review is requested. Keep PR #1 draft until the foreman confirms readiness. No expert approval, merge or shipped status is claimed. No HTML publishing tool is available; documents remain unpublished with relative links.

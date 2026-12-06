@@ -1,6 +1,6 @@
 # Keyboard, visual and contrast record
 
-Reference: Chromium 158.0.8127.0, Linux gVisor, browser viewport tests at 360/768/1440 CSS px. This is implementer verification; independent review is pending.
+Reference: Chromium 158.0.8127.0, Linux gVisor, browser viewport tests at 360/768/1440 CSS px. This is implementer verification; the foreman owns correction disposition.
 
 ## Keyboard observations
 

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "id": "2026-12-05-feat-skilsi-tracker",
+      "time": "2026-12-05T23:59:55.119Z",
+      "commitTime": "2026-12-05T23:26:29+00:00",
+      "date": "2026-12-05",
+      "branch": "feat/skilsi-tracker",
+      "head": "c54440f15",
+      "base": "main",
+      "score": null,
+      "direction": "SAME",
+      "important": 0,
+      "nit": 0,
+      "good": 0,
+      "accepted": 0,
+      "author": "kb (agent)"
+    }
+  ]
+}
