@@ -37,9 +37,7 @@ Browser tests need Chromium: run `npx playwright install chromium`. Unit tests n
 
 ## Documentation
 
-- [Product requirements](docs/prd/2026-12-05-kanban-tracker/index.html)
-- [Task flow walkthrough](docs/walkthroughs/2026-12-05-task-flow/index.html)
-- [Project glossary](GLOSSARY.md)
+[Project glossary](GLOSSARY.md)
 
 <details>
 <summary>Maintain the task editor design</summary>
